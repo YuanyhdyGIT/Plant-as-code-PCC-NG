@@ -1,0 +1,14 @@
+# Design calculations (pac/calcs.py, calcs/basis.yaml) and the summary PFD (pac/pfd.py).
+requirements:
+  - id: REQ-CALC-001
+    statement: Every heat exchanger, adsorber and column has a design calculation, and every input of it names a registered source or a stated assumption.
+    category: traceability
+    source: "OWNER-REQ-20261206#item=design calculations"
+    status: confirmed
+    verified_by: [check_design_calcs]
+  - id: REQ-CALC-002
+    statement: "Design calculations stay inside their limits: U within the typical range for the service, bed pressure drop and velocity within limits, packed columns at 30-80 % of flood with enough packed height, no temperature cross."
+    category: design
+    source: "OWNER-REQ-20261206#item=design calculations"
+    status: preliminary
+    verified_by: [check_design_calcs]

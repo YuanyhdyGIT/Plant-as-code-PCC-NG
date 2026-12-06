@@ -200,6 +200,21 @@ def sizes(p: Plant) -> dict:
                 if "diameter" in v:
                     D = _resolve(p, tag, v["diameter"])
                     L = max(vol / (math.pi * D ** 2 / 4), _v(pr["bed_depth_m"]) + v["tt_min_extra_m"])
+                elif "hydraulic" in v:
+                    from .hydraulics import flow_area_for_dp, gas_viscosity
+                    h = v["hydraulic"]
+                    c = p.streams[h["stream"]]["conditions"]
+                    q = _v(c["volumetric_flow"]) / 3600
+                    rho = _v(c["mass_flow"]) / 3600 / q
+                    mu = gas_viscosity(_v(c["temperature"]), _v(c["pressure"]) + 1.01325)
+                    v_bed = vol / z["vessel_volume_factor"]
+                    A = flow_area_for_dp(q, v_bed, rho, mu, h["particle_mm"] / 1000, h["eps"], h["dp_max_kpa"] * 1000, h["u_max"])
+                    npar = math.ceil(A / (math.pi * h["d_max_m"] ** 2 / 4))
+                    D = math.sqrt(4 * A / npar / math.pi)
+                    L = v_bed / A + v["tt_min_extra_m"]
+                    s["count"] = n = n * npar
+                    s["parallel"] = npar
+                    s["notes"].append(f"{npar} vessels in parallel per bed: flow area {A:.1f} m2, bed depth {v_bed / A:.2f} m for dP <= {h['dp_max_kpa']} kPa")
                 else:
                     D = (4 * vol / (math.pi * v["l_over_d"])) ** (1 / 3)
                     L = v["l_over_d"] * D

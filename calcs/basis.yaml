@@ -1,0 +1,56 @@
+# Design-calculation basis for PCC-NG: every constant, range, correlation and assumption used by pac/calcs.py.
+# Each entry names its reference. References are registered in sources/documents.yaml; PAC-ASSUMPTION
+# entries are engineering judgement for this demo, to be replaced by vendor, pilot or project data.
+source: "PAC-ASSUMPTION#calcs/basis.yaml"
+
+constants:
+  g:        {value: 9.80665, unit: m/s2}
+  cp_water: {value: 4.18, unit: kJ/kg-K, ref: "COOLPROP#water 25-45 degC", note: liquid water}
+  rho_water: {value: 995.0, unit: kg/m3, ref: "COOLPROP#water 30 degC"}
+
+# Typical overall heat-transfer coefficients (ENGTB-U table). Each exchanger names its service class;
+# the U used for sizing (costing/sizing.yaml) must lie inside the range.
+u_ranges:
+  gas_atm_vs_liquid:   {low: 15,   high: 70,   ref: "ENGTB-U#row=Tubular heating or cooling;Liquid outside (inside) and gas at atmospheric pressure inside (outside) tubes"}
+  gas_hp_vs_liquid:    {low: 200,  high: 400,  ref: "ENGTB-U#row=Tubular heating or cooling;Gas at high pressure inside and liquid outside tubes"}
+  plate_liquid_liquid: {low: 1000, high: 4000, ref: "ENGTB-U#row=Plate heat exchanger;Liquid to liquid"}
+  packed_bed_to_wall:  {low: 30,   high: 100,  ref: "PAC-ASSUMPTION#U-BED", note: "bed-to-tube coefficient for zeolite beads; no table value, to be confirmed by test"}
+hx_service:
+  1-HX-10: gas_atm_vs_liquid      # flue gas outside finned tubes, boiling water / steam inside
+  1-HX-21: plate_liquid_liquid
+  2-HX-11: gas_atm_vs_liquid      # condensing steam outside, low-pressure gas inside: gas film controls
+  2-HX-12: gas_atm_vs_liquid
+  2-HX-13: gas_atm_vs_liquid      # N2-rich gas with a little condensing water: gas film controls
+  3-HX-22: gas_atm_vs_liquid      # CO2 with a little condensing water at 1 bar
+  4-HX-20: gas_hp_vs_liquid       # 30 bar CO2 streams in a plate-fin core
+  3-V-10:  packed_bed_to_wall
+  4-C-31:  gas_hp_vs_liquid       # reboiler heated by warm 30 bar CO2
+
+# Packed beds: Ergun equation dP/L = 150 mu (1-e)^2 u / (e^3 d^2) + 1.75 rho (1-e) u^2 / (e^3 d)
+ergun: {ref: "ERGUN-1952#eq=1", a: 150.0, b: 1.75}
+beds:
+  3-V-10: {particle_mm: 2.0, eps: 0.37, dp_max_kpa: 5.0, u_max: 0.5,
+           ref: "PAC-ASSUMPTION#A-BED-DP", note: "same particle and interparticle voidage as the process model (A-BED-DP, A-BED-EPS)"}
+  2-V-10: {particle_mm: 3.0, eps: 0.37, dp_max_kpa: 5.0, u_max: 0.5, ref: "PAC-ASSUMPTION#3A-BEAD",
+           note: "3A beads 2.5-5 mm (4x8 mesh); limit A-DP-DRY"}
+  4-V-15: {particle_mm: 3.0, eps: 0.37, dp_max_kpa: 20.0, u_max: 0.3, ref: "PAC-ASSUMPTION#GUARD", note: "4A/13X sieve, dense CO2 gas at 30 bar"}
+guard_dryer: {cycle_h: 24.0, capacity_kg_kg: 0.10, bulk_density: 700.0, ref: "PAC-ASSUMPTION#GUARD",
+              note: "molecular sieve working capacity at very low water partial pressure, 24 h adsorption"}
+dryer_heating_h: {value: 4.0, ref: "PAC-ASSUMPTION#A-DRY-CYCLE", note: "the off-line 3A bed heats for 4 h of the 8 h cycle"}
+
+# Packed columns: capacity factor C = u sqrt(rhoG / (rhoL - rhoG)); design at <= 80 % of flood
+packing:
+  pall_cs_2in: {c_flood: 0.09, ref: "PAC-ASSUMPTION#PACKING", note: "2 in metal Pall rings, typical vendor flood capacity at moderate liquid load"}
+  pall_cs_1in: {c_flood: 0.07, ref: "PAC-ASSUMPTION#PACKING", note: "1 in metal Pall rings"}
+  max_flood_fraction: 0.80
+  htu_m: {value: 0.6, ref: "PAC-ASSUMPTION#PACKING", note: "DCC gas-side heat-transfer unit height, random packing (screening value)"}
+  hetp_m: {value: 0.5, ref: "PAC-ASSUMPTION#PACKING", note: "1 in Pall rings"}
+  stripper_stages: {value: 8, ref: "PAC-ASSUMPTION#A-STRIP-YCO2", note: "theoretical stages assumed; the model sets the split, not the stages"}
+dcc_water: {supply_C: 28.0, approach_K: 3.0, ref: "PAC-ASSUMPTION#DCC-WATER", note: "plate cooler brings DCC water to 3 K above the 25 degC ground water; gas leaves 2 K above it (A-DCC-APP 5 K over ground water)"}
+
+assumptions:
+  A-HX-01: "Counter-current flow, LMTD on terminal temperatures, F = 1. Where the process side condenses or boils, a zoned calculation is needed for detailed design."
+  A-HX-02: "Steam latent heat and condensate from CoolProp IAPWS-95 water at the steam pressure; condensate leaves saturated."
+  A-AD-01: "One bed per train on feed at any time (13X: 20 of 60 min; 3A: 8 h adsorption, 4 h heating)."
+  A-AD-02: "Gas viscosity and density from CoolProp at the bed inlet conditions (N2 for flue gas, CO2 for the CPU)."
+  A-COL-01: "Column vapour load at the stripper bottom = reboiler duty / CO2 latent heat at bottoms conditions."

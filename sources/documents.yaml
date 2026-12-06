@@ -105,3 +105,20 @@ documents:
     revision: 2026-11-20
     kind: published
     url: https://www.alcircle.com/news/lme-aluminium-cash-offer-price-rises-1-51-to-3-184-5-t-as-stocks-fall-0-76-on-november-20-122059
+  ENGTB-U:
+    title: Heat Exchangers - Overall Heat Transfer Coefficients (typical U by service)
+    revision: read 2026-12-06
+    kind: published
+    publisher: The Engineering ToolBox
+    url: https://engineeringtoolbox.com/heat-transfer-coefficients-exchangers-d_450.html
+  ERGUN-1952:
+    title: Fluid flow through packed columns
+    revision: Chem. Eng. Prog. 48 (1952) 89-94
+    kind: published
+    authors: Ergun S.
+  OWNER-REQ-20261206:
+    title: Owner's request in the project thread (2026-12-06) for a one-page PFD and design calculations
+    revision: '2026-12-06'
+    kind: owner
+    text: "1) one page full connected PFD with Stream & equipment conditions labeled; 2) design calculations for each heat
+      exchanger and adsorb, column, reactor, including proper assumptions and parameters data reference"

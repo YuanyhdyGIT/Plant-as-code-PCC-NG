@@ -7,24 +7,24 @@ Purchased costs come from published correlations (Towler & Sinnott 2010, Seider 
 
 | Item | USD million |
 |---|---:|
-| Purchased equipment (E) | 12.72 |
+| Purchased equipment (E) | 13.52 |
 | Instruments (34 loops/points) | 1.52 |
-| Direct cost (D) | 31.80 |
-| Indirects | 11.13 |
-| Contingency (20%) | 8.59 |
-| Total installed cost (TIC) | 51.52 |
-| Owner's costs | 2.58 |
+| Direct cost (D) | 33.69 |
+| Indirects | 11.79 |
+| Contingency (20%) | 9.10 |
+| Total installed cost (TIC) | 54.58 |
+| Owner's costs | 2.73 |
 | Sorbent first fill (67 t 13X at 6.62, 232 t 3A at 6.14 USD/kg) | 1.87 |
-| **Total project cost (TPC)** | **55.96** (range 44.77 to 72.75, -20 % / +30 %) |
+| **Total project cost (TPC)** | **59.18** (range 47.34 to 76.93, -20 % / +30 %) |
 
 ## Cost of capture
 
 | Item | USD/yr | USD/t CO2 |
 |---|---:|---:|
-| Capital recovery (0.1019 x TPC) | 5,700,111 | 171.0 |
+| Capital recovery (0.1019 x TPC) | 6,027,536 | 180.8 |
 | Variable OPEX | 1,965,169 | 59.0 |
-| Fixed OPEX | 2,868,309 | 86.0 |
-| **Total** (33,333 t/yr) | **10,533,588** | **316.0** |
+| Fixed OPEX | 3,006,082 | 90.2 |
+| **Total** (33,333 t/yr) | **10,998,787** | **330.0** |
 
 Not included: the open regeneration heat gap (known issue KI-001, 3.73 MW), about 745,960 USD/yr (22.4 USD/t) as gas-fired make-up steam, plus its boiler.
 
@@ -38,21 +38,21 @@ Class 5 for comparison: TPC 59.03 MUSD, 324 USD/t.
 | 1-C-20 | Direct contact cooler (DCC) | Pressure vessel, vertical, carbon steel | 23,414.6 kg shell mass | 1 | 276,854 | 276,854 | in range | `TOWLER-2010#table=7.2;item=vertical CS pressure vessel` |
 | 1-C-20 | Direct contact cooler (DCC) | Pall rings, CS, 2 in | 2,025.5 ft3 bulk volume | 1 | 104,474 | 104,474 | in range | `SEIDER-2016#table=16.32;item=Pall rings CS 2 in` |
 | 1-HX-10 | Waste heat steam generator (HP + LP steam from flue gas) | Shell-and-tube exchanger, floating head, CS | 2,043.4 m2 | 1 | 919,873 | 919,873 | 3 parallel units; proxy for finned-tube HRSG modules; ducting and drums sit in the piping factor | `TOWLER-2010#table=7.2;item=floating head shell and tube` |
-| 1-HX-21 | DCC water cooler (ground water) | Plate-and-frame exchanger, 304 SS | 235.6 m2 | 1 | 57,932 | 57,932 | in range | `TOWLER-2010#table=7.2;item=plate and frame exchanger` |
+| 1-HX-21 | DCC water cooler (ground water) | Plate-and-frame exchanger, 304 SS | 333.4 m2 | 1 | 79,643 | 79,643 | in range | `TOWLER-2010#table=7.2;item=plate and frame exchanger` |
 | 1-P-21 | DCC water circulation pump | Single-stage centrifugal pump, CS | 67.8 L/s | 2 | 27,551 | 55,102 | in range | `TOWLER-2010#table=7.2;item=single-stage centrifugal pump` |
 | 2-B-14 | Regeneration loop blower | Centrifugal turbo blower, cast iron | 105.0 hp shaft power | 1 | 63,249 | 63,249 | in range | `SEIDER-2016#table=16.32;item=centrifugal turbo blower` |
 | 2-HX-11 | 3A regeneration gas heater (HP steam) | Shell-and-tube exchanger, floating head, CS | 1,371.3 m2 | 1 | 617,377 | 617,377 | 2 parallel units | `TOWLER-2010#table=7.2;item=floating head shell and tube` |
 | 2-HX-12 | Dry gas cooler (ground water) | Shell-and-tube exchanger, floating head, CS | 1,328.4 m2 | 1 | 597,819 | 597,819 | 2 parallel units | `TOWLER-2010#table=7.2;item=floating head shell and tube` |
-| 2-HX-13 | Regeneration loop cooler / condenser (ground water) | Shell-and-tube exchanger, floating head, CS | 1,318.4 m2 | 1 | 593,248 | 593,248 | 2 parallel units | `TOWLER-2010#table=7.2;item=floating head shell and tube` |
-| 2-V-10 | 3A flue gas dryers (2 beds, TSA) | Pressure vessel, vertical, carbon steel | 43,510.8 kg shell mass | 2 | 456,939 | 913,879 | in range | `TOWLER-2010#table=7.2;item=vertical CS pressure vessel` |
-| 3-HX-22 | Vacuum pump aftercooler (ground water) | Shell-and-tube exchanger, floating head, CS | 32.1 m2 | 1 | 53,868 | 53,868 | in range | `TOWLER-2010#table=7.2;item=floating head shell and tube` |
+| 2-HX-13 | Regeneration loop cooler / condenser (ground water) | Shell-and-tube exchanger, floating head, CS | 1,883.4 m2 | 1 | 859,711 | 859,711 | 2 parallel units | `TOWLER-2010#table=7.2;item=floating head shell and tube` |
+| 2-V-10 | 3A flue gas dryers (2 beds, TSA) | Pressure vessel, vertical, carbon steel | 19,293.8 kg shell mass | 6 | 237,447 | 1,424,685 | in range | `TOWLER-2010#table=7.2;item=vertical CS pressure vessel` |
+| 3-HX-22 | Vacuum pump aftercooler (ground water) | Shell-and-tube exchanger, floating head, CS | 45.9 m2 | 1 | 57,419 | 57,419 | in range | `TOWLER-2010#table=7.2;item=floating head shell and tube` |
 | 3-K-20 | Product vacuum pump | Reciprocating compressor, CS | 198.9 kW driver power | 2 | 594,667 | 1,189,333 | in range | `TOWLER-2010#table=7.2;item=reciprocating compressor` |
 | 3-K-21 | Blowdown vacuum pump | Liquid-ring vacuum pump, SS | 479.0 ft3/min at suction | 1 | 160,843 | 160,843 | 2 parallel units | `SEIDER-2016#table=16.32;item=liquid-ring vacuum pump` |
 | 3-V-10 | 13X VTSA adsorbers | Pressure vessel, vertical, carbon steel | 14,637.0 kg shell mass | 6 | 191,340 | 1,148,040 | in range | `TOWLER-2010#table=7.2;item=vertical CS pressure vessel` |
 | 3-V-10 | 13X VTSA adsorbers | Shell-and-tube exchanger, U-tube, CS | 657.1 m2 | 6 | 232,968 | 1,397,808 | in range | `TOWLER-2010#table=7.2;item=U-tube shell and tube` |
-| 4-C-31 | CO2 stripper (O2/N2/Ar removal) | Pressure vessel, vertical, carbon steel | 1,462.8 kg shell mass | 1 | 41,715 | 41,715 | in range | `TOWLER-2010#table=7.2;item=vertical CS pressure vessel` |
-| 4-C-31 | CO2 stripper (O2/N2/Ar removal) | Pall rings, CS, 1 in | 41.6 ft3 bulk volume | 1 | 3,338 | 3,338 | in range | `SEIDER-2016#table=16.32;item=Pall rings CS 1 in` |
-| 4-C-31 | CO2 stripper (O2/N2/Ar removal) | Kettle reboiler, U-tube, CS | 8.5 m2 | 1 | 42,974 | 42,974 | below range: six-tenths rule | `TOWLER-2010#table=7.2;item=U-tube kettle reboiler` |
+| 4-C-31 | CO2 stripper (O2/N2/Ar removal) | Pressure vessel, vertical, carbon steel | 469.6 kg shell mass | 1 | 26,482 | 26,482 | in range | `TOWLER-2010#table=7.2;item=vertical CS pressure vessel` |
+| 4-C-31 | CO2 stripper (O2/N2/Ar removal) | Pall rings, CS, 1 in | 6.7 ft3 bulk volume | 1 | 534 | 534 | in range | `SEIDER-2016#table=16.32;item=Pall rings CS 1 in` |
+| 4-C-31 | CO2 stripper (O2/N2/Ar removal) | Kettle reboiler, U-tube, CS | 22.6 m2 | 1 | 52,554 | 52,554 | in range | `TOWLER-2010#table=7.2;item=U-tube kettle reboiler` |
 | 4-D-30 | CPU flash drum | Pressure vessel, vertical, carbon steel | 1,055.7 kg shell mass | 1 | 35,759 | 35,759 | in range | `TOWLER-2010#table=7.2;item=vertical CS pressure vessel` |
 | 4-HX-20 | CPU cold box (multi-stream exchanger) | No public correlation fits: the Class 5 purchased cost is carried | - | 1 | 922,208 | 922,208 | Class 5 value carried | `PAC-ASSUMPTION#costing` |
 | 4-K-10 | CO2 compressor (4 stages, intercooled) | Centrifugal compressor, CS | 359.8 kW driver power | 1 | 1,864,421 | 1,864,421 | in range | `TOWLER-2010#table=7.2;item=centrifugal compressor` |
@@ -60,7 +60,7 @@ Class 5 for comparison: TPC 59.03 MUSD, 324 USD/t.
 | 4-PKG-50 | Refrigeration package (-35 degC) | Packaged mechanical refrigerator | 371.1 kW evaporator duty | 1 | 1,096,184 | 1,096,184 | in range | `TOWLER-2010#table=7.2;item=packaged mechanical refrigerator` |
 | 4-V-15 | CO2 guard dryer (molecular sieve, 1 ppmv) | Pressure vessel, vertical, carbon steel | 520.5 kg shell mass | 2 | 27,338 | 54,676 | in range; sieve fill is small and not priced separately | `TOWLER-2010#table=7.2;item=vertical CS pressure vessel` |
 
-2 items have no public correlation and carry the Class 5 value: 4-HX-20, 4-P-40 (1.17 MUSD of 12.72 MUSD). Vendor quotes for these move the estimate furthest.
+2 items have no public correlation and carry the Class 5 value: 4-HX-20, 4-P-40 (1.17 MUSD of 13.52 MUSD). Vendor quotes for these move the estimate furthest.
 
 ## Sizes used
 
@@ -71,18 +71,18 @@ Computed by `pac.costing.sizes()` from the plant model and `costing/sizing.yaml`
 | 1-B-10 | 1 | power_kw 478.9 |  |
 | 1-C-20 | 1 | shell_mass 23,414.6, packing_ft3 2,025.5 | vessel D 3.49 m, T-T 12.00 m, 0.5 barg, wall 15.0 mm |
 | 1-HX-10 | 1 | area_m2 2,043.4 | A = Q/(U LMTD), U 40 W/m2K, LMTD 60.8 K |
-| 1-HX-21 | 1 | area_m2 235.6 | A = Q/(U LMTD), U 2500 W/m2K, LMTD 7.2 K |
+| 1-HX-21 | 1 | area_m2 333.4 | A = Q/(U LMTD), U 2500 W/m2K, LMTD 5.1 K |
 | 1-P-21 | 2 | power_kw 29.0, flow_l_s 67.8 |  |
 | 2-B-14 | 1 | power_kw 78.3 |  |
 | 2-HX-11 | 1 | area_m2 1,371.3 | A = Q/(U LMTD), U 50 W/m2K, LMTD 56.3 K |
 | 2-HX-12 | 1 | area_m2 1,328.4 | A = Q/(U LMTD), U 50 W/m2K, LMTD 38.6 K |
-| 2-HX-13 | 1 | area_m2 1,318.4 | A = Q/(U LMTD), U 100 W/m2K, LMTD 16.0 K |
-| 2-V-10 | 2 | shell_mass 43,510.8 | vessel D 4.73 m, T-T 14.18 m, 3.5 barg, wall 17.0 mm |
-| 3-HX-22 | 1 | area_m2 32.1 | A = Q/(U LMTD), U 100 W/m2K, LMTD 22.1 K |
+| 2-HX-13 | 1 | area_m2 1,883.4 | A = Q/(U LMTD), U 70 W/m2K, LMTD 16.0 K |
+| 2-V-10 | 6 | shell_mass 19,293.8 | 3 vessels in parallel per bed: flow area 48.0 m2, bed depth 3.46 m for dP <= 5.0 kPa; vessel D 4.51 m, T-T 4.96 m, 3.5 barg, wall 17.0 mm |
+| 3-HX-22 | 1 | area_m2 45.9 | A = Q/(U LMTD), U 70 W/m2K, LMTD 22.1 K |
 | 3-K-20 | 2 | power_kw 198.9, suction_cfm 35,391.1 |  |
 | 3-K-21 | 1 | power_kw 6.6, suction_cfm 479.0 |  |
 | 3-V-10 | 6 | tube_area_m2 657.1, shell_mass 14,637.0 | bed tubes 1,865 kW per bed heated, U 60, LMTD 47.3 K; vessel D 4.60 m, T-T 2.03 m, 3.5 barg, wall 17.0 mm, vacuum rings |
-| 4-C-31 | 1 | reboiler_m2 8.5, shell_mass 1,462.8, packing_ft3 41.6 | vessel D 0.50 m, T-T 9.00 m, 32.0 barg, wall 9.9 mm |
+| 4-C-31 | 1 | reboiler_m2 22.6, shell_mass 469.6, packing_ft3 6.7 | vessel D 0.20 m, T-T 9.00 m, 32.0 barg, wall 8.0 mm |
 | 4-D-30 | 1 | shell_mass 1,055.7 | vessel D 0.80 m, T-T 2.40 m, 32.0 barg, wall 14.1 mm |
 | 4-HX-20 | 1 | area_m2 277.7, refrigeration_kw 371.1 | A = Q/(U LMTD), U 300 W/m2K, LMTD 5.0 K |
 | 4-K-10 | 1 | power_kw 359.8 |  |

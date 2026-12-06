@@ -5,30 +5,30 @@ Purchased costs are vendor quotes entered in `costing/class2_quotes.yaml`. **0 o
 
 Material prices: CS 1.15 USD/kg, SS316 5.76 USD/kg, AL 3.18 USD/kg.
 
-> With no quotes entered this is a start value, not a Class 2 estimate: the x30 rule on the heavy exchangers and adsorber vessels gives 22.91 MUSD purchased equipment against 12.72 MUSD in Class 3.
+> With no quotes entered this is a start value, not a Class 2 estimate: the x30 rule on the heavy exchangers and adsorber vessels gives 24.79 MUSD purchased equipment against 13.52 MUSD in Class 3.
 
 ## Summary
 
 | Item | USD million |
 |---|---:|
-| Purchased equipment (E) | 22.91 |
+| Purchased equipment (E) | 24.79 |
 | Instruments (34 loops/points) | 1.52 |
-| Direct cost (D) | 56.05 |
-| Indirects | 19.62 |
-| Contingency (10%) | 7.57 |
-| Total installed cost (TIC) | 83.23 |
-| Owner's costs | 4.16 |
+| Direct cost (D) | 60.52 |
+| Indirects | 21.18 |
+| Contingency (10%) | 8.17 |
+| Total installed cost (TIC) | 89.88 |
+| Owner's costs | 4.49 |
 | Sorbent first fill (67 t 13X at 4.00, 232 t 3A at 3.00 USD/kg) | 0.96 |
-| **Total project cost (TPC)** | **88.36** (range 75.10 to 106.03, -15 % / +20 %) |
+| **Total project cost (TPC)** | **95.33** (range 81.03 to 114.40, -15 % / +20 %) |
 
 ## Cost of capture
 
 | Item | USD/yr | USD/t CO2 |
 |---|---:|---:|
-| Capital recovery (0.1019 x TPC) | 8,999,192 | 270.0 |
+| Capital recovery (0.1019 x TPC) | 9,709,953 | 291.3 |
 | Variable OPEX | 1,747,491 | 52.4 |
-| Fixed OPEX | 4,295,306 | 128.9 |
-| **Total** (33,333 t/yr) | **15,041,990** | **451.3** |
+| Fixed OPEX | 4,594,379 | 137.8 |
+| **Total** (33,333 t/yr) | **16,051,823** | **481.6** |
 
 Not included: the open regeneration heat gap (known issue KI-001, 3.73 MW), about 745,960 USD/yr (22.4 USD/t) as gas-fired make-up steam, plus its boiler.
 
@@ -39,18 +39,18 @@ Not included: the open regeneration heat gap (known issue KI-001, 3.73 MW), abou
 | 1-B-10 | Flue gas booster fan | 1 | 9,000 | assumed dry weight 9,000 kg | CS | 310,500 |  | 310,500 | start value (mass x price x 30) |
 | 1-C-20 | Direct contact cooler (DCC) | 1 | 23,415 | shell + heads 23,415 kg; packing 104,474 USD | CS | 912,279 |  | 912,279 | start value (mass x price x 30) |
 | 1-HX-10 | Waste heat steam generator (HP + LP steam from flue gas) | 1 | 79,403 | tubes 2,043 m2 79,403 kg | CS | 2,739,392 |  | 2,739,392 | start value (mass x price x 30) |
-| 1-HX-21 | DCC water cooler (ground water) | 1 | 9,156 | tubes 236 m2 9,156 kg | CS | 315,895 |  | 315,895 | start value (mass x price x 30) |
+| 1-HX-21 | DCC water cooler (ground water) | 1 | 12,957 | tubes 333 m2 12,957 kg | CS | 447,004 |  | 447,004 | start value (mass x price x 30) |
 | 1-P-21 | DCC water circulation pump | 2 | 900 | assumed dry weight 900 kg | CS | 62,100 |  | 62,100 | start value (mass x price x 30) |
 | 2-B-14 | Regeneration loop blower | 1 | 2,500 | assumed dry weight 2,500 kg | CS | 86,250 |  | 86,250 | start value (mass x price x 30) |
 | 2-HX-11 | 3A regeneration gas heater (HP steam) | 1 | 53,286 | tubes 1,371 m2 53,286 kg | CS | 1,838,365 |  | 1,838,365 | start value (mass x price x 30) |
 | 2-HX-12 | Dry gas cooler (ground water) | 1 | 51,620 | tubes 1,328 m2 51,620 kg | CS | 1,780,886 |  | 1,780,886 | start value (mass x price x 30) |
-| 2-HX-13 | Regeneration loop cooler / condenser (ground water) | 1 | 51,229 | tubes 1,318 m2 51,229 kg | CS | 1,767,401 |  | 1,767,401 | start value (mass x price x 30) |
-| 2-V-10 | 3A flue gas dryers (2 beds, TSA) | 2 | 43,511 | shell + heads 43,511 kg | CS | 3,002,249 |  | 3,002,249 | start value (mass x price x 30) |
-| 3-HX-22 | Vacuum pump aftercooler (ground water) | 1 | 1,249 | tubes 32 m2 1,249 kg | CS | 43,092 |  | 43,092 | start value (mass x price x 30) |
+| 2-HX-13 | Regeneration loop cooler / condenser (ground water) | 1 | 73,184 | tubes 1,883 m2 73,184 kg | CS | 2,524,858 |  | 2,524,858 | start value (mass x price x 30) |
+| 2-V-10 | 3A flue gas dryers (2 beds, TSA) | 6 | 19,294 | shell + heads 19,294 kg | CS | 3,993,808 |  | 3,993,808 | start value (mass x price x 30) |
+| 3-HX-22 | Vacuum pump aftercooler (ground water) | 1 | 1,784 | tubes 46 m2 1,784 kg | CS | 61,560 |  | 61,560 | start value (mass x price x 30) |
 | 3-K-20 | Product vacuum pump | 2 | 6,000 | assumed dry weight 6,000 kg | CS | 414,000 |  | 414,000 | start value (mass x price x 30) |
 | 3-K-21 | Blowdown vacuum pump | 1 | 600 | assumed dry weight 600 kg | SS316 | 103,680 |  | 103,680 | start value (mass x price x 30) |
 | 3-V-10 | 13X VTSA adsorbers | 6 | 40,169 | shell + heads 14,637 kg; bed tube bundle 657 m2 25,532 kg | CS | 8,314,903 |  | 8,314,903 | start value (mass x price x 30) |
-| 4-C-31 | CO2 stripper (O2/N2/Ar removal) | 1 | 1,792 | shell + heads 1,463 kg; reboiler 8 m2 329 kg; packing 3,338 USD | CS | 65,157 |  | 65,157 | start value (mass x price x 30) |
+| 4-C-31 | CO2 stripper (O2/N2/Ar removal) | 1 | 1,347 | shell + heads 470 kg; reboiler 23 m2 877 kg; packing 534 USD | CS | 47,009 |  | 47,009 | start value (mass x price x 30) |
 | 4-D-30 | CPU flash drum | 1 | 1,056 | shell + heads 1,056 kg | CS | 36,420 |  | 36,420 | start value (mass x price x 30) |
 | 4-HX-20 | CPU cold box (multi-stream exchanger) | 1 | 3,000 | assumed dry weight 3,000 kg | AL | 286,200 |  | 286,200 | start value (mass x price x 30) |
 | 4-K-10 | CO2 compressor (4 stages, intercooled) | 1 | 12,000 | assumed dry weight 12,000 kg | CS | 414,000 |  | 414,000 | start value (mass x price x 30) |

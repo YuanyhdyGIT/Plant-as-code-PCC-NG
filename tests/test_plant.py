@@ -151,8 +151,49 @@ def test_generated_reports_are_current():
     """docs/ cost reports and design summary equal what the tools write now (run the tools to refresh)."""
     import subprocess
     import sys as _s
-    before = {f: (ROOT / "docs" / f).read_text() for f in ("cost-estimate.md", "cost-estimate-class3.md", "cost-estimate-class2.md", "design-summary.md")}
+    before = {f: (ROOT / "docs" / f).read_text() for f in ("cost-estimate.md", "cost-estimate-class3.md", "cost-estimate-class2.md", "design-summary.md", "design-calcs.md")}
     for tool in ("cost_report.py", "cost_report_classes.py", "design_summary.py"):
         subprocess.run([_s.executable, str(ROOT / "tools" / tool)], check=True, capture_output=True)
+    subprocess.run([_s.executable, "-m", "pac", "calcs"], check=True, capture_output=True, cwd=ROOT)
     for f, txt in before.items():
         assert (ROOT / "docs" / f).read_text() == txt, f"{f} is stale: run tools/{f}"
+
+
+def test_design_calcs_cover_every_hx_adsorber_column(plant):
+    from pac import calcs
+    recs = calcs.run_all(plant)
+    want = {t for t, e in plant.equipment.items() if e["type"] in ("heat_exchanger", "adsorber", "column", "reactor")}
+    assert {c.tag for c in recs} == want
+    for c in recs:
+        for name, v, unit, src in c.inputs:
+            assert src and src.split("#")[0] in plant.documents, (c.tag, name, src)
+        assert not [f for f in c.findings if f[0] == "error"], (c.tag, c.findings)
+
+
+def test_ergun_matches_hand_calc():
+    from pac.hydraulics import ergun_dp_per_m
+    # air-like gas, 2 mm beads, e 0.37, u 0.4 m/s
+    mu, rho, d, e, u = 1.8e-5, 1.2, 0.002, 0.37, 0.4
+    hand = 150 * mu * (1 - e) ** 2 * u / (e ** 3 * d ** 2) + 1.75 * rho * (1 - e) * u ** 2 / (e ** 3 * d)
+    assert abs(ergun_dp_per_m(u, rho, mu, d, e) - hand) < 1e-9
+
+
+def test_3a_dryer_hydraulics_within_limit(plant):
+    from pac import calcs
+    c = next(x for x in calcs.run_all(plant) if x.tag == "2-V-10")
+    assert c.results["pressure drop"][0] <= 5.0 * 1.01 and c.results["velocity"][0] <= 0.5
+
+
+def test_pfd_connects_every_stream_and_item(plant):
+    import re
+    import shutil
+    if not shutil.which("dot"):
+        pytest.skip("Graphviz not installed")
+    from pac import pfd
+    src = pfd.build_dot(plant)
+    for tag in plant.equipment:
+        assert f'"{tag}" [' in src, tag
+    for sid in plant.streams:
+        assert f"<b>{sid}</b>" in src, sid
+    strip = lambda t: re.sub(r'(pos|lp|xlp|bb|width|height)="?[^",\\]]*"?', "", t)  # noqa: E731
+    assert strip(src) == strip((ROOT / "docs" / "pfd" / "summary-pfd.dot").read_text()), "run python -m pac pfd"
