@@ -14,6 +14,10 @@ tools/build_plant.py     ->  areas/*/equipment|streams/*.yaml, plant.yaml   (gen
 requirements/*.yaml          REQ-* ideas, each with verified_by checks
 pac/                         engine: load, check, trace (trimmed copy of the SAF engine)
 tools/hmb_table.py       ->  docs/hmb.md
+curation/instrumentation/    control concept per area (PCC-CTL-001, assumed): loops, monitoring, interlocks
+python -m pac dexpi export ->  dexpi/area-*.xml + .svg   (DEXPI 2.0.1 via pyDEXPI, one drawn P&ID per area)
+costing/assumptions.yaml + pac/costing.py + tools/cost_report.py -> docs/cost-estimate.md (Class 5)
+curation/known_issues.yaml   open issues the owner chose to keep (still reported as errors)
 ```
 
 ## Process (4 areas)
@@ -36,7 +40,12 @@ python -m pac trace 3-V-10
 pytest -q
 ```
 
-## Status (step 1)
+## Status
+Step 2 (P&IDs and cost): four drawn DEXPI P&IDs generated from the YAML and checked for drift (REQ-PID-001);
+Class 5 estimate TPC about 60 MUSD (-30/+50 %), cost of capture about 330 USD/t at 100 t/d, all prices assumed.
+The DEXPI tools need pyDEXPI (AGPL-3.0) on Python 3.12: `pip install pydexpi`.
+
+### Step 1
 Product 100 t/d at 150 bar meets the NETL pipeline limits; capture 94 %. **Open error REQ-HEAT-001**: regeneration
 needs ~7.5 MW of steam but the flue gas can raise only ~4.3 MW above the steam saturation temperatures. See
-`python -m pac check` and the owner's decision in the project thread.
+`python -m pac check`. The owner chose to keep it open for now (curation/known_issues.yaml, KI-001).

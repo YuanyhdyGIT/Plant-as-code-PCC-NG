@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="594.0" height="420.0" viewBox="0.0 0.0 594.0 420.0">
+  <rect x="0.0" y="0.0" width="594.0" height="420.0" fill="#f0f0f0"/>
+  <metadata>DEXPI Diagram: PID-area-3-vtsa - Generated with pyDEXPI 2.1.0 - https://github.com/process-intelligence-research/pyDEXPI</metadata>
+  <g id="diagram-PID-area-3-vtsa" class="diagram">
+    <g id="EQ_3_HX_22" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="exchanger" transform="translate(398.00,132.00)">
+            <ellipse cx="0.0" cy="0.0" rx="9.0" ry="9.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+            <polyline points="-9.0,0.0 -4.0,0.0 -1.0,-5.0 2.0,5.0 5.0,0.0 9.0,0.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.35" vector-effect="non-scaling-stroke"/>
+          </g>
+        </g>
+      </g>
+      <g class="equipmenttagnamelabel">
+        <text x="398.0" y="145.5" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="3.0" fill="rgb(0,0,0)">3-HX-22</text>
+        <text x="398.0" y="149.5" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.0" fill="rgb(110,110,110)">Vacuum pump aftercooler (ground wa</text>
+      </g>
+      <g id="NZ_3_HX_22_307" class="representation-group">
+        <g id="ND_3_HX_22_307" class="representation-group"/>
+      </g>
+      <g id="NZ_3_HX_22_308" class="representation-group">
+        <g id="ND_3_HX_22_308" class="representation-group"/>
+      </g>
+    </g>
+    <g id="EQ_3_K_20" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="compressor" transform="translate(302.00,132.00)">
+            <polygon points="-15.0,-12.0 15.0,-6.0 15.0,6.0 -15.0,12.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+          </g>
+        </g>
+      </g>
+      <g class="equipmenttagnamelabel">
+        <text x="302.0" y="148.5" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="3.0" fill="rgb(0,0,0)">3-K-20</text>
+        <text x="302.0" y="152.5" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.0" fill="rgb(110,110,110)">Product vacuum pump</text>
+      </g>
+      <g id="NZ_3_K_20_305" class="representation-group">
+        <g id="ND_3_K_20_305" class="representation-group"/>
+      </g>
+      <g id="NZ_3_K_20_307" class="representation-group">
+        <g id="ND_3_K_20_307" class="representation-group"/>
+      </g>
+    </g>
+    <g id="EQ_3_K_21" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="compressor" transform="translate(302.00,202.00)">
+            <polygon points="-15.0,-12.0 15.0,-6.0 15.0,6.0 -15.0,12.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+          </g>
+        </g>
+      </g>
+      <g class="equipmenttagnamelabel">
+        <text x="302.0" y="218.5" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="3.0" fill="rgb(0,0,0)">3-K-21</text>
+        <text x="302.0" y="222.5" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.0" fill="rgb(110,110,110)">Blowdown vacuum pump</text>
+      </g>
+      <g id="NZ_3_K_21_304" class="representation-group">
+        <g id="ND_3_K_21_304" class="representation-group"/>
+      </g>
+      <g id="NZ_3_K_21_306" class="representation-group">
+        <g id="ND_3_K_21_306" class="representation-group"/>
+      </g>
+    </g>
+    <g id="EQ_3_V_10" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="vessel_v" transform="translate(206.00,132.00) scale(1.00,1.22)">
+            <polygon points="-9.0,-13.5 -8.31,-15.22 -6.36,-16.68 -3.44,-17.66 -0.0,-18.0 3.44,-17.66 6.36,-16.68 8.31,-15.22 9.0,-13.5 9.0,13.5 8.31,15.22 6.36,16.68 3.44,17.66 0.0,18.0 -3.44,17.66 -6.36,16.68 -8.31,15.22 -9.0,13.5" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+          </g>
+        </g>
+      </g>
+      <g class="equipmenttagnamelabel">
+        <text x="206.0" y="158.5" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="3.0" fill="rgb(0,0,0)">3-V-10</text>
+        <text x="206.0" y="162.5" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.0" fill="rgb(110,110,110)">13X VTSA adsorbers</text>
+      </g>
+      <g id="NZ_3_V_10_301" class="representation-group">
+        <g id="ND_3_V_10_301" class="representation-group"/>
+      </g>
+      <g id="NZ_3_V_10_302" class="representation-group">
+        <g id="ND_3_V_10_302" class="representation-group"/>
+      </g>
+      <g id="NZ_3_V_10_304" class="representation-group">
+        <g id="ND_3_V_10_304" class="representation-group"/>
+      </g>
+      <g id="NZ_3_V_10_305" class="representation-group">
+        <g id="ND_3_V_10_305" class="representation-group"/>
+      </g>
+      <g id="NZ_3_V_10_instr_4" class="representation-group">
+        <g id="ND_3_V_10_instr_4" class="representation-group"/>
+      </g>
+      <g id="NZ_3_V_10_instr_5" class="representation-group">
+        <g id="ND_3_V_10_instr_5" class="representation-group"/>
+      </g>
+    </g>
+    <g id="PS_202" class="representation-group">
+      <g class="pipingnetworksystemlabel">
+        <text x="81.0" y="122.2" text-anchor="middle" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.9" fill="rgb(0,0,0)">202</text>
+      </g>
+      <g id="SG_202" class="representation-group">
+        <g id="OPC_202_out" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="offpage_in" transform="translate(54.00,124.20)">
+                <polygon points="-10.0,-3.5 6.5,-3.5 10.0,0.0 6.5,3.5 -10.0,3.5" fill="none" stroke="rgb(0,0,0)" stroke-width="0.35" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+          <g class="offpageconnectordescriptionlabel">
+            <text x="54.0" y="119.6" text-anchor="middle" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.9" fill="rgb(0,0,0)">2-HX-12 (Area 2)</text>
+          </g>
+          <g id="ND_OPC_202_out" class="representation-group"/>
+        </g>
+        <g id="OPC_202_in" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="junction" transform="translate(110.00,111.20)">
+                <ellipse cx="0.0" cy="0.0" rx="1.2" ry="1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.35" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+          <g class="offpageconnectordescriptionlabel">
+            <text x="111.5" y="109.4" text-anchor="start" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.6" fill="rgb(110,110,110)">N-13X-FEED</text>
+          </g>
+          <g id="ND_OPC_202_in" class="representation-group"/>
+        </g>
+        <g id="PP_202" class="representation-group">
+          <g class="static">
+            <polyline points="64.0,124.2 98.0,124.2 98.0,111.2 110.0,111.2" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+          </g>
+          <g class="pipeflowarrow">
+            <g>
+              <g id="arrow" transform="translate(106.50,111.20)">
+                <polygon points="-1.5,-1.2 1.5,0.0 -1.5,1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.2" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="PS_301" class="representation-group">
+      <g class="pipingnetworksystemlabel">
+        <text x="166.94" y="130.0" text-anchor="middle" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.9" fill="rgb(0,0,0)">301</text>
+      </g>
+      <g id="SG_301" class="representation-group">
+        <g id="OPC_301_out" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="junction" transform="translate(110.00,111.20)">
+                <ellipse cx="0.0" cy="0.0" rx="1.2" ry="1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.35" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+          <g id="ND_OPC_301_out" class="representation-group"/>
+        </g>
+        <g id="PP_301" class="representation-group">
+          <g class="static">
+            <polyline points="110.0,111.2 136.88,111.2 136.88,132.0 197.0,132.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+          </g>
+          <g class="pipeflowarrow">
+            <g>
+              <g id="arrow" transform="translate(193.50,132.00)">
+                <polygon points="-1.5,-1.2 1.5,0.0 -1.5,1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.2" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="PS_302" class="representation-group">
+      <g class="pipingnetworksystemlabel">
+        <text x="242.88" y="235.0" text-anchor="start" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.9" fill="rgb(0,0,0)">302</text>
+      </g>
+      <g id="SG_302" class="representation-group">
+        <g id="OPC_302_in" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="junction" transform="translate(398.00,188.20)">
+                <ellipse cx="0.0" cy="0.0" rx="1.2" ry="1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.35" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+          <g class="offpageconnectordescriptionlabel">
+            <text x="399.5" y="186.4" text-anchor="start" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.6" fill="rgb(110,110,110)">N-STACK</text>
+          </g>
+          <g id="ND_OPC_302_in" class="representation-group"/>
+        </g>
+        <g id="CV_3_C_02" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="valve" transform="translate(303.04,237.00)">
+                <polygon points="-4.0,-2.5 4.0,2.5 4.0,-2.5 -4.0,2.5" fill="none" stroke="rgb(0,0,0)" stroke-width="0.35" vector-effect="non-scaling-stroke"/>
+                <polyline points="0.0,0.0 0.0,-6.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+                <path d="M -3.00,-6.00 A 3.00,2.50 0.00 0,1 3.00,-6.00" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+                <polyline points="-3.0,-6.0 3.0,-6.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+          <g class="valvelabel">
+            <text x="303.04" y="242.5" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.8" fill="rgb(0,0,0)">3-C-02</text>
+          </g>
+          <g id="ND_CV_3_C_02_in" class="representation-group"/>
+          <g id="ND_CV_3_C_02_out" class="representation-group"/>
+        </g>
+        <g id="PP_302_1" class="representation-group">
+          <g class="static">
+            <polyline points="215.0,132.0 236.88,132.0 236.88,237.0 299.04,237.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+          </g>
+        </g>
+        <g id="PP_302_2" class="representation-group">
+          <g class="static">
+            <polyline points="307.04,237.0 369.2,237.0 369.2,188.2 398.0,188.2" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+          </g>
+          <g class="pipeflowarrow">
+            <g>
+              <g id="arrow" transform="translate(394.50,188.20)">
+                <polygon points="-1.5,-1.2 1.5,0.0 -1.5,1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.2" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="PS_304" class="representation-group">
+      <g class="pipingnetworksystemlabel">
+        <text x="263.94" y="200.0" text-anchor="middle" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.9" fill="rgb(0,0,0)">304</text>
+      </g>
+      <g id="SG_304" class="representation-group">
+        <g id="PP_304" class="representation-group">
+          <g class="static">
+            <polyline points="215.0,151.0 240.88,151.0 240.88,202.0 287.0,202.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+          </g>
+          <g class="pipeflowarrow">
+            <g>
+              <g id="arrow" transform="translate(283.50,202.00)">
+                <polygon points="-1.5,-1.2 1.5,0.0 -1.5,1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.2" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="PS_305" class="representation-group">
+      <g class="pipingnetworksystemlabel">
+        <text x="259.94" y="130.0" text-anchor="middle" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.9" fill="rgb(0,0,0)">305</text>
+      </g>
+      <g id="SG_305" class="representation-group">
+        <g id="PP_305" class="representation-group">
+          <g class="static">
+            <polyline points="215.0,113.0 232.88,113.0 232.88,132.0 287.0,132.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+          </g>
+          <g class="pipeflowarrow">
+            <g>
+              <g id="arrow" transform="translate(283.50,132.00)">
+                <polygon points="-1.5,-1.2 1.5,0.0 -1.5,1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.2" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="PS_306" class="representation-group">
+      <g class="pipingnetworksystemlabel">
+        <text x="365.44" y="186.2" text-anchor="middle" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.9" fill="rgb(0,0,0)">306</text>
+      </g>
+      <g id="SG_306" class="representation-group">
+        <g id="OPC_306_in" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="junction" transform="translate(398.00,188.20)">
+                <ellipse cx="0.0" cy="0.0" rx="1.2" ry="1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.35" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+          <g id="ND_OPC_306_in" class="representation-group"/>
+        </g>
+        <g id="PP_306" class="representation-group">
+          <g class="static">
+            <polyline points="317.0,202.0 332.88,202.0 332.88,188.2 398.0,188.2" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+          </g>
+          <g class="pipeflowarrow">
+            <g>
+              <g id="arrow" transform="translate(394.50,188.20)">
+                <polygon points="-1.5,-1.2 1.5,0.0 -1.5,1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.2" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="PS_307" class="representation-group">
+      <g class="pipingnetworksystemlabel">
+        <text x="353.0" y="130.0" text-anchor="middle" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.9" fill="rgb(0,0,0)">307</text>
+      </g>
+      <g id="SG_307" class="representation-group">
+        <g id="PP_307" class="representation-group">
+          <g class="static">
+            <polyline points="317.0,132.0 389.0,132.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+          </g>
+          <g class="pipeflowarrow">
+            <g>
+              <g id="arrow" transform="translate(385.50,132.00)">
+                <polygon points="-1.5,-1.2 1.5,0.0 -1.5,1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.2" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="PS_308" class="representation-group">
+      <g class="pipingnetworksystemlabel">
+        <text x="424.0" y="130.0" text-anchor="middle" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.9" fill="rgb(0,0,0)">308</text>
+      </g>
+      <g id="SG_308" class="representation-group">
+        <g id="OPC_308_in" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="offpage_out" transform="translate(451.00,132.00)">
+                <polygon points="-10.0,-3.5 6.5,-3.5 10.0,0.0 6.5,3.5 -10.0,3.5" fill="none" stroke="rgb(0,0,0)" stroke-width="0.35" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+          <g class="offpageconnectordescriptionlabel">
+            <text x="451.0" y="127.4" text-anchor="middle" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.9" fill="rgb(0,0,0)">4-K-10 (Area 4)</text>
+          </g>
+          <g id="ND_OPC_308_in" class="representation-group"/>
+        </g>
+        <g id="PP_308" class="representation-group">
+          <g class="static">
+            <polyline points="407.0,132.0 441.0,132.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+          </g>
+          <g class="pipeflowarrow">
+            <g>
+              <g id="arrow" transform="translate(419.00,132.00)">
+                <polygon points="-1.5,-1.2 1.5,0.0 -1.5,1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.2" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="PS_406" class="representation-group">
+      <g class="pipingnetworksystemlabel">
+        <text x="81.0" y="96.2" text-anchor="middle" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.9" fill="rgb(0,0,0)">406</text>
+      </g>
+      <g id="SG_406" class="representation-group">
+        <g id="OPC_406_out" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="offpage_in" transform="translate(54.00,98.20)">
+                <polygon points="-10.0,-3.5 6.5,-3.5 10.0,0.0 6.5,3.5 -10.0,3.5" fill="none" stroke="rgb(0,0,0)" stroke-width="0.35" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+          <g class="offpageconnectordescriptionlabel">
+            <text x="54.0" y="93.6" text-anchor="middle" dominant-baseline="text-bottom" font-family="'Arial', Arial" font-size="1.9" fill="rgb(0,0,0)">N-CPU-LETDOWN (Area 4)</text>
+          </g>
+          <g id="ND_OPC_406_out" class="representation-group"/>
+        </g>
+        <g id="OPC_406_in" class="representation-group">
+          <g class="static">
+            <g>
+              <g id="junction" transform="translate(110.00,111.20)">
+                <ellipse cx="0.0" cy="0.0" rx="1.2" ry="1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.35" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+          <g id="ND_OPC_406_in" class="representation-group"/>
+        </g>
+        <g id="PP_406" class="representation-group">
+          <g class="static">
+            <polyline points="64.0,98.2 98.0,98.2 98.0,111.2 110.0,111.2" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+          </g>
+          <g class="pipeflowarrow">
+            <g>
+              <g id="arrow" transform="translate(106.50,111.20)">
+                <polygon points="-1.5,-1.2 1.5,0.0 -1.5,1.2" fill="rgb(0,0,0)" stroke="rgb(0,0,0)" stroke-width="0.2" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="PIF_3_C_01" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="bubble" transform="translate(206.00,92.00)">
+            <ellipse cx="0.0" cy="0.0" rx="5.5" ry="5.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+            <polyline points="-5.5,0.0 5.5,0.0" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+          </g>
+        </g>
+        <polyline points="206.0,97.5 206.0,108.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="206.0" y="89.7" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.0" fill="rgb(0,70,160)">KS</text>
+        <text x="206.0" y="94.6" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.7" fill="rgb(0,70,160)">3-C-01</text>
+      </g>
+    </g>
+    <g id="PIF_3_C_02" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="bubble" transform="translate(290.04,255.00)">
+            <ellipse cx="0.0" cy="0.0" rx="5.5" ry="5.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+            <polyline points="-5.5,0.0 5.5,0.0" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+          </g>
+        </g>
+        <polyline points="290.04,249.5 290.04,238.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
+        <polyline points="295.54,255.0 303.04,255.0 303.04,240.0" fill="none" stroke="rgb(0,70,160)" stroke-width="0.25" vector-effect="non-scaling-stroke" stroke-dasharray="2.5,0.5"/>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="290.04" y="252.7" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.0" fill="rgb(0,70,160)">PIC</text>
+        <text x="290.04" y="257.6" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.7" fill="rgb(0,70,160)">3-C-02</text>
+      </g>
+    </g>
+    <g id="PIF_3_C_03" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="bubble" transform="translate(219.00,92.00)">
+            <ellipse cx="0.0" cy="0.0" rx="5.5" ry="5.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+            <polyline points="-5.5,0.0 5.5,0.0" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+          </g>
+        </g>
+        <polyline points="219.0,97.5 219.0,101.0 206.0,101.0 206.0,108.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
+        <polyline points="224.5,92.0 206.0,92.0 206.0,109.0" fill="none" stroke="rgb(0,70,160)" stroke-width="0.25" vector-effect="non-scaling-stroke" stroke-dasharray="2.5,0.5"/>
+        <text x="207.5" y="106.5" text-anchor="start" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.6" fill="rgb(0,70,160)">LPS</text>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="219.0" y="89.7" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.0" fill="rgb(0,70,160)">TIC</text>
+        <text x="219.0" y="94.6" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.7" fill="rgb(0,70,160)">3-C-03</text>
+      </g>
+    </g>
+    <g id="PIF_3_C_04" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="bubble" transform="translate(246.41,114.00)">
+            <ellipse cx="0.0" cy="0.0" rx="5.5" ry="5.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+            <polyline points="-5.5,0.0 5.5,0.0" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+          </g>
+        </g>
+        <polyline points="246.41,119.5 246.41,130.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
+        <polyline points="251.91,114.0 302.0,114.0 302.0,119.0" fill="none" stroke="rgb(0,70,160)" stroke-width="0.25" vector-effect="non-scaling-stroke" stroke-dasharray="2.5,0.5"/>
+        <text x="303.5" y="116.5" text-anchor="start" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.6" fill="rgb(0,70,160)">VFD</text>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="246.41" y="111.7" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.0" fill="rgb(0,70,160)">PIC</text>
+        <text x="246.41" y="116.6" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.7" fill="rgb(0,70,160)">3-C-04</text>
+      </g>
+    </g>
+    <g id="PIF_3_C_05" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="bubble" transform="translate(252.41,184.00)">
+            <ellipse cx="0.0" cy="0.0" rx="5.5" ry="5.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+            <polyline points="-5.5,0.0 5.5,0.0" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+          </g>
+        </g>
+        <polyline points="252.41,189.5 252.41,200.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
+        <polyline points="257.91,184.0 302.0,184.0 302.0,189.0" fill="none" stroke="rgb(0,70,160)" stroke-width="0.25" vector-effect="non-scaling-stroke" stroke-dasharray="2.5,0.5"/>
+        <text x="303.5" y="186.5" text-anchor="start" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.6" fill="rgb(0,70,160)">VFD</text>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="252.41" y="181.7" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.0" fill="rgb(0,70,160)">PIC</text>
+        <text x="252.41" y="186.6" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.7" fill="rgb(0,70,160)">3-C-05</text>
+      </g>
+    </g>
+    <g id="PIF_3_C_06" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="bubble" transform="translate(415.50,114.00)">
+            <ellipse cx="0.0" cy="0.0" rx="5.5" ry="5.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+            <polyline points="-5.5,0.0 5.5,0.0" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+          </g>
+        </g>
+        <polyline points="415.5,119.5 415.5,130.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
+        <polyline points="421.0,114.0 398.0,114.0 398.0,122.0" fill="none" stroke="rgb(0,70,160)" stroke-width="0.25" vector-effect="non-scaling-stroke" stroke-dasharray="2.5,0.5"/>
+        <text x="399.5" y="119.5" text-anchor="start" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.6" fill="rgb(0,70,160)">CW</text>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="415.5" y="111.7" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.0" fill="rgb(0,70,160)">TIC</text>
+        <text x="415.5" y="116.6" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.7" fill="rgb(0,70,160)">3-C-06</text>
+      </g>
+    </g>
+    <g id="PIF_3_M_01" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="bubble_local" transform="translate(269.96,219.00)">
+            <ellipse cx="0.0" cy="0.0" rx="5.5" ry="5.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+          </g>
+        </g>
+        <polyline points="269.96,224.5 269.96,235.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="269.96" y="216.7" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.0" fill="rgb(0,70,160)">AI</text>
+        <text x="269.96" y="221.6" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.7" fill="rgb(0,70,160)">3-M-01</text>
+      </g>
+    </g>
+    <g id="PIF_3_M_02" class="representation-group">
+      <g class="static">
+        <g>
+          <g id="bubble_local" transform="translate(272.41,114.00)">
+            <ellipse cx="0.0" cy="0.0" rx="5.5" ry="5.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.3" vector-effect="non-scaling-stroke"/>
+          </g>
+        </g>
+        <polyline points="272.41,119.5 272.41,123.0 246.41,123.0 246.41,130.5" fill="none" stroke="rgb(0,70,160)" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g class="processinstrumentationfunctionlabel">
+        <text x="272.41" y="111.7" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.0" fill="rgb(0,70,160)">AI</text>
+        <text x="272.41" y="116.6" text-anchor="middle" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.7" fill="rgb(0,70,160)">3-M-02</text>
+      </g>
+    </g>
+    <g class="border">
+      <polygon points="20.0,20.0 574.0,20.0 574.0,400.0 20.0,400.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.7" vector-effect="non-scaling-stroke"/>
+      <polygon points="394.0,366.0 574.0,366.0 574.0,400.0 394.0,400.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.5" vector-effect="non-scaling-stroke"/>
+      <polyline points="394.0,376.0 574.0,376.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
+      <polyline points="394.0,384.0 574.0,384.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
+      <polyline points="394.0,392.0 574.0,392.0" fill="none" stroke="rgb(0,0,0)" stroke-width="0.25" vector-effect="non-scaling-stroke"/>
+      <text x="397.0" y="371.0" text-anchor="start" dominant-baseline="middle" font-family="'Arial', Arial" font-size="3.0" fill="rgb(0,0,0)">pcc-ng  |  CO2 capture from NGCC flue gas, VTSA on zeolite 13X</text>
+      <text x="397.0" y="380.0" text-anchor="start" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.6" fill="rgb(0,0,0)">P&amp;ID  Area 3: CO2 capture, VTSA on zeolite 13X</text>
+      <text x="397.0" y="388.0" text-anchor="start" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.0" fill="rgb(0,0,0)">Drawing PCC-PID-03   from PCC-SIM-001   sheet A2   DEXPI 2.0.1</text>
+      <text x="397.0" y="396.0" text-anchor="start" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.8" fill="rgb(110,110,110)">GENERATED FROM CODE (python -m pac dexpi export). Do not edit: change the YAML and regenerate.</text>
+      <text x="26.0" y="253.0" text-anchor="start" dominant-baseline="middle" font-family="'Arial', Arial" font-size="2.4" fill="rgb(0,0,0)">INTERLOCKS AND NOTES</text>
+      <text x="26.0" y="259.4" text-anchor="start" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.8" fill="rgb(0,0,0)">3-I-01: High CO2 in raffinate -&gt; End the adsorption step early (sequencer 3-C-01)  (via 3-M-01)</text>
+      <text x="26.0" y="28.0" text-anchor="start" dominant-baseline="middle" font-family="'Arial', Arial" font-size="1.8" fill="rgb(110,110,110)">Legend: solid = process line (number, size); dashed blue = instrument signal; circle with bar = DCS function, plain circle = field indicator; pentagon = off-page connector (other sheet); dot = junction; kW / VFD = heater power / drive speed; CW / HPS / LPS / BFW / REF / HTR = ground water / HP steam / LP steam / boiler feed water / refrigerant / heating-medium valve as final element.</text>
+    </g>
+  </g>
+</svg>

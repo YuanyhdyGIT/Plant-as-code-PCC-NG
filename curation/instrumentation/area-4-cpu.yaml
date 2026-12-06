@@ -1,0 +1,17 @@
+# Control concept for Area 4 (CO2 compression, purification and pumping). Document PCC-CTL-001, status assumed.
+source: "PCC-CTL-001#area=4"
+loops:
+  4-C-01: {letters: PIC, function: Compressor suction pressure, measured_on: "308", final_element: {type: vfd, at: 4-K-10}, source: "PCC-CTL-001#area=4;4-C-01"}
+  4-C-02: {letters: TIC, function: Cold box outlet temperature (refrigerant), measured_on: "402", final_element: {type: utility_valve, at: 4-HX-20, label: REF}, source: "PCC-CTL-001#area=4;4-C-02"}
+  4-C-03: {letters: PIC, function: CPU pressure (vent back-pressure / let-down to 13X feed), measured_on: 4-D-30, final_element: {type: control_valve, at: "405"}, source: "PCC-CTL-001#area=4;4-C-03"}
+  4-C-04: {letters: LIC, function: Flash drum level, measured_on: 4-D-30, final_element: {type: control_valve, at: "404"}, source: "PCC-CTL-001#area=4;4-C-04"}
+  4-C-05: {letters: TIC, function: Stripper reboiler temperature (heat from CPU feed), measured_on: 4-C-31, final_element: {type: utility_valve, at: 4-C-31, label: HTR}, source: "PCC-CTL-001#area=4;4-C-05"}
+  4-C-06: {letters: LIC, function: Stripper sump level, measured_on: 4-C-31, final_element: {type: vfd, at: 4-P-40}, source: "PCC-CTL-001#area=4;4-C-06"}
+  4-C-07: {letters: PIC, function: Delivery pressure to pipeline (150 bar), measured_on: "410", final_element: {type: control_valve, at: "410"}, source: "PCC-CTL-001#area=4;4-C-07"}
+monitoring:
+  4-M-01: {letters: AI, function: O2 analyser on product (spec 10 ppmv), measured_on: "410", source: "PCC-CTL-001#area=4;4-M-01"}
+  4-M-02: {letters: AI, function: Moisture analyser into cold box (1 ppmv), measured_on: "412", source: "PCC-CTL-001#area=4;4-M-02"}
+  4-M-03: {letters: FI, function: CO2 export flow (custody meter), measured_on: "410", source: "PCC-CTL-001#area=4;4-M-03"}
+interlocks:
+  4-I-01: {cause: High O2 in product, uses: 4-M-01, action: Close export valve; recycle product to stripper feed, source: "PCC-CTL-001#area=4;4-I-01"}
+  4-I-02: {cause: High moisture into cold box, uses: 4-M-02, action: Trip cold box feed (freezing risk), source: "PCC-CTL-001#area=4;4-I-02"}

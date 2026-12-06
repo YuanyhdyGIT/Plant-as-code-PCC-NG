@@ -34,3 +34,9 @@ requirements:
     source: "PCC-SIM-001#totals"
     status: confirmed
     verified_by: [check_model_in_sync]
+  - id: REQ-PID-001
+    statement: Each area has a DEXPI 2.0.1 P&ID generated from the YAML plant, and the committed P&IDs equal what the code generates now (YAML is master, the P&ID is a view).
+    category: traceability
+    source: "ARXIV-2610-40239#plant-as-code"
+    status: confirmed
+    verified_by: [check_dexpi_in_sync]

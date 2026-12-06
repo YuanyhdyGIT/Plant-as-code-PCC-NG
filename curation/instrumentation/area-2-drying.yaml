@@ -1,0 +1,14 @@
+# Control concept for Area 2 (3A drying). Document PCC-CTL-001, status assumed.
+source: "PCC-CTL-001#area=2"
+loops:
+  2-C-01: {letters: KS, function: Dryer switching sequence (adsorb 8 h / heat 4 h / cool 3 h / standby 1 h), measured_on: 2-V-10, final_element: {type: none}, source: "PCC-CTL-001#area=2;2-C-01"}
+  2-C-02: {letters: TIC, function: Regeneration gas temperature (HP steam), measured_on: "204", final_element: {type: utility_valve, at: 2-HX-11, label: HPS}, source: "PCC-CTL-001#area=2;2-C-02"}
+  2-C-03: {letters: FIC, function: Regeneration loop flow, measured_on: "203", final_element: {type: vfd, at: 2-B-14}, source: "PCC-CTL-001#area=2;2-C-03"}
+  2-C-04: {letters: TIC, function: Dry gas temperature to 13X, measured_on: "202", final_element: {type: utility_valve, at: 2-HX-12}, source: "PCC-CTL-001#area=2;2-C-04"}
+  2-C-05: {letters: TIC, function: Loop cooler outlet temperature, measured_on: "207", final_element: {type: utility_valve, at: 2-HX-13}, source: "PCC-CTL-001#area=2;2-C-05"}
+  2-C-06: {letters: LIC, function: Loop condenser level (condensate to drain), measured_on: 2-HX-13, final_element: {type: control_valve, at: "206"}, source: "PCC-CTL-001#area=2;2-C-06"}
+monitoring:
+  2-M-01: {letters: AI, function: Moisture analyser (dew point) on dry gas, measured_on: "201", source: "PCC-CTL-001#area=2;2-M-01"}
+  2-M-02: {letters: TI, function: Regeneration gas exit temperature (end of heating), measured_on: "205", source: "PCC-CTL-001#area=2;2-M-02"}
+interlocks:
+  2-I-01: {cause: High moisture in dry gas, uses: 2-M-01, action: Switch dryers; if no bed is ready, stop feed to the 13X, source: "PCC-CTL-001#area=2;2-I-01"}

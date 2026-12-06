@@ -65,3 +65,10 @@ def test_isotherm_fit_quality():
     import yaml
     fit = yaml.safe_load((ROOT / "thermo" / "isotherms_13x.yaml").read_text())
     assert fit["components"]["CO2"]["fit"]["rms_relative_error"] < 0.05
+
+
+def test_cost_estimate_covers_every_item(plant):
+    from pac import costing
+    c = costing.estimate(plant)
+    assert {r["tag"] for r in c["equipment"]} == set(plant.equipment)
+    assert c["low"] < c["tpc"] < c["high"] and c["cost_of_capture"] > 0

@@ -38,6 +38,12 @@ documents:
     revision: v1
     kind: published
     note: Method paper in the project files; the traceability rules follow it.
+  PCC-CTL-001:
+    title: 'PCC-NG control concept: loops, monitoring and interlocks per area (curation/instrumentation/*.yaml)'
+    revision: '0'
+    kind: assumption
+    note: Written for this demo; no process narrative exists for PCC-NG. For owner
+      review.
   PAC-ASSUMPTION:
     title: PCC-NG engineering assumptions (basis/assumptions.yaml)
     revision: '0'

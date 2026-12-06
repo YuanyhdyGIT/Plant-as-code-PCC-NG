@@ -5,3 +5,4 @@ numpy>=1.26
 scipy>=1.11
 CoolProp>=6.6
 pytest>=7
+pydexpi>=2.1   # DEXPI P&IDs (AGPL-3.0), Python 3.12

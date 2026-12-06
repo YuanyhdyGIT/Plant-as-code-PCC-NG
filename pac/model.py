@@ -22,6 +22,7 @@ class Plant:
     nodes: dict = dataclasses.field(default_factory=dict)
     basis: dict = dataclasses.field(default_factory=dict)
     assumptions: dict = dataclasses.field(default_factory=dict)
+    legs: dict = dataclasses.field(default_factory=dict)       # unnumbered connections (none in PCC-NG; kept for the DEXPI engine)
 
     def q(self, obj, path):
         """Value at a dotted path, e.g. q(eq, 'process.duty_kw')."""

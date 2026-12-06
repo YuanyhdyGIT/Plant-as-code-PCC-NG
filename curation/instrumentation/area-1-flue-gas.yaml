@@ -1,0 +1,18 @@
+# Control concept for Area 1 (flue gas heat recovery and cooling). PCC-NG has no process narrative:
+# these loops are this repo's control concept (document PCC-CTL-001), status assumed, for the owner to review.
+# final_element.type: control_valve (in line `at`), vfd (drive at `at`), utility_valve (utility valve on equipment `at`), none.
+source: "PCC-CTL-001#area=1"
+loops:
+  1-C-01: {letters: PIC, function: Flue gas take-off pressure (protects the NGCC HRSG duct), measured_on: "101", final_element: {type: vfd, at: 1-B-10}, source: "PCC-CTL-001#area=1;1-C-01"}
+  1-C-02: {letters: PIC, function: HP steam header pressure, measured_on: 1-HX-10, final_element: {type: utility_valve, at: 1-HX-10, label: HPS}, source: "PCC-CTL-001#area=1;1-C-02"}
+  1-C-03: {letters: PIC, function: LP steam header pressure, measured_on: 1-HX-10, final_element: {type: utility_valve, at: 1-HX-10, label: LPS}, source: "PCC-CTL-001#area=1;1-C-03"}
+  1-C-04: {letters: LIC, function: HP and LP steam drum levels (boiler feed water), measured_on: 1-HX-10, final_element: {type: utility_valve, at: 1-HX-10, label: BFW}, source: "PCC-CTL-001#area=1;1-C-04"}
+  1-C-05: {letters: TIC, function: DCC gas outlet temperature (ground water to DCC water cooler), measured_on: "104", final_element: {type: utility_valve, at: 1-HX-21}, source: "PCC-CTL-001#area=1;1-C-05"}
+  1-C-06: {letters: LIC, function: DCC sump level (net condensate to drain), measured_on: 1-C-20, final_element: {type: control_valve, at: "105"}, source: "PCC-CTL-001#area=1;1-C-06"}
+monitoring:
+  1-M-01: {letters: AI, function: "Flue gas analyser (CO2, O2, H2O) at take-off", measured_on: "101", source: "PCC-CTL-001#area=1;1-M-01"}
+  1-M-02: {letters: TI, function: Steam generator outlet temperature, measured_on: "102", source: "PCC-CTL-001#area=1;1-M-02"}
+interlocks:
+  1-I-01: {cause: Low-low steam drum level, uses: 1-C-04, action: Stop fan 1-B-10 (flue gas bypasses the capture plant), source: "PCC-CTL-001#area=1;1-I-01"}
+gaps:
+  - "Heat gap REQ-HEAT-001 (known issue KI-001): steam demand exceeds what 1-HX-10 can raise; no steam import or firing is drawn."

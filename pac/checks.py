@@ -384,6 +384,37 @@ def check_isotherm_range(p: Plant):
                           r["id"], (f"PAC-ASSUMPTION#{key}", "JASCHIK-2020#table=1-3"))
 
 
+# ---------------------------------------------------------------- P&ID (DEXPI) in sync with the code
+@check
+def check_dexpi_in_sync(p: Plant):
+    """Every committed DEXPI P&ID equals what the YAML model generates now (no hand edits, no stale export)."""
+    files = sorted((p.root / "dexpi").glob("*.xml"))
+    if not files:
+        return
+    try:
+        from .dexpi import trace as dtrace
+        from .dexpi.export import area_scopes
+    except ImportError:
+        yield Finding("check_dexpi_in_sync", "info", "dexpi", "pydexpi not installed: P&ID sync not checked", "REQ-PID-001")
+        return
+    scopes = area_scopes(p)
+    for f in files:
+        if f.stem not in scopes:
+            yield Finding("check_dexpi_in_sync", "warning", f.name, "no export scope defines this P&ID", "REQ-PID-001")
+            continue
+        graphics = []
+        for d in dtrace.drift(p, f.stem, f):
+            if d.get("domain") == "graphics":
+                graphics.append(d)
+            elif d.get("domain") != "metadata":
+                yield Finding("check_dexpi_in_sync", "error", d.get("key") or d["id"], f"{f.name}: {d['text']}", "REQ-PID-001")
+        if graphics:
+            yield Finding("check_dexpi_in_sync", "warning", f.name, f"{len(graphics)} drawing change(s) not in the generated layout "
+                          f"(first: {graphics[0]['text']}); keep them with `python -m pac dexpi pull-layout` or regenerate", "REQ-PID-001")
+    for name in sorted(set(scopes) - {f.stem for f in files}):
+        yield Finding("check_dexpi_in_sync", "warning", name, f"no P&ID for {name}: run `python -m pac dexpi export`", "REQ-PID-001")
+
+
 # ---------------------------------------------------------------- run
 def run_all(p: Plant) -> list[Finding]:
     out = []
@@ -396,4 +427,10 @@ def run_all(p: Plant) -> list[Finding]:
             if w["check"] == f.check and w["obj"] == f.obj and f.severity in ("error", "warning"):
                 f.message += f"  [WAIVED by {w['approved_by']} {w['date']}: {w['reason']}]"
                 f.severity = "waived"
+    kf = p.root / "curation" / "known_issues.yaml"
+    known = (yaml.safe_load(kf.read_text()) or {}).get("known_issues") or [] if kf.exists() else []
+    for f in out:
+        for k in known:
+            if k["check"] == f.check and k["obj"] == f.obj and f.severity == "error" and k.get("status") == "open":
+                f.message += f"  [known issue {k['id']}, kept open by {k['decided_by'].split()[0]} {k['date']}]"
     return out
