@@ -422,6 +422,33 @@ def check_dexpi_in_sync(p: Plant):
         yield Finding("check_dexpi_in_sync", "warning", name, f"no P&ID for {name}: run `python -m pac dexpi export`", "REQ-PID-001")
 
 
+@check
+def check_design_calcs(p: Plant):
+    """Every heat exchanger, adsorber and column has a design calculation with sourced inputs, and its results stay in limits."""
+    if not (p.root / "calcs" / "basis.yaml").exists():
+        return
+    try:
+        from . import calcs
+        recs = calcs.run_all(p)
+    except ImportError as ex:
+        yield Finding("check_design_calcs", "info", "calcs", f"design calculations not checked ({ex})", "REQ-CALC-001")
+        return
+    done = {c.tag for c in recs}
+    for tag, e in sorted(p.equipment.items()):
+        if e["type"] in ("heat_exchanger", "adsorber", "column", "reactor") and tag not in done:
+            yield Finding("check_design_calcs", "error", tag, f"no design calculation for this {e['type']}", "REQ-CALC-001")
+    for c in recs:
+        for name, v, unit, src in c.inputs:
+            doc = (src or "").split("#")[0]
+            if doc not in p.documents:
+                yield Finding("check_design_calcs", "error", c.tag, f"input '{name}' has no registered source ({src})", "REQ-CALC-001")
+        for sev, msg in c.findings:
+            yield Finding("check_design_calcs", sev, c.tag, msg, "REQ-CALC-002")
+        if not any(f[0] in ("error", "warning") for f in c.findings):
+            yield Finding("check_design_calcs", "info", c.tag, "design calculation within limits: " +
+                          "; ".join(f"{k} {v:,.3g} {u}" for k, (v, u) in c.results.items()), "REQ-CALC-002")
+
+
 # ---------------------------------------------------------------- run
 def run_all(p: Plant) -> list[Finding]:
     out = []

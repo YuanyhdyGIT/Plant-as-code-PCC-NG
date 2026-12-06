@@ -17,7 +17,7 @@ by_tag:    # items that need their own basis (size key may be a derived quantity
   1-P-21:  {size: power_kw, base_size: 20, base_usd: 40000, exponent: 0.6, count: 2, note: "1 + 1 spare"}
   2-V-10:  {size: vessel_m3, base_size: 20, base_usd: 200000, exponent: 0.6, count: 2, note: "3A adsorber vessel, per vessel"}
   3-V-10:  {size: vessel_m3, base_size: 20, base_usd: 360000, exponent: 0.6, count_key: [beds, trains], note: "13X adsorber with internal heating/cooling tubes (x1.8 plain vessel), per vessel"}
-  3-K-20:  {size: power_kw, base_size: 300, base_usd: 300000, exponent: 0.7, count: 2, note: "per pump, one per train"}
+  3-K-20:  {size: power_kw, base_size: 300, base_usd: 300000, exponent: 0.7, count: 2, per_unit: true, note: "per pump, one per train; the model power is the total of both"}
   4-V-15:  {flat_usd: 150000, note: "molecular sieve guard dryer package, 2 beds"}
   4-HX-20: {size: duty_kw, base_size: 400, base_usd: 900000, exponent: 0.6, note: "brazed aluminium cold box"}
   4-D-30:  {flat_usd: 80000}

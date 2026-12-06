@@ -1,0 +1,224 @@
+# Class 3 estimate (AACE 18R-97 Class 3, budget authorization, expected accuracy -20 % / +30 %).
+# Same method as the SAF project. Every purchased cost comes from a published correlation:
+#
+#   offset form:  C_ref = a + b * S^n                       (Towler & Sinnott 2010)
+#   lnquad form:  C_ref = exp(K1 + K2 ln S + K3 (ln S)^2)    (Seider et al. 2016, Table 16.32)
+#
+#   Below the valid range: C = C(s_ref) * max(S / s_ref, min_ratio) ^ exponent      (six-tenths rule)
+#   Above the valid range: N = ceil(S / s_max) parallel units of S / N each        (no extrapolation upward)
+#   Escalation and material: C * CEPCI_target / CEPCI_year * F_material
+#
+# Correlation data were read from the openpytea cost_correlations.csv (OPENPYTEA), which transcribes the books.
+# Sizes come from the plant model and costing/sizing.yaml. Items with no public correlation carry the
+# Class 5 value as a vendor allowance and are listed as such.
+basis: {currency: USD, year: 2025, class: "AACE Class 3", accuracy: "-20 % / +30 %", source: "PAC-ASSUMPTION#class 3 basis"}
+exponent: 0.6
+min_ratio: 0.1
+target_year: 2025
+contingency: 0.20       # on direct + indirect (Class 5 uses 0.30)
+cepci:                  # Chemical Engineering Plant Cost Index, annual averages
+  2010: 550.8
+  2013: 567.3
+  2024: 800.0
+  2025: 812.8           # 2024 x 1.016 (2025 average 1.6 % above 2024)
+cepci_source: ["OPENPYTEA#cepci_values.csv", "CEPCI-2025#article"]
+material_factors: {CS: 1.0, SS: 1.3, as_quoted: 1.0}   # Towler & Sinnott Table 7.3 style, relative to CS
+
+references:
+  vessel_cs:
+    description: "Pressure vessel, vertical, carbon steel (Towler & Sinnott 2010, Table 7.2)"
+    form: offset
+    a: 11600
+    b: 34
+    n: 0.85
+    s_ref: 160
+    s_max: 250000
+    unit: "kg shell mass"
+    year: 2010
+    material: as_quoted
+    source: "TOWLER-2010#table=7.2;item=vertical CS pressure vessel"
+  shell_tube:
+    description: "Shell-and-tube exchanger, floating head, CS (Towler & Sinnott 2010, Table 7.2)"
+    form: offset
+    a: 32000
+    b: 70
+    n: 1.2
+    s_ref: 10
+    s_max: 1000
+    unit: "m2"
+    year: 2010
+    material: as_quoted
+    source: "TOWLER-2010#table=7.2;item=floating head shell and tube"
+  u_tube:
+    description: "Shell-and-tube exchanger, U-tube, CS (Towler & Sinnott 2010, Table 7.2); used for the tube bundles inside the 13X beds"
+    form: offset
+    a: 28000
+    b: 54
+    n: 1.2
+    s_ref: 10
+    s_max: 1000
+    unit: "m2"
+    year: 2010
+    material: as_quoted
+    source: "TOWLER-2010#table=7.2;item=U-tube shell and tube"
+  plate_frame:
+    description: "Plate-and-frame exchanger, 304 SS (Towler & Sinnott 2010, Table 7.2)"
+    form: offset
+    a: 1600
+    b: 210
+    n: 0.95
+    s_ref: 1
+    s_max: 500
+    unit: "m2"
+    year: 2010
+    material: as_quoted
+    source: "TOWLER-2010#table=7.2;item=plate and frame exchanger"
+  kettle_reboiler:
+    description: "Kettle reboiler, U-tube, CS (Towler & Sinnott 2010, Table 7.2)"
+    form: offset
+    a: 29000
+    b: 400
+    n: 0.9
+    s_ref: 10
+    s_max: 500
+    unit: "m2"
+    year: 2010
+    material: as_quoted
+    source: "TOWLER-2010#table=7.2;item=U-tube kettle reboiler"
+  turbo_blower:
+    description: "Centrifugal turbo blower, cast iron (Seider et al. 2016, Table 16.32)"
+    form: lnquad
+    K: [7.0187, 0.79, 0.0]
+    s_ref: 5
+    s_max: 1000
+    unit: "hp shaft power"
+    year: 2013
+    material: as_quoted
+    source: "SEIDER-2016#table=16.32;item=centrifugal turbo blower"
+  liquid_ring_vacuum:
+    description: "Liquid-ring vacuum pump, SS (Seider et al. 2016, Table 16.32)"
+    form: offset
+    a: 0
+    b: 8250
+    n: 0.35
+    s_ref: 50
+    s_max: 350
+    unit: "ft3/min at suction"
+    year: 2013
+    material: as_quoted
+    source: "SEIDER-2016#table=16.32;item=liquid-ring vacuum pump"
+  recip_compressor:
+    description: "Reciprocating compressor, CS (Towler & Sinnott 2010, Table 7.2); proxy for the large product vacuum pumps (no public vacuum-pump correlation reaches 30,000 m3/h)"
+    form: offset
+    a: 260000
+    b: 2700
+    n: 0.75
+    s_ref: 93
+    s_max: 16800
+    unit: "kW driver power"
+    year: 2010
+    material: as_quoted
+    source: "TOWLER-2010#table=7.2;item=reciprocating compressor"
+  centrifugal_compressor:
+    description: "Centrifugal compressor, CS (Towler & Sinnott 2010, Table 7.2)"
+    form: offset
+    a: 580000
+    b: 20000
+    n: 0.6
+    s_ref: 75
+    s_max: 30000
+    unit: "kW driver power"
+    year: 2010
+    material: as_quoted
+    source: "TOWLER-2010#table=7.2;item=centrifugal compressor"
+  pump_centrifugal:
+    description: "Single-stage centrifugal pump, CS (Towler & Sinnott 2010, Table 7.2)"
+    form: offset
+    a: 8000
+    b: 240
+    n: 0.9
+    s_ref: 0.2
+    s_max: 126
+    unit: "L/s"
+    year: 2010
+    material: as_quoted
+    source: "TOWLER-2010#table=7.2;item=single-stage centrifugal pump"
+  refrigeration:
+    description: "Packaged mechanical refrigerator (Towler & Sinnott 2010, Table 7.2)"
+    form: offset
+    a: 24000
+    b: 3500
+    n: 0.9
+    s_ref: 50
+    s_max: 1500
+    unit: "kW evaporator duty"
+    year: 2010
+    material: as_quoted
+    source: "TOWLER-2010#table=7.2;item=packaged mechanical refrigerator"
+  pall_cs_2in:
+    description: "Pall rings, CS, 2 in (Seider et al. 2016, Table 16.32)"
+    form: offset
+    a: 0
+    b: 36
+    n: 1
+    s_ref: 0
+    s_max: 1.0e+12
+    unit: "ft3 bulk volume"
+    year: 2013
+    material: as_quoted
+    source: "SEIDER-2016#table=16.32;item=Pall rings CS 2 in"
+  pall_cs_1in:
+    description: "Pall rings, CS, 1 in (Seider et al. 2016, Table 16.32)"
+    form: offset
+    a: 0
+    b: 56
+    n: 1
+    s_ref: 0
+    s_max: 1.0e+12
+    unit: "ft3 bulk volume"
+    year: 2013
+    material: as_quoted
+    source: "SEIDER-2016#table=16.32;item=Pall rings CS 1 in"
+  molecular_sieve:
+    description: "Molecular sieves (Seider et al. 2016, Table 16.32); used for the 13X and 3A first fills"
+    form: offset
+    a: 0
+    b: 85
+    n: 1
+    s_ref: 0
+    s_max: 1.0e+12
+    unit: "ft3 bulk volume"
+    year: 2013
+    material: as_quoted
+    source: "SEIDER-2016#table=16.32;item=molecular sieves"
+  vendor_allowance:
+    description: "No public correlation fits: the Class 5 purchased cost is carried"
+    unit: "-"
+    year: 2025
+    material: as_quoted
+    source: "PAC-ASSUMPTION#costing"
+
+# Which reference and size each item uses. size keys are computed in pac/costing.py (sizes()).
+items:
+  1-B-10: [{ref: turbo_blower, size: shaft_hp}]
+  1-C-20: [{ref: vessel_cs, size: shell_mass}, {ref: pall_cs_2in, size: packing_ft3}]
+  1-HX-10: [{ref: shell_tube, size: area_m2, note: "proxy for finned-tube HRSG modules; ducting and drums sit in the piping factor"}]
+  1-HX-21: [{ref: plate_frame, size: area_m2}]
+  1-P-21: [{ref: pump_centrifugal, size: flow_l_s}]
+  2-B-14: [{ref: turbo_blower, size: shaft_hp}]
+  2-HX-11: [{ref: shell_tube, size: area_m2}]
+  2-HX-12: [{ref: shell_tube, size: area_m2}]
+  2-HX-13: [{ref: shell_tube, size: area_m2}]
+  2-V-10: [{ref: vessel_cs, size: shell_mass}]
+  3-HX-22: [{ref: shell_tube, size: area_m2}]
+  3-K-20: [{ref: recip_compressor, size: power_kw}]
+  3-K-21: [{ref: liquid_ring_vacuum, size: suction_cfm}]
+  3-V-10: [{ref: vessel_cs, size: shell_mass}, {ref: u_tube, size: tube_area_m2}]
+  4-C-31: [{ref: vessel_cs, size: shell_mass}, {ref: pall_cs_1in, size: packing_ft3}, {ref: kettle_reboiler, size: reboiler_m2}]
+  4-D-30: [{ref: vessel_cs, size: shell_mass}]
+  4-HX-20: [{ref: vendor_allowance}]
+  4-K-10: [{ref: centrifugal_compressor, size: power_kw}]
+  4-P-40: [{ref: vendor_allowance, note: "150 bar CO2 pump: single-stage correlation does not apply"}]
+  4-PKG-50: [{ref: refrigeration, size: refrigeration_kw}]
+  4-V-15: [{ref: vessel_cs, size: shell_mass, note: "sieve fill is small and not priced separately"}]
+sorbent_fill: {ref: molecular_sieve}

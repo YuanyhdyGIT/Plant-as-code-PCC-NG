@@ -17,6 +17,14 @@ tools/hmb_table.py       ->  docs/hmb.md
 curation/instrumentation/    control concept per area (PCC-CTL-001, assumed): loops, monitoring, interlocks
 python -m pac dexpi export ->  dexpi/area-*.xml + .svg   (DEXPI 2.0.1 via pyDEXPI, one drawn P&ID per area)
 costing/assumptions.yaml + pac/costing.py + tools/cost_report.py -> docs/cost-estimate.md (Class 5)
+costing/sizing.yaml          exchanger areas (Q/U.LMTD), vessel shells, packing for Class 3/2 (all assumed)
+costing/class3_references.yaml   published correlations (Towler & Sinnott 2010, Seider 2016) + CEPCI
+costing/class2_quotes.yaml   owner quotes; start value = material mass x price x 30
+tools/cost_report_classes.py -> docs/cost-estimate-class3.md, docs/cost-estimate-class2.md
+tools/cost_workbook_classes.py -> costing/capex-estimate-class3.xlsx, -class2.xlsx (live formulas)
+tools/design_summary.py  ->  docs/design-summary.md   (basis, results, equipment, checks, P&IDs, costs, open points)
+python -m pac pfd        ->  docs/pfd/summary-pfd.dot/.svg/.pdf   one-page PFD, all streams + utility lines (needs Graphviz)
+calcs/basis.yaml + python -m pac calcs -> docs/design-calcs.md   HX, adsorber and column calcs (REQ-CALC-001/002)
 curation/known_issues.yaml   open issues the owner chose to keep (still reported as errors)
 ```
 
@@ -41,7 +49,20 @@ pytest -q
 ```
 
 ## Status
-Step 2 (P&IDs and cost): four drawn DEXPI P&IDs generated from the YAML and checked for drift (REQ-PID-001);
+Step 4 (PFD and design calculations): one-page PFD generated from the model, each area laid out by Graphviz dot and
+placed on one page, links between areas routed by neato (no off-page connectors). Design calcs for 7 exchangers,
+3 adsorbers and 2 columns with sourced inputs (Engineering ToolBox U ranges, Ergun 1952, CoolProp, assumptions).
+The calcs resized the 3A dryers (3 vessels in parallel per bed to keep 5 kPa) and the stripper (D 0.2 m); open
+warning: 3A regeneration is modelled as a cycle average, heating in 4 h needs about twice the heater duty.
+
+Step 3 (design summary, Class 3 and Class 2 CAPEX): docs/design-summary.md generated from the repo.
+Class 3 TPC about 56 MUSD (-20/+30 %), 316 USD/t, from published correlations; Class 2 has no quotes yet, so its
+start values (mass x price x 30) give about 88 MUSD. Class 5 is now about 59 MUSD (product vacuum pumps were costed
+at the total power each; fixed to per-unit power). Refresh reports with `python tools/cost_report.py`,
+`python tools/cost_report_classes.py`, `python tools/design_summary.py`; a test fails if they are stale.
+
+### Step 2
+Four drawn DEXPI P&IDs generated from the YAML and checked for drift (REQ-PID-001);
 Class 5 estimate TPC about 60 MUSD (-30/+50 %), cost of capture about 330 USD/t at 100 t/d, all prices assumed.
 The DEXPI tools need pyDEXPI (AGPL-3.0) on Python 3.12: `pip install pydexpi`.
 

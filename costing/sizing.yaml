@@ -1,0 +1,58 @@
+# Equipment sizes for the Class 3 and Class 2 estimates that the process model does not give.
+# Duties, flows, powers, sorbent masses and temperatures come from the plant model (PCC-SIM-001);
+# everything written in this file is an ASSUMPTION (source PAC-ASSUMPTION#costing-sizing).
+# pac/costing.py: sizes() turns this file plus the model into areas, shell masses and machine sizes.
+source: "PAC-ASSUMPTION#costing-sizing"
+
+# Heat exchangers: area = duty / (U * LMTD), LMTD counter-current.
+# A temperature is a number (degC), "stream:<id>" (model stream temperature), "process:<key>" (this item's
+# process value), "<tag>:<key>" (another item's process value) or "assumption:<A-ID>" (basis/assumptions.yaml).
+# U values are mid-range picks from typical overall coefficients (Towler & Sinnott 2nd ed. Table 19.1;
+# Engineering ToolBox "Overall heat transfer coefficients"), on the bare-tube area.
+ground_water: {in: 25.0, out: 35.0}     # OWNER-DB-20261206 supply 25 degC; A-GW-RISE 10 K
+heat_exchangers:
+  1-HX-10: {U: 40, hot: ["stream:101", "stream:102"], cold: ["assumption:A-HRSG-BFW", "process:t_sat_hp"],
+            note: "finned-tube HP+LP waste heat steam generator, U on bare tube; sized on the duty it can raise (4.97 MW), not on the demand"}
+  1-HX-21: {U: 2500, hot: [43.0, 28.0], cold: ground_water,
+            note: "plate exchanger; DCC water 43 -> 28 degC (4.25 MW at 244 m3/h is a 15 K rise; supply 3 K above ground water)"}
+  2-HX-11: {U: 50, hot: ["1-HX-10:t_sat_hp", "1-HX-10:t_sat_hp"], cold: ["stream:203", "stream:204"], note: "condensing HP steam to low-pressure gas"}
+  2-HX-12: {U: 50, hot: ["stream:201", "stream:202"], cold: ground_water, note: "low-pressure gas to water"}
+  2-HX-13: {U: 70, hot: ["stream:205", "stream:206"], cold: ground_water, note: "gas with condensing water vapour: top of the gas/liquid range"}
+  3-HX-22: {U: 70, hot: ["stream:307", "stream:308"], cold: ground_water, note: "CO2 with condensing water vapour: top of the gas/liquid range"}
+  4-HX-20: {U: 300, lmtd: 5.0, note: "brazed aluminium plate-fin cold box, 5 K mean approach"}
+# Heat-exchange tubes inside each 13X bed: LP steam heats the bed from T_ads to T_des during the heat step
+# (one bed per train at a time); the same tubes cool it with ground water.
+bed_tubes:
+  3-V-10: {U: 60, duty: "process:steam_kw", per: trains, hot: ["1-HX-10:t_sat_lp", "1-HX-10:t_sat_lp"],
+           cold: ["process:T_ads_C", "process:T_des_C"], note: "packed bed to tube wall"}
+# Reboiler of the CO2 stripper, heated by warm CO2 from the compressor discharge
+reboilers:
+  4-C-31: {U: 300, lmtd: 10.0, duty: "process:reboiler_kw"}
+
+# Vessels: shell + two 2:1 heads, carbon steel SA-516-70 (low-temperature grade in the CPU).
+vessel:
+  density_kg_m3: 7850
+  allowable_stress_mpa: 138     # SA-516-70 up to ~340 degC (ASME II-D)
+  joint_efficiency: 0.85
+  corrosion_allowance_mm: 3.0
+  head_area_factor: 1.09        # 2:1 ellipsoidal head blank area / D^2
+  nozzle_support_allowance: 0.25
+  # Minimum practical wall (Towler & Sinnott 2nd ed. section 14.5), by inside diameter, before corrosion allowance
+  min_wall_mm: [[1.0, 5], [2.0, 7], [2.5, 9], [3.0, 10], [3.5, 12], [99, 14]]
+  vacuum_stiffening_allowance: 0.15   # extra mass for stiffening rings on vessels in vacuum service
+vessels:
+  2-V-10: {volume: sorbent, hydraulic: {stream: "104", particle_mm: 3.0, eps: 0.37, dp_max_kpa: 5.0, u_max: 0.5, d_max_m: 5.0},
+           tt_min_extra_m: 1.5, design_barg: 3.5,
+           note: "3A dryer, 180 degC regeneration; flow area set by the Ergun limit (A-DP-DRY), vessels in parallel above A-BED-DMAX"}
+  3-V-10: {volume: sorbent, diameter: "process:diameter_m", tt_min_extra_m: 1.0, design_barg: 3.5, vacuum: true,
+           note: "13X bed, D from the model; T-T at least bed depth + 1 m for distributors"}
+  1-C-20: {diameter_from_gas: {stream: "103", velocity_m_s: 2.0}, tt_m: 12.0, design_barg: 0.5, packing_m: 6.0, packing: pall_cs_2in,
+           note: "DCC, internally lined carbon steel, 6 m structured/random packing"}
+  4-D-30: {diameter_m: 0.8, tt_m: 2.4, design_barg: 32.0, note: "CPU flash drum, LTCS"}
+  4-C-31: {diameter_m: 0.2, tt_m: 9.0, design_barg: 32.0, packing_m: 6.0, packing: pall_cs_1in, note: "CO2 stripper, LTCS"}
+  4-V-15: {diameter_m: 0.6, tt_m: 2.0, design_barg: 32.0, count: 2, note: "guard dryer, 2 beds"}
+vessel_volume_factor: 1.5       # vessel volume / sorbent bed volume, as in costing/assumptions.yaml
+sorbent_bulk_density: {3A: 700, 13X: 650}
+
+# Number of identical items (same as the Class 5 estimate)
+counts: {1-P-21: 2, 3-K-20: 2, 4-P-40: 2, 2-V-10: "process:beds", 3-V-10: "process:beds*trains", 4-V-15: 2}   # hydraulic vessels multiply by their parallel count

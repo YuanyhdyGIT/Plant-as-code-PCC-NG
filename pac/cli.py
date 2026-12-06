@@ -7,6 +7,8 @@
   dexpi trace <item> [--scope S]   P&ID tag / line / loop number -> YAML object -> sources
   dexpi drift [--scope S]          differences between dexpi/<sheet>.xml and the YAML model
   dexpi pull-layout --scope S      keep equipment moved in the P&ID: write curation/layout/<sheet>.yaml
+  pfd [--out DIR]                  one-page summary PFD -> docs/pfd/summary-pfd.dot/.svg/.pdf (needs Graphviz)
+  calcs                            design calculations -> docs/design-calcs.md
 """
 from __future__ import annotations
 
@@ -28,8 +30,19 @@ def main(argv=None) -> int:
     sub.add_parser("summary")
     d = sub.add_parser("dexpi"); d.add_argument("action", choices=["export", "trace", "drift", "pull-layout"]); d.add_argument("item", nargs="?")
     d.add_argument("--scope"); d.add_argument("--xml")
+    f = sub.add_parser("pfd"); f.add_argument("--out", default="docs/pfd")
+    sub.add_parser("calcs")
     a = ap.parse_args(argv)
     p = model.load()
+    if a.cmd == "pfd":
+        from . import pfd
+        for x in pfd.write(p, p.root / a.out):
+            print("wrote", x.relative_to(p.root))
+        return 0
+    if a.cmd == "calcs":
+        from . import calcs
+        print("wrote", calcs.write(p).relative_to(p.root))
+        return 0
     if a.cmd == "dexpi":
         return _dexpi(p, a)
     if a.cmd == "trace":

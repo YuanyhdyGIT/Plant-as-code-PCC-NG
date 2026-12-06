@@ -7,24 +7,24 @@ Every price, exponent and factor is an assumption in `costing/assumptions.yaml` 
 
 | Item | USD million |
 |---|---:|
-| Purchased equipment (E) | 12.88 |
+| Purchased equipment (E) | 12.60 |
 | Instruments (34 loops/points) | 1.52 |
-| Direct cost (D) | 32.18 |
-| Indirects | 11.26 |
-| Contingency (30 %) | 13.03 |
-| Total installed cost (TIC) | 56.47 |
-| Owner's costs | 2.82 |
+| Direct cost (D) | 31.51 |
+| Indirects | 11.03 |
+| Contingency (30 %) | 12.76 |
+| Total installed cost (TIC) | 55.30 |
+| Owner's costs | 2.76 |
 | Sorbent first fill (67 t 13X, 232 t 3A) | 0.96 |
-| **Total project cost (TPC)** | **60.26** (range 42.18 to 90.39) |
+| **Total project cost (TPC)** | **59.03** (range 41.32 to 88.54) |
 
 ## Cost of capture
 
 | Item | USD/yr | USD/t CO2 |
 |---|---:|---:|
-| Capital recovery (0.1019 x TPC) | 6,137,369 | 184.1 |
+| Capital recovery (0.1019 x TPC) | 6,011,852 | 180.4 |
 | Variable OPEX | 1,747,491 | 52.4 |
-| Fixed OPEX | 3,091,115 | 92.7 |
-| **Total** (33,333 t/yr) | **10,975,975** | **329.3** |
+| Fixed OPEX | 3,038,300 | 91.1 |
+| **Total** (33,333 t/yr) | **10,797,643** | **323.9** |
 
 Not included: the open regeneration heat gap (known issue KI-001, 3.73 MW). Bought as gas-fired make-up steam it would add about 745,960 USD/yr (22.4 USD/t) plus the boiler.
 
@@ -43,7 +43,7 @@ Not included: the open regeneration heat gap (known issue KI-001, 3.73 MW). Boug
 | 2-HX-13 | Regeneration loop cooler / condenser (ground water) | 2,115.1 duty_kw | 1 | 235,123 | 235,123 | `PAC-ASSUMPTION#costing;scaling=heat_exchanger` |
 | 2-V-10 | 3A flue gas dryers (2 beds, TSA) | 249.0 vessel_m3 | 2 | 908,035 | 1,816,069 | `PAC-ASSUMPTION#costing;by_tag=2-V-10` |
 | 3-HX-22 | Vacuum pump aftercooler (ground water) | 71.1 duty_kw | 1 | 30,717 | 30,717 | `PAC-ASSUMPTION#costing;scaling=heat_exchanger` |
-| 3-K-20 | Product vacuum pump | 397.7 power_kw | 2 | 365,462 | 730,924 | `PAC-ASSUMPTION#costing;by_tag=3-K-20` |
+| 3-K-20 | Product vacuum pump | 198.9 power_kw | 2 | 224,968 | 449,936 | `PAC-ASSUMPTION#costing;by_tag=3-K-20` |
 | 3-K-21 | Blowdown vacuum pump | 6.6 power_kw | 1 | 20,759 | 20,759 | `PAC-ASSUMPTION#costing;scaling=vacuum_pump` |
 | 3-V-10 | 13X VTSA adsorbers | 25.7 vessel_m3 | 6 | 418,933 | 2,513,601 | `PAC-ASSUMPTION#costing;by_tag=3-V-10` |
 | 4-C-31 | CO2 stripper (O2/N2/Ar removal) | flat | 1 | 350,000 | 350,000 | `PAC-ASSUMPTION#costing;by_tag=4-C-31` |
@@ -69,5 +69,5 @@ Not included: the open regeneration heat gap (known issue KI-001, 3.73 MW). Boug
 | Item | USD/yr |
 |---|---:|
 | operators | 550,000 |
-| maintenance | 1,694,076 |
-| insurance_tax | 847,038 |
+| maintenance | 1,658,867 |
+| insurance_tax | 829,433 |
