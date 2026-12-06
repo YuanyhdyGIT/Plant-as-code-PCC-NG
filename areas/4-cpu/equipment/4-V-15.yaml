@@ -13,11 +13,11 @@ sides:
     - '412'
 process:
   regen_kw:
-    value: 0.650452
+    value: 0.651298
     unit: kW
     source: PCC-SIM-001#equipment=4-V-15;item=regen_kw
   adsorption_heat_kw:
-    value: -0.144544
+    value: -0.152991
     unit: kW
     source: PCC-SIM-001#equipment=4-V-15;item=adsorption_heat_kw
     status: derived

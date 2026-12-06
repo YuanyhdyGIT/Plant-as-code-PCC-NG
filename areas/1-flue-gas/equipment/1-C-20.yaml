@@ -13,11 +13,11 @@ sides:
     - '105'
 process:
   duty_kw:
-    value: 4243.939489
+    value: 4249.460244
     unit: kW
     source: PCC-SIM-001#equipment=1-C-20;item=duty_kw
   circulation_m3_h:
-    value: 243.671167
+    value: 243.988148
     unit: m3/h
     source: PCC-SIM-001#equipment=1-C-20;item=circulation_m3_h
 energy:

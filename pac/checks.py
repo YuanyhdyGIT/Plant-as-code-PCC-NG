@@ -136,7 +136,7 @@ CHECKS.append(_late_check_requirement_links)
 
 @check
 def check_model_in_sync(p: Plant):
-    """The model files hash to what the last build registered, and a fresh model run gives the committed product and streams."""
+    """Model inputs and generated outputs hash to what the last build registered (no stale or hand-edited plant)."""
     d = p.documents["PCC-SIM-001"]
     h = hashlib.sha256()
     for f in d["files"]:
@@ -145,7 +145,14 @@ def check_model_in_sync(p: Plant):
         yield Finding("check_model_in_sync", "error", "PCC-SIM-001", "basis, assumptions, isotherm fit or model code changed since the last build: run python tools/build_plant.py",
                       "REQ-TRACE-002")
         return
-    yield Finding("check_model_in_sync", "info", "PCC-SIM-001", f"generated plant matches model inputs (sha256 {d['sha256'][:12]})", "REQ-TRACE-002")
+    o = hashlib.sha256()
+    for f in [p.root / "plant.yaml", *sorted((p.root / "areas").rglob("*.yaml"))]:
+        o.update(f.read_bytes())
+    if o.hexdigest() != d.get("outputs_sha256"):
+        yield Finding("check_model_in_sync", "error", "PCC-SIM-001", "generated plant files (plant.yaml, areas/) differ from what the last build wrote: "
+                      "they were edited by hand or are stale; run python tools/build_plant.py", "REQ-TRACE-002")
+        return
+    yield Finding("check_model_in_sync", "info", "PCC-SIM-001", f"model inputs and generated plant match the last build (inputs {d['sha256'][:12]}, outputs {d['outputs_sha256'][:12]})", "REQ-TRACE-002")
 
 
 # ---------------------------------------------------------------- balances

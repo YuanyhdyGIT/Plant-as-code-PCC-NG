@@ -12,11 +12,11 @@ sides:
     - '307'
 process:
   power_kw:
-    value: 390.477249
+    value: 397.722144
     unit: kW
     source: PCC-SIM-001#equipment=3-K-20;item=power_kw
   seal_heat_kw:
-    value: 373.96074
+    value: 380.870823
     unit: kW
     source: PCC-SIM-001#equipment=3-K-20;item=seal_heat_kw
     status: derived

@@ -7,67 +7,67 @@ Every price, exponent and factor is an assumption in `costing/assumptions.yaml` 
 
 | Item | USD million |
 |---|---:|
-| Purchased equipment (E) | 12.79 |
+| Purchased equipment (E) | 12.88 |
 | Instruments (34 loops/points) | 1.52 |
-| Direct cost (D) | 31.98 |
-| Indirects | 11.19 |
-| Contingency (30 %) | 12.95 |
-| Total installed cost (TIC) | 56.12 |
-| Owner's costs | 2.81 |
-| Sorbent first fill (66 t 13X, 232 t 3A) | 0.96 |
-| **Total project cost (TPC)** | **59.88** (range 41.92 to 89.83) |
+| Direct cost (D) | 32.18 |
+| Indirects | 11.26 |
+| Contingency (30 %) | 13.03 |
+| Total installed cost (TIC) | 56.47 |
+| Owner's costs | 2.82 |
+| Sorbent first fill (67 t 13X, 232 t 3A) | 0.96 |
+| **Total project cost (TPC)** | **60.26** (range 42.18 to 90.39) |
 
 ## Cost of capture
 
 | Item | USD/yr | USD/t CO2 |
 |---|---:|---:|
-| Capital recovery (0.1019 x TPC) | 6,099,296 | 183.0 |
-| Variable OPEX | 1,731,609 | 51.9 |
-| Fixed OPEX | 3,075,298 | 92.3 |
-| **Total** (33,333 t/yr) | **10,906,203** | **327.2** |
+| Capital recovery (0.1019 x TPC) | 6,137,369 | 184.1 |
+| Variable OPEX | 1,747,491 | 52.4 |
+| Fixed OPEX | 3,091,115 | 92.7 |
+| **Total** (33,333 t/yr) | **10,975,975** | **329.3** |
 
-Not included: the open regeneration heat gap (known issue KI-001, 3.66 MW). Bought as gas-fired make-up steam it would add about 732,989 USD/yr (22.0 USD/t) plus the boiler.
+Not included: the open regeneration heat gap (known issue KI-001, 3.73 MW). Bought as gas-fired make-up steam it would add about 745,960 USD/yr (22.4 USD/t) plus the boiler.
 
 ## Equipment
 
 | Tag | Service | Size | Count | Unit USD | Cost USD | Basis |
 |---|---|---:|---:|---:|---:|---|
-| 1-B-10 | Flue gas booster fan | 478.3 power_kw | 1 | 243,440 | 243,440 | `PAC-ASSUMPTION#costing;scaling=fan` |
-| 1-C-20 | Direct contact cooler (DCC) | 68,738.1 gas_m3_h | 1 | 638,864 | 638,864 | `PAC-ASSUMPTION#costing;by_tag=1-C-20` |
-| 1-HX-10 | Waste heat steam generator (HP + LP steam from flue gas) | 8,630.1 duty_required_kw | 1 | 1,758,386 | 1,758,386 | `PAC-ASSUMPTION#costing;by_tag=1-HX-10` |
-| 1-HX-21 | DCC water cooler (ground water) | 4,243.9 duty_kw | 1 | 190,437 | 190,437 | `PAC-ASSUMPTION#costing;by_tag=1-HX-21` |
-| 1-P-21 | DCC water circulation pump | 29.0 power_kw | 2 | 49,998 | 99,997 | `PAC-ASSUMPTION#costing;by_tag=1-P-21` |
-| 2-B-14 | Regeneration loop blower | 78.2 power_kw | 1 | 82,119 | 82,119 | `PAC-ASSUMPTION#costing;scaling=fan` |
-| 2-HX-11 | 3A regeneration gas heater (HP steam) | 3,854.9 duty_kw | 1 | 337,053 | 337,053 | `PAC-ASSUMPTION#costing;scaling=heat_exchanger` |
-| 2-HX-12 | Dry gas cooler (ground water) | 2,561.4 duty_kw | 1 | 263,740 | 263,740 | `PAC-ASSUMPTION#costing;scaling=heat_exchanger` |
-| 2-HX-13 | Regeneration loop cooler / condenser (ground water) | 2,112.4 duty_kw | 1 | 234,940 | 234,940 | `PAC-ASSUMPTION#costing;scaling=heat_exchanger` |
-| 2-V-10 | 3A flue gas dryers (2 beds, TSA) | 248.6 vessel_m3 | 2 | 907,327 | 1,814,653 | `PAC-ASSUMPTION#costing;by_tag=2-V-10` |
-| 3-HX-22 | Vacuum pump aftercooler (ground water) | 69.7 duty_kw | 1 | 30,350 | 30,350 | `PAC-ASSUMPTION#costing;scaling=heat_exchanger` |
-| 3-K-20 | Product vacuum pump | 390.5 power_kw | 2 | 360,789 | 721,578 | `PAC-ASSUMPTION#costing;by_tag=3-K-20` |
-| 3-K-21 | Blowdown vacuum pump | 6.5 power_kw | 1 | 20,573 | 20,573 | `PAC-ASSUMPTION#costing;scaling=vacuum_pump` |
-| 3-V-10 | 13X VTSA adsorbers | 25.4 vessel_m3 | 6 | 415,312 | 2,491,870 | `PAC-ASSUMPTION#costing;by_tag=3-V-10` |
+| 1-B-10 | Flue gas booster fan | 478.9 power_kw | 1 | 243,630 | 243,630 | `PAC-ASSUMPTION#costing;scaling=fan` |
+| 1-C-20 | Direct contact cooler (DCC) | 68,827.5 gas_m3_h | 1 | 639,363 | 639,363 | `PAC-ASSUMPTION#costing;by_tag=1-C-20` |
+| 1-HX-10 | Waste heat steam generator (HP + LP steam from flue gas) | 8,701.4 duty_required_kw | 1 | 1,768,545 | 1,768,545 | `PAC-ASSUMPTION#costing;by_tag=1-HX-10` |
+| 1-HX-21 | DCC water cooler (ground water) | 4,249.5 duty_kw | 1 | 190,586 | 190,586 | `PAC-ASSUMPTION#costing;by_tag=1-HX-21` |
+| 1-P-21 | DCC water circulation pump | 29.0 power_kw | 2 | 50,038 | 100,075 | `PAC-ASSUMPTION#costing;by_tag=1-P-21` |
+| 2-B-14 | Regeneration loop blower | 78.3 power_kw | 1 | 82,183 | 82,183 | `PAC-ASSUMPTION#costing;scaling=fan` |
+| 2-HX-11 | 3A regeneration gas heater (HP steam) | 3,859.9 duty_kw | 1 | 337,315 | 337,315 | `PAC-ASSUMPTION#costing;scaling=heat_exchanger` |
+| 2-HX-12 | Dry gas cooler (ground water) | 2,564.7 duty_kw | 1 | 263,945 | 263,945 | `PAC-ASSUMPTION#costing;scaling=heat_exchanger` |
+| 2-HX-13 | Regeneration loop cooler / condenser (ground water) | 2,115.1 duty_kw | 1 | 235,123 | 235,123 | `PAC-ASSUMPTION#costing;scaling=heat_exchanger` |
+| 2-V-10 | 3A flue gas dryers (2 beds, TSA) | 249.0 vessel_m3 | 2 | 908,035 | 1,816,069 | `PAC-ASSUMPTION#costing;by_tag=2-V-10` |
+| 3-HX-22 | Vacuum pump aftercooler (ground water) | 71.1 duty_kw | 1 | 30,717 | 30,717 | `PAC-ASSUMPTION#costing;scaling=heat_exchanger` |
+| 3-K-20 | Product vacuum pump | 397.7 power_kw | 2 | 365,462 | 730,924 | `PAC-ASSUMPTION#costing;by_tag=3-K-20` |
+| 3-K-21 | Blowdown vacuum pump | 6.6 power_kw | 1 | 20,759 | 20,759 | `PAC-ASSUMPTION#costing;scaling=vacuum_pump` |
+| 3-V-10 | 13X VTSA adsorbers | 25.7 vessel_m3 | 6 | 418,933 | 2,513,601 | `PAC-ASSUMPTION#costing;by_tag=3-V-10` |
 | 4-C-31 | CO2 stripper (O2/N2/Ar removal) | flat | 1 | 350,000 | 350,000 | `PAC-ASSUMPTION#costing;by_tag=4-C-31` |
 | 4-D-30 | CPU flash drum | flat | 1 | 80,000 | 80,000 | `PAC-ASSUMPTION#costing;by_tag=4-D-30` |
-| 4-HX-20 | CPU cold box (multi-stream exchanger) | 408.0 duty_kw | 1 | 910,785 | 910,785 | `PAC-ASSUMPTION#costing;by_tag=4-HX-20` |
-| 4-K-10 | CO2 compressor (4 stages, intercooled) | 352.7 power_kw | 1 | 1,566,621 | 1,566,621 | `PAC-ASSUMPTION#costing;scaling=compressor` |
+| 4-HX-20 | CPU cold box (multi-stream exchanger) | 416.6 duty_kw | 1 | 922,208 | 922,208 | `PAC-ASSUMPTION#costing;by_tag=4-HX-20` |
+| 4-K-10 | CO2 compressor (4 stages, intercooled) | 359.8 power_kw | 1 | 1,588,665 | 1,588,665 | `PAC-ASSUMPTION#costing;scaling=compressor` |
 | 4-P-40 | CO2 product pump | 20.8 power_kw | 2 | 122,803 | 245,607 | `PAC-ASSUMPTION#costing;by_tag=4-P-40` |
-| 4-PKG-50 | Refrigeration package (-35 degC) | 365.7 refrigeration_kw | 1 | 563,490 | 563,490 | `PAC-ASSUMPTION#costing;by_tag=4-PKG-50` |
+| 4-PKG-50 | Refrigeration package (-35 degC) | 371.1 refrigeration_kw | 1 | 569,336 | 569,336 | `PAC-ASSUMPTION#costing;by_tag=4-PKG-50` |
 | 4-V-15 | CO2 guard dryer (molecular sieve, 1 ppmv) | flat | 1 | 150,000 | 150,000 | `PAC-ASSUMPTION#costing;by_tag=4-V-15` |
 
 ## Variable OPEX
 
 | Item | Rate | Unit | Price | USD/yr |
 |---|---:|---|---:|---:|
-| Electricity | 1,559.9 | kW | 0.08 USD/kWh | 998,305 |
-| Ground water | 1,181.5 | m3/h | 0.05 USD/m3 | 472,598 |
-| Process water to treatment | 4.2 | m3/h | 1.0 USD/m3 | 33,862 |
-| 13X replacement | 13,197.3 | kg/yr | 4.0 USD/kg | 52,789 |
-| 3A replacement | 58,018.0 | kg/yr | 3.0 USD/kg | 174,054 |
+| Electricity | 1,578.1 | kW | 0.08 USD/kWh | 1,009,967 |
+| Ground water | 1,189.4 | m3/h | 0.05 USD/m3 | 475,779 |
+| Process water to treatment | 4.2 | m3/h | 1.0 USD/m3 | 33,906 |
+| 13X replacement | 13,389.7 | kg/yr | 4.0 USD/kg | 53,559 |
+| 3A replacement | 58,093.5 | kg/yr | 3.0 USD/kg | 174,280 |
 
 ## Fixed OPEX
 
 | Item | USD/yr |
 |---|---:|
 | operators | 550,000 |
-| maintenance | 1,683,532 |
-| insurance_tax | 841,766 |
+| maintenance | 1,694,076 |
+| insurance_tax | 847,038 |

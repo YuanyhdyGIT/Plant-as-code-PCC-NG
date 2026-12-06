@@ -12,11 +12,11 @@ sides:
     - '401'
 process:
   power_kw:
-    value: 352.733676
+    value: 359.845575
     unit: kW
     source: PCC-SIM-001#equipment=4-K-10;item=power_kw
   intercooler_kw:
-    value: 389.046771
+    value: 396.910095
     unit: kW
     source: PCC-SIM-001#equipment=4-K-10;item=intercooler_kw
     status: derived

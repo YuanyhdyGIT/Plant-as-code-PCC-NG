@@ -408,7 +408,8 @@ class Model:
         # stripper: bottoms to product spec, overhead takes the rest at A-STRIP-YCO2
         spec = {"O2": 5e-6, "N2": 10e-6, "Ar": 10e-6}                       # bottoms, half the NETL O2 limit (A)
         inert_l = sum(liq[c] for c in ("N2", "O2", "Ar"))
-        btm_co2 = (liq["CO2"] * self.A["A-STRIP-YCO2"] - inert_l * (1 - self.A["A-STRIP-YCO2"])) / self.A["A-STRIP-YCO2"]
+        k = self.A["A-STRIP-YCO2"] / (1 - self.A["A-STRIP-YCO2"])         # overhead CO2 per mol of overhead inerts
+        btm_co2 = (liq["CO2"] - inert_l * k) / (1 - sum(spec.values()) * k)  # bottoms keep spec-level inerts
         btm = {"CO2": btm_co2, **{c: btm_co2 * spec[c] for c in spec}}
         ovh = {c: liq[c] - btm[c] for c in DRY}
         Pst = Pf

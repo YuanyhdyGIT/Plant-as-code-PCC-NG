@@ -1463,7 +1463,7 @@
                   <DataReference data="Core/PhysicalQuantities.PowerUnit.Kilowatt"/>
                 </Data>
                 <Data property="Value">
-                  <Double>3854.877203</Double>
+                  <Double>3859.886973</Double>
                 </Data>
               </AggregatedDataValue>
             </Data>
@@ -1624,7 +1624,7 @@
                   <DataReference data="Core/PhysicalQuantities.PowerUnit.Kilowatt"/>
                 </Data>
                 <Data property="Value">
-                  <Double>2561.376504</Double>
+                  <Double>2564.708486</Double>
                 </Data>
               </AggregatedDataValue>
             </Data>
@@ -1822,7 +1822,7 @@
                   <DataReference data="Core/PhysicalQuantities.PowerUnit.Kilowatt"/>
                 </Data>
                 <Data property="Value">
-                  <Double>2112.400891</Double>
+                  <Double>2115.143516</Double>
                 </Data>
               </AggregatedDataValue>
             </Data>

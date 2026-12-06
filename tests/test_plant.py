@@ -72,3 +72,27 @@ def test_cost_estimate_covers_every_item(plant):
     c = costing.estimate(plant)
     assert {r["tag"] for r in c["equipment"]} == set(plant.equipment)
     assert c["low"] < c["tpc"] < c["high"] and c["cost_of_capture"] > 0
+
+
+def test_fresh_model_run_matches_committed_plant(plant):
+    """Re-run the process model and compare with the committed totals and streams."""
+    from pcc import sim
+    m = sim.run()
+    assert abs(m.totals["power_total_kw"] - plant.plant["totals"]["power_total"]["value"]) < 1e-3
+    for sid, s in m.streams.items():
+        assert abs(s.total * 3.6 - plant.streams[sid]["conditions"]["molar_flow"]["value"]) < 1e-4, sid
+
+
+def test_hand_edit_of_generated_plant_is_caught(tmp_path):
+    import shutil
+    from pac.checks import check_model_in_sync
+    root = tmp_path / "p"
+    shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", "dexpi"))
+    f = root / "plant.yaml"
+    f.write_text(f.read_text().replace("power_total:", "power_total:  ", 1))
+    assert any(x.severity == "error" for x in check_model_in_sync(model.load(root)))
+
+
+def test_stripper_overhead_has_assumed_co2_fraction(plant):
+    y = plant.streams["407"]["composition"]["components"]["CO2"]
+    assert abs(y - 100 * plant.A("A-STRIP-YCO2")) < 0.5

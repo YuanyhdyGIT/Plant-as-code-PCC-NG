@@ -10,14 +10,14 @@ sides:
     streams_out: []
 process:
   refrigeration_kw:
-    value: 365.687733
+    value: 371.11954
     unit: kW
     source: PCC-SIM-001#equipment=4-PKG-50;item=refrigeration_kw
   power_kw:
-    value: 203.159851
+    value: 206.177522
     unit: kW
     source: PCC-SIM-001#equipment=4-PKG-50;item=power_kw
   condenser_kw:
-    value: 568.847584
+    value: 577.297063
     unit: kW
     source: PCC-SIM-001#equipment=4-PKG-50;item=condenser_kw

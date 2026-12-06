@@ -2433,7 +2433,7 @@
                   <DataReference data="Core/PhysicalQuantities.PowerUnit.Kilowatt"/>
                 </Data>
                 <Data property="Value">
-                  <Double>408.020923</Double>
+                  <Double>416.585041</Double>
                 </Data>
               </AggregatedDataValue>
             </Data>
