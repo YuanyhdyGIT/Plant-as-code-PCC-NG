@@ -194,7 +194,11 @@ def test_pfd_connects_every_stream_and_item(plant):
     for tag in plant.equipment:
         assert f'"{tag}" [' in src, tag
     for sid in plant.streams:
-        assert f"<b>{sid}</b>" in src, sid
+        assert f'"S{sid}" [' in src, sid                       # stream number diamond on the line
+    for m in re.finditer(r'" -> "[^"]+" \[.*?pos="([^"]+)"', src):   # every line is orthogonal (owner, 2026-12-06)
+        pts = [tuple(map(float, t.split(","))) for t in m.group(1).split() if not t.startswith("e,")]
+        for a, b in zip(pts, pts[1:]):
+            assert abs(a[0] - b[0]) < 0.05 or abs(a[1] - b[1]) < 0.05, m.group(0)[:80]
     def strip(t):   # compare content, not Graphviz coordinates (they vary with the Graphviz version)
         t = re.sub(r'(pos|lp|xlp|bb)="[^"]*"', "", t)
         t = re.sub(r"(width|height)=[0-9.]+", "", t)
