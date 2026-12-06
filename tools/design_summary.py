@@ -121,16 +121,25 @@ def main():
     w("")
     w("## 6. Requirements and checks")
     w("")
-    by_req = {}
+    by_req, skipped = {}, set()
     for f in findings:
         if f.requirement:
             by_req.setdefault(f.requirement, []).append(f.severity)
+            if "not checked" in f.message:      # a check that could not run (e.g. pydexpi missing) is not a pass
+                skipped.add(f.requirement)
     w("| Requirement | Statement | Status | Result |")
     w("|---|---|---|---|")
     for rid, r in sorted(p.requirements.items()):
         s = by_req.get(rid, [])
         ran = all(c in {fn.__name__ for fn in checks.CHECKS} for c in r.get("verified_by") or [])
-        res = "FAIL" if "error" in s else ("warning" if "warning" in s else ("pass" if (s or ran) and r.get("verified_by") else "not checked"))
+        if "error" in s:
+            res = "FAIL"
+        elif "warning" in s:
+            res = "warning"
+        elif rid in skipped or not r.get("verified_by") or not ran:
+            res = "not checked"
+        else:
+            res = "pass"
         w(f"| {rid} | {r['statement']} | {r.get('status', '')} | {res} |")
     w("")
     w("## 7. Key assumptions")
