@@ -195,5 +195,8 @@ def test_pfd_connects_every_stream_and_item(plant):
         assert f'"{tag}" [' in src, tag
     for sid in plant.streams:
         assert f"<b>{sid}</b>" in src, sid
-    strip = lambda t: re.sub(r'(pos|lp|xlp|bb|width|height)="?[^",\\]]*"?', "", t)  # noqa: E731
+    def strip(t):   # compare content, not Graphviz coordinates (they vary with the Graphviz version)
+        t = re.sub(r'(pos|lp|xlp|bb)="[^"]*"', "", t)
+        t = re.sub(r"(width|height)=[0-9.]+", "", t)
+        return sorted(t.splitlines())
     assert strip(src) == strip((ROOT / "docs" / "pfd" / "summary-pfd.dot").read_text()), "run python -m pac pfd"
