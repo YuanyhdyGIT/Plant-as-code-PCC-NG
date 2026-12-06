@@ -21,29 +21,29 @@ process:
     unit: count
     source: PCC-SIM-001#equipment=2-V-10;item=beds
   sorbent_per_bed_kg:
-    value: 116036.032142
+    value: 116186.97834
     unit: kg
     source: PCC-SIM-001#equipment=2-V-10;item=sorbent_per_bed_kg
   water_removed_kg_h:
-    value: 1450.450402
+    value: 1452.337229
     unit: kg/h
     source: PCC-SIM-001#equipment=2-V-10;item=water_removed_kg_h
   adsorption_heat_kw:
-    value: 1531.03098
+    value: 1533.022631
     unit: kW
     source: PCC-SIM-001#equipment=2-V-10;item=adsorption_heat_kw
     status: derived
     note: closing value of the unit energy balance
   sensible_kw:
-    value: 858.183154
+    value: 859.299527
     unit: kW
     source: PCC-SIM-001#equipment=2-V-10;item=sensible_kw
   regen_need_kw:
-    value: 2628.135547
+    value: 2631.554374
     unit: kW
     source: PCC-SIM-001#equipment=2-V-10;item=regen_need_kw
   heat_loss_kw:
-    value: 238.921413
+    value: 239.232216
     unit: kW
     source: PCC-SIM-001#equipment=2-V-10;item=heat_loss_kw
     status: derived
@@ -61,7 +61,7 @@ process:
     unit: ppmv
     source: PAC-ASSUMPTION#A-DRY-OUT
   regen_loop_kmol_h:
-    value: 3204.820516
+    value: 3208.931457
     unit: kmol/h
     source: PCC-SIM-001#equipment=2-V-10;item=regen_loop_kmol_h
 energy:

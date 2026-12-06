@@ -12,23 +12,23 @@ sides:
     - '102'
 process:
   duty_kw:
-    value: 4965.183246
+    value: 4971.642236
     unit: kW
     source: PCC-SIM-001#equipment=1-HX-10;item=duty_kw
   duty_required_kw:
-    value: 8630.128093
+    value: 8701.444029
     unit: kW
     source: PCC-SIM-001#equipment=1-HX-10;item=duty_required_kw
   duty_max_kw:
-    value: 4965.183246
+    value: 4971.642236
     unit: kW
     source: PCC-SIM-001#equipment=1-HX-10;item=duty_max_kw
   hp_steam_kg_h:
-    value: 7181.181694
+    value: 7190.513693
     unit: kg/h
     source: PCC-SIM-001#equipment=1-HX-10;item=hp_steam_kg_h
   lp_steam_kg_h:
-    value: 6191.428643
+    value: 6293.639048
     unit: kg/h
     source: PCC-SIM-001#equipment=1-HX-10;item=lp_steam_kg_h
   hp_steam_barg:
@@ -40,23 +40,23 @@ process:
     unit: barg
     source: PAC-ASSUMPTION#A-HRSG-LP
   q_hp_evap_kw:
-    value: 3933.065389
+    value: 3938.176437
     unit: kW
     source: PCC-SIM-001#equipment=1-HX-10;item=q_hp_evap_kw
   q_lp_evap_kw:
-    value: 3668.483895
+    value: 3729.04459
     unit: kW
     source: PCC-SIM-001#equipment=1-HX-10;item=q_lp_evap_kw
   q_eco_kw:
-    value: 1028.578809
+    value: 1034.223002
     unit: kW
     source: PCC-SIM-001#equipment=1-HX-10;item=q_eco_kw
   lim_hp_kw:
-    value: 3230.101334
+    value: 3234.303231
     unit: kW
     source: PCC-SIM-001#equipment=1-HX-10;item=lim_hp_kw
   lim_lp_kw:
-    value: 4251.603403
+    value: 4257.134128
     unit: kW
     source: PCC-SIM-001#equipment=1-HX-10;item=lim_lp_kw
   t_sat_hp:

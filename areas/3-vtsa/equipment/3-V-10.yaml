@@ -25,7 +25,7 @@ process:
     unit: count
     source: PCC-SIM-001#equipment=3-V-10;item=trains
   sorbent_per_bed_kg:
-    value: 10997.774966
+    value: 11158.086496
     unit: kg
     source: PCC-SIM-001#equipment=3-V-10;item=sorbent_per_bed_kg
   diameter_m:
@@ -33,41 +33,41 @@ process:
     unit: m
     source: PCC-SIM-001#equipment=3-V-10;item=diameter_m
   bed_depth_m:
-    value: 1.018089
+    value: 1.03293
     unit: m
     source: PCC-SIM-001#equipment=3-V-10;item=bed_depth_m
   velocity_m_s:
-    value: 0.418735
+    value: 0.419649
     unit: m/s
     source: PCC-SIM-001#equipment=3-V-10;item=velocity_m_s
   dp_kpa:
-    value: 4.858096
+    value: 4.946601
     unit: kPa
     source: PCC-SIM-001#equipment=3-V-10;item=dp_kpa
   steam_kw:
-    value: 3668.483895
+    value: 3729.04459
     unit: kW
     source: PCC-SIM-001#equipment=3-V-10;item=steam_kw
   cooling_kw:
-    value: 3376.134231
+    value: 3431.812326
     unit: kW
     source: PCC-SIM-001#equipment=3-V-10;item=cooling_kw
   heat_loss_kw:
-    value: 333.498536
+    value: 339.004054
     unit: kW
     source: PCC-SIM-001#equipment=3-V-10;item=heat_loss_kw
     status: derived
     note: closing value of the unit energy balance
   net_heat_kw:
-    value: -53.217441
+    value: -54.295688
     unit: kW
     source: PCC-SIM-001#equipment=3-V-10;item=net_heat_kw
   working_capacity_mol_kg:
-    value: 1.485384
+    value: 1.494294
     unit: mol/kg
     source: PCC-SIM-001#equipment=3-V-10;item=working_capacity_mol_kg
   product_purity:
-    value: 0.969035
+    value: 0.969425
     unit: mol/mol
     source: PCC-SIM-001#equipment=3-V-10;item=product_purity
   T_ads_C:
@@ -95,7 +95,7 @@ process:
     unit: kJ/kg
     source: PCC-SIM-001#equipment=3-V-10;item=sens_kj_kg
   q_des_kj_kg:
-    value: 59.945095
+    value: 60.2915
     unit: kJ/kg
     source: PCC-SIM-001#equipment=3-V-10;item=q_des_kj_kg
 design:

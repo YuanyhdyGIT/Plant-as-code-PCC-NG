@@ -13,7 +13,7 @@ sides:
     - '408'
 process:
   reboiler_kw:
-    value: 62.352882
+    value: 67.742782
     unit: kW
     source: PCC-SIM-001#equipment=4-C-31;item=reboiler_kw
     status: derived

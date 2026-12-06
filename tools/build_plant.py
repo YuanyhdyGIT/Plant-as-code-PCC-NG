@@ -166,6 +166,11 @@ def file_hash(paths):
 MODEL_FILES = ["pcc/sim.py", "pcc/thermo.py", "pcc/isotherms.py", "basis/design_basis.yaml", "basis/assumptions.yaml", "thermo/isotherms_13x.yaml"]
 
 
+def output_files(root):
+    """The generated plant: plant.yaml and every area file, in a stable order."""
+    return [root / "plant.yaml", *sorted((root / "areas").rglob("*.yaml"))]
+
+
 def main():
     m = sim.run()
     for d in (ROOT / "areas").glob("*"):
@@ -223,6 +228,7 @@ def main():
     docs_f = ROOT / "sources" / "documents.yaml"
     docs = yaml.safe_load(docs_f.read_text())
     docs["documents"][SIM]["sha256"] = file_hash([ROOT / p for p in MODEL_FILES])
+    docs["documents"][SIM]["outputs_sha256"] = file_hash(output_files(ROOT))
     docs_f.write_text(docs_f.read_text().split("documents:")[0] + yaml.safe_dump({"documents": docs["documents"]}, sort_keys=False, allow_unicode=True))
     print(f"wrote {len(m.eq) - sum(1 for k in m.eq if k.startswith('N-'))} equipment, {len(m.streams)} streams; "
           f"product {t['co2_product_t_d']:.2f} t/d, capture {t['capture_rate']:.1%}, iterations {t['iterations']}")

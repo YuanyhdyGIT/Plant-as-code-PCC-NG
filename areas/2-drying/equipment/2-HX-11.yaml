@@ -16,7 +16,7 @@ sides:
       source: PCC-SIM-001#equipment=2-HX-11;item=utility
 process:
   duty_kw:
-    value: 3854.877203
+    value: 3859.886973
     unit: kW
     source: PCC-SIM-001#equipment=2-HX-11;item=duty_kw
 energy:

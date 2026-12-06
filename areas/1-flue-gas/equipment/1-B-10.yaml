@@ -12,7 +12,7 @@ sides:
     - '103'
 process:
   power_kw:
-    value: 478.325101
+    value: 478.947333
     unit: kW
     source: PCC-SIM-001#equipment=1-B-10;item=power_kw
   dp_kpa:

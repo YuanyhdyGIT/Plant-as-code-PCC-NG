@@ -14,15 +14,15 @@ conditions:
     unit: degC
     source: PCC-SIM-001#stream=302;row=Temperature
   pressure:
-    value: 0.088169
+    value: 0.087284
     unit: barg
     source: PCC-SIM-001#stream=302;row=Pressure
   mass_flow:
-    value: 62506.782754
+    value: 62590.110684
     unit: kg/h
     source: PCC-SIM-001#stream=302;row=Mass Flow
   molar_flow:
-    value: 2176.10528
+    value: 2178.952234
     unit: kmol/h
     source: PCC-SIM-001#stream=302;row=Molar Flow
   vapor_mole_fraction:
@@ -30,7 +30,7 @@ conditions:
     unit: '-'
     source: PCC-SIM-001#stream=302;row=Vapour Fraction
   volumetric_flow:
-    value: 49798.823092
+    value: 49904.074649
     unit: m3/h
     source: PCC-SIM-001#stream=302;row=Actual Volume Flow
     note: ideal gas
@@ -38,13 +38,13 @@ composition:
   basis: mole_percent
   source: PCC-SIM-001#stream=302;section=Mole %
   components:
-    CO2: 0.237062
-    N2: 84.908936
-    O2: 13.837022
-    Ar: 1.01698
+    CO2: 0.241644
+    N2: 84.904814
+    O2: 13.836594
+    Ar: 1.016948
 properties:
   enthalpy_flow:
-    value: 5333.899321
+    value: 5341.257259
     unit: kW
     source: PCC-SIM-001#stream=302;row=Enthalpy Flow
     note: CoolProp reference states; ideal gas below 2 bar, HEOS real mixture in the

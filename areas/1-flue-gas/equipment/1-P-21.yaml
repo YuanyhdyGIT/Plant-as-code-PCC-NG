@@ -10,11 +10,11 @@ sides:
     streams_out: []
 process:
   power_kw:
-    value: 29.008472
+    value: 29.046208
     unit: kW
     source: PCC-SIM-001#equipment=1-P-21;item=power_kw
   flow_m3_h:
-    value: 243.671167
+    value: 243.988148
     unit: m3/h
     source: PCC-SIM-001#equipment=1-P-21;item=flow_m3_h
   head_bar:
