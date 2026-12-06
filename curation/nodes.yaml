@@ -1,0 +1,8 @@
+# Hand-written: points where streams meet that are not equipment (battery limits, headers, mixers, valves).
+nodes:
+  N-BL-FG: {kind: battery_limit, service: Flue gas slipstream from NGCC HRSG outlet duct, boundary: true}
+  N-STACK: {kind: battery_limit, service: Stack (CO2-lean gas to atmosphere), boundary: true}
+  N-DRAIN: {kind: battery_limit, service: Process water to treatment / drain, boundary: true}
+  N-BL-CO2: {kind: battery_limit, service: CO2 pipeline at 150 bar, boundary: true}
+  N-13X-FEED: {kind: mixer, service: Dry flue gas + CPU vent recycle to 13X, in: ['202', '406'], out: ['301']}
+  N-CPU-LETDOWN: {kind: valve, service: CPU vent let-down valve to 13X feed pressure, in: ['405'], out: ['406']}

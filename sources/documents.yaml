@@ -1,0 +1,63 @@
+# Source documents. Every 'source' in the model is <DOCUMENT-ID>#<locator> and the id must be listed here.
+# PCC-NG has no RFP package: sources are the owner's design basis, published references, this repo's
+# assumptions file and the process model itself. sha256 of PCC-SIM-001 is refreshed by tools/build_plant.py.
+documents:
+  OWNER-DB-20261206:
+    title: PCC-NG design basis given by the owner in the project thread (2026-12-06)
+    revision: '2026-12-06'
+    kind: owner
+    text: NGCC flue gas 4% CO2 and 12% O2, ~350 C, ~110 kPa pressure; 100 t/day CO2
+      captured; 90% captured; delivered at 150 bar liquid CO2 to pipeline; VTSA on
+      13X; H2O pre-removed with 3A zeolites; 1 hr per cycle; site 20 C, ground water
+      cooling at 25 C; steam generated from waste heat of flue gas for regeneration.
+  NETL-PUB-22529:
+    title: 'Quality Guidelines for Energy System Studies: CO2 Impurity Design Parameters'
+    revision: January 2019
+    kind: published
+    publisher: U.S. DOE National Energy Technology Laboratory
+    url: https://www.netl.doe.gov/projects/files/QGESSCO2ImpurityDesignParameters_010119.pdf
+    note: Exhibit 2-1 recommended limits; conceptual-study values, not a project specification.
+  JASCHIK-2020:
+    title: Data concerning adsorption equilibria of carbon dioxide, nitrogen and oxygen
+      over a zeolite molecular sieve 13X
+    revision: Data in Brief 30 (2020) 105638
+    kind: published
+    authors: Jaschik M., Tanczyk M., Jaschik J., Janusz-Cygan A.
+    doi: 10.1016/j.dib.2020.105638
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7214829/
+    licence: CC BY 4.0
+    file: data/isotherms/jaschik2020_13x.csv
+  COOLPROP:
+    title: 'CoolProp: pure and pseudo-pure fluid and mixture properties'
+    revision: 8.1.0
+    kind: software
+    reference: Bell I.H., Wronski J., Quoilin S., Lemort V. (2014). Ind. Eng. Chem.
+      Res. 53(6), 2498-2508. doi:10.1021/ie4033999
+  ARXIV-2610-40239:
+    title: Engineering process plants and code with AI (Plant-as-Code method)
+    revision: v1
+    kind: published
+    note: Method paper in the project files; the traceability rules follow it.
+  PCC-CTL-001:
+    title: 'PCC-NG control concept: loops, monitoring and interlocks per area (curation/instrumentation/*.yaml)'
+    revision: '0'
+    kind: assumption
+    note: Written for this demo; no process narrative exists for PCC-NG. For owner
+      review.
+  PAC-ASSUMPTION:
+    title: PCC-NG engineering assumptions (basis/assumptions.yaml)
+    revision: '0'
+    kind: assumption
+    file: basis/assumptions.yaml
+  PCC-SIM-001:
+    title: PCC-NG process model and heat and material balance (pcc/sim.py)
+    revision: '0'
+    kind: model
+    files:
+    - pcc/sim.py
+    - pcc/thermo.py
+    - pcc/isotherms.py
+    - basis/design_basis.yaml
+    - basis/assumptions.yaml
+    - thermo/isotherms_13x.yaml
+    sha256: 6abd44c5f304c674bbd9fd310cbc8ce86cd019227e8d695de4c1608e7f3b6673

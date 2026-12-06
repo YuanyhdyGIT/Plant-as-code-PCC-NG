@@ -1,0 +1,11 @@
+# Open issues the owner has seen and chosen to keep open. A finding listed here stays an error in `pac check`
+# (nothing is waived); this file records the decision so later work does not re-ask it.
+known_issues:
+  - id: KI-001
+    check: check_waste_heat
+    obj: 1-HX-10
+    requirement: REQ-HEAT-001
+    status: open
+    decided_by: owner (YuanyhdyGIT)
+    date: '2026-12-06'
+    decision: "Keep the regeneration heat gap open for now and move on to P&IDs and cost. Options offered: chill DCC + bed heat recovery, duct burner, more hot flue gas."

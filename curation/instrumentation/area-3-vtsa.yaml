@@ -1,0 +1,14 @@
+# Control concept for Area 3 (13X VTSA). Document PCC-CTL-001, status assumed.
+source: "PCC-CTL-001#area=3"
+loops:
+  3-C-01: {letters: KS, function: "VTSA cycle sequencer, 60 min (ADS 20 / BD 5 / HEAT+EVAC 20 / COOL 10 / PRESS 5)", measured_on: 3-V-10, final_element: {type: none}, source: "PCC-CTL-001#area=3;3-C-01"}
+  3-C-02: {letters: PIC, function: Adsorption pressure (raffinate back-pressure), measured_on: "302", final_element: {type: control_valve, at: "302"}, source: "PCC-CTL-001#area=3;3-C-02"}
+  3-C-03: {letters: TIC, function: Bed desorption temperature (LP steam to bed tubes), measured_on: 3-V-10, final_element: {type: utility_valve, at: 3-V-10, label: LPS}, source: "PCC-CTL-001#area=3;3-C-03"}
+  3-C-04: {letters: PIC, function: Evacuation vacuum, measured_on: "305", final_element: {type: vfd, at: 3-K-20}, source: "PCC-CTL-001#area=3;3-C-04"}
+  3-C-05: {letters: PIC, function: Blowdown end pressure, measured_on: "304", final_element: {type: vfd, at: 3-K-21}, source: "PCC-CTL-001#area=3;3-C-05"}
+  3-C-06: {letters: TIC, function: CO2 product aftercooler outlet, measured_on: "308", final_element: {type: utility_valve, at: 3-HX-22}, source: "PCC-CTL-001#area=3;3-C-06"}
+monitoring:
+  3-M-01: {letters: AI, function: CO2 in raffinate (breakthrough), measured_on: "302", source: "PCC-CTL-001#area=3;3-M-01"}
+  3-M-02: {letters: AI, function: CO2 purity of VTSA product, measured_on: "305", source: "PCC-CTL-001#area=3;3-M-02"}
+interlocks:
+  3-I-01: {cause: High CO2 in raffinate, uses: 3-M-01, action: End the adsorption step early (sequencer 3-C-01), source: "PCC-CTL-001#area=3;3-I-01"}

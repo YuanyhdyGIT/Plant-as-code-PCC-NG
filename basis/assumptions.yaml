@@ -1,0 +1,61 @@
+# Engineering assumptions (PAC-ASSUMPTION#<id>). Every value here is a screening choice, not a vendor or owner value.
+# Change a value here, re-run tools/build_plant.py, and the checks show the effect.
+assumptions:
+  A-FG-H2O: {value: 60.0, unit: '%', basis: "Combustion-air relative humidity at 20 degC; fuel taken as pure CH4 (H2O = 2 x CO2 + air moisture)."}
+  A-FG-AR: {value: 0.01182, unit: mol/mol, basis: "Ar/(N2+Ar) of dry air, 0.00934/0.79018."}
+  A-HOURS: {value: 8000, unit: h/yr, basis: "Annual operating hours for yearly totals."}
+  A-PROD-T: {value: 25.0, unit: degC, basis: "Maximum product temperature into pipeline (dense phase)."}
+  # ---------------------------------------------------------------- area 1 flue gas conditioning
+  A-HRSG-HP: {value: 12.0, unit: barg, basis: "HP steam for 3A dryer regeneration (sat. ~192 degC, regen gas 180 degC)."}
+  A-HRSG-LP: {value: 3.0, unit: barg, basis: "LP steam for 13X bed heating (sat. ~144 degC)."}
+  A-HRSG-PINCH: {value: 10.0, unit: K, basis: "Evaporator pinch, flue gas out minus saturation."}
+  A-HRSG-BFW: {value: 105.0, unit: degC, basis: "Boiler feed water from deaerator; steam condensate returned."}
+  A-HRSG-STACK: {value: 120.0, unit: degC, basis: "Minimum flue gas temperature leaving the economizer."}
+  A-FAN-DP: {value: 18.0, unit: kPa, basis: "Booster fan rise: covers DCC, 3A, 13X beds, coolers and stack."}
+  A-FAN-EFF: {value: 0.75, unit: '-', basis: "Booster fan isentropic efficiency."}
+  A-DCC-APP: {value: 5.0, unit: K, basis: "DCC gas outlet above ground water supply."}
+  A-DP-DCC: {value: 2.0, unit: kPa, basis: "DCC gas side pressure drop."}
+  A-GW-RISE: {value: 10.0, unit: K, basis: "Ground water temperature rise (25 -> 35 degC)."}
+  # ---------------------------------------------------------------- area 2 3A drying
+  A-DRY-CYCLE: {value: 8.0, unit: h, basis: "3A dryer adsorption time; two beds, the other heats (4 h), cools (3 h), stands by (1 h)."}
+  A-DRY-CAP: {value: 0.10, unit: kg/kg, basis: "3A water working capacity, 30-45 degC adsorption / 180 degC regeneration."}
+  A-DRY-DH: {value: 3800.0, unit: kJ/kg, basis: "Heat of water adsorption on 3A."}
+  A-DRY-TREG: {value: 180.0, unit: degC, basis: "3A regeneration gas temperature (HP steam heater)."}
+  A-DRY-TOUT: {value: 80.0, unit: degC, basis: "Time-averaged regeneration gas temperature leaving the heated 3A bed."}
+  A-DRY-LOOP: {value: null, unit: '-', basis: "3A regeneration in a closed N2-rich gas loop: heater, bed, ground-water condenser, blower."}
+  A-DRY-OUT: {value: 10.0, unit: ppmv, basis: "Water left in gas leaving the 3A dryer."}
+  A-DRY-METAL: {value: 1.0, unit: kg/kg, basis: "Vessel steel per kg 3A heated each cycle."}
+  A-DRY-LOSS: {value: 0.10, unit: '-', basis: "Regeneration heat losses as a fraction of useful heat."}
+  A-DP-DRY: {value: 5.0, unit: kPa, basis: "3A bed pressure drop."}
+  A-SORB-CP: {value: 0.92, unit: kJ/kg/K, basis: "Heat capacity of zeolite 3A and 13X."}
+  A-STEEL-CP: {value: 0.50, unit: kJ/kg/K, basis: "Heat capacity of carbon steel."}
+  # ---------------------------------------------------------------- area 3 13X VTSA
+  A-ADS-T: {value: 30.0, unit: degC, basis: "13X adsorption temperature (dry gas cooled with ground water)."}
+  A-ADS-P: {value: 1.15, unit: bar(a), basis: "13X adsorption pressure."}
+  A-BD-P: {value: 0.30, unit: bar(a), basis: "Blowdown end pressure: gas evacuated above this goes to vent, below it to product."}
+  A-DES-T: {value: 130.0, unit: degC, basis: "13X desorption temperature (LP steam in bed tubes)."}
+  A-DES-P: {value: 0.05, unit: bar(a), basis: "Vacuum at end of evacuation."}
+  A-STEPS: {value: [20, 5, 20, 10, 5], unit: min, basis: "ADS, blowdown, heat+evacuate, cool, repressurize; 3 beds so one is always on feed."}
+  A-UTIL: {value: 0.70, unit: '-', basis: "Fraction of the equilibrium working capacity used (mass-transfer zone, heat effects)."}
+  A-SLIP: {value: 0.05, unit: '-', basis: "CO2 slip in raffinate as a fraction of CO2 fed (adsorption step ends near breakthrough)."}
+  A-BED-RHO: {value: 650.0, unit: kg/m3, basis: "13X bead bulk density."}
+  A-BED-EPS: {value: 0.71, unit: '-', basis: "Total gas void per bed volume (0.37 interparticle + 0.63 x 0.54 macropores)."}
+  A-BED-DP: {value: 2.0, unit: mm, basis: "13X bead diameter for Ergun pressure drop."}
+  A-BED-VMAX: {value: 0.5, unit: m/s, basis: "Maximum superficial gas velocity in the 13X bed."}
+  A-BED-DPMAX: {value: 5.0, unit: kPa, basis: "Maximum 13X bed pressure drop."}
+  A-BED-DMAX: {value: 5.0, unit: m, basis: "Maximum bed vessel diameter (shop fabrication / transport); more trains above it."}
+  A-BED-METAL: {value: 0.60, unit: kg/kg, basis: "Heat-exchange tubes and shell steel per kg 13X that swing in temperature."}
+  A-BED-LOSS: {value: 0.10, unit: '-', basis: "Bed heating losses as a fraction of useful heat."}
+  A-ISO-MIX: {value: null, unit: '-', basis: "Extended Langmuir; inerts compete on the weak CO2 site only (pcc/isotherms.py)."}
+  A-ISO-AR: {value: null, unit: '-', basis: "Ar uses the O2 isotherm (similar size and polarizability)."}
+  A-VAC-EFF: {value: 0.50, unit: '-', basis: "Vacuum pump isothermal efficiency."}
+  A-VAC-DISCH: {value: 1.05, unit: bar(a), basis: "Vacuum pump discharge."}
+  # ---------------------------------------------------------------- area 4 compression and purification (CPU)
+  A-CPU-P: {value: 30.0, unit: bar(a), basis: "CPU pressure (CO2 compressor discharge)."}
+  A-CPU-T: {value: -30.0, unit: degC, basis: "CPU cold flash temperature."}
+  A-COMP-STAGES: {value: 4, unit: '-', basis: "CO2 compressor stages, intercooled to ground water approach."}
+  A-COMP-EFF: {value: 0.80, unit: '-', basis: "Polytropic efficiency per stage."}
+  A-CW-APP: {value: 5.0, unit: K, basis: "Process outlet above ground water supply in water-cooled exchangers."}
+  A-STRIP-YCO2: {value: 0.60, unit: mol/mol, basis: "CO2 fraction in stripper overhead (recycled with the flash vapour to the 13X feed)."}
+  A-REF-COP: {value: 1.8, unit: '-', basis: "Refrigeration COP, evaporating -35 degC, condensing on ground water."}
+  A-PUMP-EFF: {value: 0.70, unit: '-', basis: "Product pump efficiency."}

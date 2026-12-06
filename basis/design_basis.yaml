@@ -1,0 +1,55 @@
+# PCC-NG design basis: the owner's statement of the plant ("ideas"), each value traced to its source.
+# OWNER-DB-20261206 = the owner's design-basis message of 2026-12-06 (sources/documents.yaml).
+# Values marked status: derived are computed here from owner values plus a stated assumption.
+project: PCC-NG
+title: Post-combustion CO2 capture from NGCC flue gas with solid zeolites (VTSA on 13X)
+flue_gas:
+  source_type: {text: NGCC gas turbine exhaust (HRSG flue gas slipstream), source: "OWNER-DB-20261206#item=flue gas"}
+  temperature: {value: 350.0, unit: degC, source: "OWNER-DB-20261206#item=flue gas;T", status: confirmed}
+  pressure: {value: 110.0, unit: kPa(a), source: "OWNER-DB-20261206#item=flue gas;P", status: confirmed}
+  composition_mol_percent:
+    CO2: {value: 4.0, unit: mol%, source: "OWNER-DB-20261206#item=flue gas;CO2", status: confirmed}
+    O2: {value: 12.0, unit: mol%, source: "OWNER-DB-20261206#item=flue gas;O2", status: confirmed}
+    H2O:
+      value: 9.341
+      unit: mol%
+      source: "PAC-ASSUMPTION#A-FG-H2O"
+      status: derived
+      note: "2 x CO2 from methane combustion (CH4 + 2 O2 -> CO2 + 2 H2O) plus moisture of combustion air at site ambient (A-FG-H2O)."
+    Ar:
+      value: 0.882
+      unit: mol%
+      source: "PAC-ASSUMPTION#A-FG-AR"
+      status: derived
+      note: "Balance (N2 + Ar) split at the dry-air Ar/(N2+Ar) ratio 0.00934/0.79018."
+    N2:
+      value: 73.777
+      unit: mol%
+      source: "PAC-ASSUMPTION#A-FG-AR"
+      status: derived
+      note: "Balance to 100 mol%."
+capacity:
+  co2_captured: {value: 100.0, unit: t/d, source: "OWNER-DB-20261206#item=scale", status: confirmed}
+  capture_rate: {value: 90.0, unit: '%', source: "OWNER-DB-20261206#item=capture", status: confirmed, note: "Read as a minimum. The flue gas slipstream is sized by the model so that the product is 100 t/d at the capture rate achieved."}
+  operating_hours: {value: 8000, unit: h/yr, source: "PAC-ASSUMPTION#A-HOURS", status: assumed}
+product:
+  delivery: {text: Liquid (dense-phase) CO2 to pipeline, source: "OWNER-DB-20261206#item=product"}
+  pressure: {value: 150.0, unit: bar, source: "OWNER-DB-20261206#item=product", status: confirmed, note: "Taken as 150 bar(a) at the battery limit; 149 barg in stream tables."}
+  temperature_max: {value: 25.0, unit: degC, source: "PAC-ASSUMPTION#A-PROD-T", status: assumed}
+  specification:
+    # NETL QGESS "CO2 Impurity Design Parameters" (NETL-PUB-22529, Jan 2019), Exhibit 2-1, carbon steel pipeline column.
+    CO2_min: {value: 95.0, unit: vol%, source: "NETL-PUB-22529#exhibit=2-1;col=Carbon Steel Pipeline;row=CO2", status: confirmed}
+    H2O_max: {value: 500.0, unit: ppmv, source: "NETL-PUB-22529#exhibit=2-1;col=Carbon Steel Pipeline;row=H2O", status: confirmed}
+    N2_max: {value: 4.0, unit: vol%, source: "NETL-PUB-22529#exhibit=2-1;col=Carbon Steel Pipeline;row=N2", status: confirmed}
+    O2_max: {value: 10.0, unit: ppmv, source: "NETL-PUB-22529#exhibit=2-1;col=Carbon Steel Pipeline;row=O2", status: confirmed, note: "0.001 vol%."}
+    Ar_max: {value: 4.0, unit: vol%, source: "NETL-PUB-22529#exhibit=2-1;col=Carbon Steel Pipeline;row=Ar", status: confirmed}
+technology:
+  capture: {text: "Vacuum-temperature swing adsorption (VTSA) on zeolite 13X", source: "OWNER-DB-20261206#item=technology"}
+  drying: {text: "H2O removed upstream on zeolite 3A (3A excludes CO2)", source: "OWNER-DB-20261206#item=drying"}
+  cycle_time: {value: 60.0, unit: min, source: "OWNER-DB-20261206#item=cycle", status: confirmed, note: "Applied to the 13X VTSA cycle. The 3A dryer cycle is A-DRY-CYCLE."}
+  regeneration_heat: {text: "Steam raised from flue gas waste heat", source: "OWNER-DB-20261206#item=steam"}
+site:
+  ambient_temperature: {value: 20.0, unit: degC, source: "OWNER-DB-20261206#item=site", status: confirmed}
+  ambient_relative_humidity: {value: 60.0, unit: '%', source: "PAC-ASSUMPTION#A-FG-H2O", status: assumed}
+  cooling_water: {text: Once-through ground water, source: "OWNER-DB-20261206#item=site"}
+  cooling_water_supply_temperature: {value: 25.0, unit: degC, source: "OWNER-DB-20261206#item=site", status: confirmed}

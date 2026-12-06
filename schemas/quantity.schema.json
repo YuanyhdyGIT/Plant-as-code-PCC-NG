@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "quantity.schema.json",
+  "title": "Traced quantity",
+  "description": "Every engineering number carries its unit and the document location it came from. A value of null means the source says TBD.",
+  "type": "object",
+  "required": ["value", "unit", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "value": {"type": ["number", "null"]},
+    "unit": {"type": "string"},
+    "source": {"$ref": "#/$defs/sourceRef"},
+    "note": {"type": "string"},
+    "status": {"enum": ["confirmed", "preliminary", "tbd", "assumed", "derived"]}
+  },
+  "$defs": {
+    "sourceRef": {
+      "description": "<DOCUMENT-ID>#<locator>, e.g. 'IDU-PRO-HMB-001#stream=31;row=Temperature'. The document id must exist in sources/documents.yaml.",
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Za-z0-9\\-]+(#.+)?$"
+    }
+  }
+}
