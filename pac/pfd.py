@@ -1,7 +1,10 @@
 """One-page, fully connected PFD of the whole PCC-NG plant, generated from the model (Graphviz).
 
-Every equipment item is a box with its tag, service and key conditions; every model stream is a
-line labelled with its number, temperature, pressure, mass flow and CO2 content. Utility lines are
+Standard PFD style: every equipment item is a box with its tag, service and key conditions; every
+model stream is a line with its number in a diamond, and a stream table on the sheet gives its
+temperature, pressure, flows and composition. Lines are orthogonal only (horizontal and vertical,
+Z and U shapes): each area is placed by Graphviz dot, then pac/pfd.py routes every line on a grid of
+channels between the items and renders with neato -n2. Utility lines are
 drawn too, so nothing hangs loose: HP/LP steam from the waste heat steam generator to its users
 and condensate back, the DCC water loop, the refrigerant loop, and ground water at each cooler.
 Utility flows not in the model are estimates (costing/sizing.yaml) and are marked "est.".
@@ -149,7 +152,7 @@ def utility_edges(p: Plant) -> list[tuple]:
 
 GRAPH = ('fontname="Helvetica", fontsize=16, labelloc=t, '
          'label=<<b>PCC-NG summary PFD</b>, normal case. Generated from the plant model by <i>python -m pac pfd</i>. '
-         'Stream labels: number, T, P, mass flow, CO2.>')
+         'Stream numbers in diamonds; conditions in the stream table. Lines are orthogonal only.>')
 NODE = 'node [shape=plain, fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=8, arrowsize=0.6];'
 GRID = [[1], [2, 3], [4]]   # rows of areas on the page: 1 on top, then 2 -> 3 left to right, 4 at the bottom
 
@@ -174,12 +177,30 @@ def _parts(p: Plant):
                 nodes[x] = (int(p.streams[sid]["area"]), f'shape={"circle" if nd["kind"] == "mixer" else "diamond"}, width=0.16, height=0.16, '
                             f'fixedsize=true, style=filled, fillcolor=black, label="", xlabel="{_t(nd["service"])}", fontsize=8')
         prod = s["to"].get("node") == "N-BL-CO2"
-        edges.append((a, b, f'label={stream_label(p, sid)}, color="{"#1e8449" if prod else PROD}", penwidth={2.4 if prod else 1.3}'))
+        col = "#1e8449" if prod else PROD
+        # standard PFD style: the stream number sits in a diamond on the line; conditions go in the stream table
+        edges.append((a, b, f'color="{col}", penwidth={2.4 if prod else 1.3}, sid="{sid}"'))
     for a, b, lab, col, sty in utility_edges(p):
         if a.startswith("GW_"):
-            nodes[a] = (nodes[b][0], f'shape=point, width=0.07, color="{GW}"')
-        edges.append((a, b, f'label="{_t(lab)}", color="{col}", fontcolor="{col}", style={sty}'))
+            nodes[a] = (nodes[b][0], f'shape=plaintext, fontsize=7, fontcolor="{GW}", label="{_t(lab)}", margin=0')
+            edges.append((a, b, f'color="{col}", style={sty}'))
+            continue
+        edges.append((a, b, f'xlabel="{_t(lab)}", color="{col}", fontcolor="{col}", style={sty}'))
     return nodes, edges
+
+
+def stream_table(p: Plant) -> str:
+    """HTML stream table (number, from, to, T, P, mass flow, molar flow, CO2), as on a standard PFD sheet."""
+    end = lambda d: d.get("equipment") or d.get("node")  # noqa: E731
+    head = ["Stream", "From", "To", "T °C", "P barg", "kg/h", "kmol/h", "CO2 mol%", "H2O mol%"]
+    rows = ['<tr>' + "".join(f'<td bgcolor="#dddddd"><b>{h}</b></td>' for h in head) + "</tr>"]
+    for sid, s in p.streams.items():
+        c, comp = s["conditions"], (s.get("composition") or {}).get("components", {})
+        cells = [f"<b>{_t(sid)}</b>", _t(end(s["from"])), _t(end(s["to"])), _f(_v(c["temperature"])), _f(_v(c["pressure"])),
+                 _f(_v(c["mass_flow"])), _f(_v(c["molar_flow"])), _f(comp.get("CO2")), _f(comp.get("H2O"))]
+        rows.append("<tr>" + "".join(f'<td align="right">{x}</td>' for x in cells) + "</tr>")
+    return ('<<table border="1" cellborder="1" cellspacing="0" cellpadding="2" bgcolor="white">'
+            f'<tr><td colspan="{len(head)}"><b>Stream table</b> (normal case, from the plant model)</td></tr>' + "".join(rows) + "</table>>")
 
 
 def _json(src: str) -> dict:
@@ -199,13 +220,163 @@ def _shift(pos: str, dx: float, dy: float) -> str:
     return " ".join(out)
 
 
+def _poly(pts) -> str:
+    """Straight segments through pts as a Graphviz B-spline (each segment p, p, q, q), arrow at the last point."""
+    *body, tip = pts
+    back = body[-1]
+    # stop the line 8 pt short of the tip so the arrowhead ends on the box edge
+    dx, dy = tip[0] - back[0], tip[1] - back[1]
+    d = max((dx * dx + dy * dy) ** 0.5, 1e-6)
+    end = (tip[0] - 8 * dx / d, tip[1] - 8 * dy / d)
+    seq = [body[0]]
+    for a, b in zip(body + [end], (body + [end])[1:]):
+        seq += [a, b, b]
+    return f"e,{tip[0]:.1f},{tip[1]:.1f} " + " ".join(f"{x:.1f},{y:.1f}" for x, y in seq)
+
+
+def _ports(edges, geo) -> dict:
+    """Separate nozzles: the lines leaving (entering) an item are spread down its right (left) side,
+    ordered by the height of the item at the other end, so they do not share a point or cross at the box."""
+    port = {}
+    for side, me, other in (("out", 0, 1), ("in", 1, 0)):
+        by = {}
+        for i, e in enumerate(edges):
+            by.setdefault(e[me], []).append(i)
+        for k, idx in by.items():
+            x, y, w, h = geo[k]
+            idx.sort(key=lambda i: -geo[edges[i][other]][1])
+            n = len(idx)
+            for r, i in enumerate(idx):
+                port[(side, i)] = round(y + (0.0 if n == 1 or h < 12 else h * 0.7 * (1 - 2 * (r + 1) / (n + 1))), 1)
+    return port
+
+
+def _grid_router(geo, margin=7.0, extra_y=()):
+    """Orthogonal router on a grid made of the item outlines (plus a margin), so lines run in the
+    channels between items. Shortest path with a penalty per bend and per line already in a channel."""
+    import heapq
+    import numpy as np
+    rects = {k: (x - w - margin, y - h - margin, x + w + margin, y + h + margin) for k, (x, y, w, h) in geo.items()}
+    xs = sorted({round(v, 1) for r in rects.values() for v in (r[0], r[2])} | {round(x, 1) for x, *_ in geo.values()})
+    ys = sorted({round(v, 1) for r in rects.values() for v in (r[1], r[3])} | {round(y, 1) for _, y, *_ in geo.values()} | set(extra_y))
+    X, Y = np.array(xs), np.array(ys)
+    xm, ym = (X[:-1] + X[1:]) / 2, (Y[:-1] + Y[1:]) / 2
+    inside = np.zeros((len(X), len(Y)), bool)
+    hblk = np.zeros((len(X) - 1, len(Y)), bool)
+    vblk = np.zeros((len(X), len(Y) - 1), bool)
+    for x0, y0, x1, y1 in rects.values():
+        sx, sy = (X > x0 + 0.05) & (X < x1 - 0.05), (Y > y0 + 0.05) & (Y < y1 - 0.05)
+        smx, smy = (xm > x0) & (xm < x1), (ym > y0) & (ym < y1)
+        inside |= np.outer(sx, sy)
+        hblk |= np.outer(smx, (Y >= y0 + 0.05) & (Y <= y1 - 0.05))
+        vblk |= np.outer((X >= x0 + 0.05) & (X <= x1 - 0.05), smy)
+    use_h = np.zeros(hblk.shape); use_v = np.zeros(vblk.shape)
+    ix = {v: i for i, v in enumerate(xs)}; iy = {v: i for i, v in enumerate(ys)}
+
+    def route(a, b, ya, yb):
+        xa, _, wa, ha = geo[a]; xb, _, wb, hb = geo[b]
+        s = (ix[round(xa + wa + margin, 1)], iy[round(ya, 1)])
+        t = (ix[round(xb - wb - margin, 1)], iy[round(yb, 1)])
+        BEND, CROWD = 60.0, 25.0
+        dist = {(s, 0): 0.0}
+        prev = {}
+        pq = [(0.0, s, 0)]
+        moves = ((1, 0, 0), (-1, 0, 1), (0, 1, 2), (0, -1, 3))
+        while pq:
+            d, (i, j), dr = heapq.heappop(pq)
+            if (i, j) == t and dr == 0:
+                break
+            if d > dist.get(((i, j), dr), 1e18):
+                continue
+            for di, dj, nd in moves:
+                ni, nj = i + di, j + dj
+                if not (0 <= ni < len(X) and 0 <= nj < len(Y)) or inside[ni, nj] and (ni, nj) != t:
+                    continue
+                if di:
+                    k = min(i, ni)
+                    if hblk[k, j]:
+                        continue
+                    step = X[ni] - X[i] if di > 0 else X[i] - X[ni]
+                    c = step * (1 + CROWD / 100 * use_h[k, j])
+                else:
+                    k = min(j, nj)
+                    if vblk[i, k]:
+                        continue
+                    step = abs(Y[nj] - Y[j])
+                    c = step * (1 + CROWD / 100 * use_v[i, k])
+                nd2 = d + c + (BEND if nd != dr else 0.0)
+                if nd2 < dist.get(((ni, nj), nd), 1e18):
+                    dist[((ni, nj), nd)] = nd2
+                    prev[((ni, nj), nd)] = ((i, j), dr)
+                    heapq.heappush(pq, (nd2, (ni, nj), nd))
+        key = (t, 0)
+        if key not in prev and key != (s, 0):
+            return None
+        cells = [t]
+        while key != (s, 0):
+            key = prev[key]
+            cells.append(key[0])
+        cells.reverse()
+        for (i, j), (k, l) in zip(cells, cells[1:]):
+            if j == l:
+                use_h[min(i, k), j] += 1
+            else:
+                use_v[i, min(j, l)] += 1
+        pts = [(xa + wa, ya)] + [(X[i], Y[j]) for i, j in cells] + [(xb - wb, yb)]
+        simp = [pts[0]]
+        for q in pts[1:]:
+            if len(simp) >= 2 and (abs(simp[-2][0] - simp[-1][0]) < 1e-6 == abs(simp[-1][0] - q[0]) < 1e-6) and \
+                    ((simp[-2][0] == simp[-1][0] == q[0]) or (simp[-2][1] == simp[-1][1] == q[1])):
+                simp[-1] = q
+            else:
+                simp.append(q)
+        return [(float(x), float(y)) for x, y in simp]
+    return route
+
+
+def route_edges(edges, geo) -> list[str]:
+    """Orthogonal routes only (horizontal and vertical segments): each line leaves the right side of
+    its source and enters the left side of its target, and runs in the channels between items."""
+    out = []
+    port = _ports(edges, geo)
+    router = _grid_router(geo, extra_y=set(port.values()))
+    # long links first, so they get the straightest channels
+    order = sorted(range(len(edges)), key=lambda i: -abs(geo[edges[i][0]][0] - geo[edges[i][1]][0]) - abs(geo[edges[i][0]][1] - geo[edges[i][1]][1]))
+    for i in order:
+        a, b, at = edges[i]
+        ya, yb = port[("out", i)], port[("in", i)]
+        pts = router(a, b, ya, yb)
+        if pts is None:      # no free channel: fall back to a plain Z
+            xa, _, wa, _ = geo[a]; xb, _, wb, _ = geo[b]
+            xm = (xa + wa + xb - wb) / 2
+            pts = [(xa + wa, ya), (xm, ya), (xm, yb), (xb - wb, yb)]
+        segs = [(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
+        lng = max(segs, key=lambda s_: abs(s_[1][0] - s_[0][0]))
+        if 'sid="' in at:
+            sid = at.split('sid="')[1].split('"')[0]
+            at = at.replace(f', sid="{sid}"', "")
+            seg = max(segs, key=lambda s_: abs(s_[1][0] - s_[0][0]) + abs(s_[1][1] - s_[0][1]))   # longest segment, h or v
+            cx, cy = (seg[0][0] + seg[1][0]) / 2, (seg[0][1] + seg[1][1]) / 2
+            col = at.split('color="')[1].split('"')[0]
+            out.append(f'  "S{sid}" [shape=diamond, style=filled, fillcolor=white, color="{col}", fontsize=8, width=0.42, height=0.28, '
+                       f'fixedsize=true, margin=0, label="{sid}", pos="{cx:.1f},{cy:.1f}"];')
+        lab = f', lp="{(lng[0][0] + lng[1][0]) / 2:.1f},{lng[0][1] + 7:.1f}"' if "xlabel=" in at else ""
+        at2 = at.replace("xlabel=", "label=")
+        if "arrowhead=none" in at:
+            pos = " ".join(f"{x:.1f},{y:.1f}" for x, y in [pts[0]] + [q for a_, b_ in segs for q in (a_, b_, b_)])
+        else:
+            pos = _poly(pts)
+        out.append(f'  "{a}" -> "{b}" [{at2}, fontsize=7, pos="{pos}"{lab}];')
+    return out
+
+
 def build_dot(p: Plant) -> str:
     """Lay out each area with dot, place the areas on a 2 x 2 grid, then route the links between areas."""
     nodes, edges = _parts(p)
     lay = {}
     for n, a in sorted(p.areas.items()):
         n = int(n)
-        L = [f"digraph A{n} {{", '  graph [rankdir=LR, nodesep=0.3, ranksep=0.45, fontname="Helvetica"];', "  " + NODE,
+        L = [f"digraph A{n} {{", '  graph [rankdir=LR, nodesep=0.35, ranksep=0.6, splines=false, fontname="Helvetica"];', "  " + NODE,
              f'  subgraph cluster_{n} {{ label=<<b>Area {n}: {_t(a["name"])}</b>>; style="rounded,filled"; '
              f'fillcolor="{AREA_FILL.get(n, "#f5f5f5")}"; color="#999999"; fontsize=13;']
         L += [f'    "{k}" [{v}];' for k, (ar, v) in nodes.items() if ar == n]
@@ -223,11 +394,15 @@ def build_dot(p: Plant) -> str:
         for a in row:
             off[a] = (x0, y0 + rowh[ri] - size[a][1])        # top-align areas in a row
             x0 += size[a][0] + gap
-    W = max(sum(size[a][0] for a in r) + gap * (len(r) - 1) for r in GRID)
-    H = sum(rowh) + gap * (len(GRID) - 1)
+    tj = _json(f'digraph T {{ node [shape=plain, fontname="Helvetica", fontsize=8]; t [label={stream_table(p)}]; }}')
+    tw, th = (float(v) * 72 for v in (tj["objects"][0]["width"], tj["objects"][0]["height"]))
+    tx = max(sum(size[a][0] for a in r) + gap * (len(r) - 1) for r in GRID) + gap   # stream table right of the areas
+    W = tx + max(tw, 200)
+    H = max(sum(rowh) + gap * (len(GRID) - 1), th + 200)
+    ty = H - th / 2
     L = ["digraph PFD {", f'  graph [{GRAPH}, bb="0,0,{W:.0f},{H + 30:.0f}", splines=true, overlap=true, '
-         'outputorder=edgesfirst, pad=0.3, esep=0.1];', "  " + NODE]
-    names = {}
+         'outputorder=edgesfirst, pad=0.3];', "  " + NODE]
+    geo = {}
     for n, j in lay.items():
         dx, dy = off[n]
         for o in j.get("objects", []):
@@ -238,20 +413,14 @@ def build_dot(p: Plant) -> str:
                          f'label=<<b>Area {n}: {_t(p.areas[n]["name"] if n in p.areas else p.areas[str(n)]["name"])}</b>>, style="rounded,filled", '
                          f'fillcolor="{AREA_FILL.get(n)}", color="#999999", fontsize=13]; }}')
             else:
-                names[o["_gvid"]] = o["name"]
                 k = o["name"]
-                L.append(f'  "{k}" [{nodes[k][1]}, pos="{_shift(o["pos"], dx, dy)}", width={o["width"]}, height={o["height"]}'
+                x, y = (float(v) for v in o["pos"].split(","))
+                geo[k] = (x + dx, y + dy, float(o["width"]) * 36, float(o["height"]) * 36)
+                L.append(f'  "{k}" [{nodes[k][1]}, pos="{x + dx:.2f},{y + dy:.2f}", width={o["width"]}, height={o["height"]}'
                          + (f', xlp="{_shift(o["xlp"], dx, dy)}"' if "xlp" in o else "") + "];")
-        gv = {o["_gvid"]: o["name"] for o in j.get("objects", []) if "nodes" not in o and not o["name"].startswith("cluster")}
-        eat = {(a_, b): at for a_, b, at in edges}
-        for e in j.get("edges", []):
-            a_, b = gv[e["tail"]], gv[e["head"]]
-            extra = f', lp="{_shift(e["lp"], dx, dy)}"' if "lp" in e else ""
-            L.append(f'  "{a_}" -> "{b}" [{eat[(a_, b)]}, pos="{_shift(e["pos"], dx, dy)}"{extra}];')
-    for a_, b, at in edges:
-        if nodes[a_][0] != nodes[b][0]:
-            L.append(f'  "{a_}" -> "{b}" [{at}];')
-    L.append('  legend [shape=none, pos="%.0f,%.0f", label=<<table border="1" cellborder="0" cellpadding="3" bgcolor="white">' % (W - 100, 75) +
+    L += route_edges(edges, geo)
+    L.append(f'  stream_table [shape=plain, fontsize=8, pos="{tx + tw / 2:.0f},{ty:.0f}", width={tw / 72:.3f}, height={th / 72:.3f}, label={stream_table(p)}];')
+    L.append('  legend [shape=none, pos="%.0f,%.0f", label=<<table border="1" cellborder="0" cellpadding="3" bgcolor="white">' % (tx + 100, 75) +
              '<tr><td colspan="2"><b>Lines</b></td></tr>'
              f'<tr><td><font color="{PROD}">———</font></td><td align="left">process stream (model)</td></tr>'
              '<tr><td><font color="#1e8449">———</font></td><td align="left">CO2 product</td></tr>'
