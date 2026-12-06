@@ -259,6 +259,9 @@ def _grid_router(geo, margin=7.0, extra_y=()):
     rects = {k: (x - w - margin, y - h - margin, x + w + margin, y + h + margin) for k, (x, y, w, h) in geo.items()}
     xs = sorted({round(v, 1) for r in rects.values() for v in (r[0], r[2])} | {round(x, 1) for x, *_ in geo.values()})
     ys = sorted({round(v, 1) for r in rects.values() for v in (r[1], r[3])} | {round(y, 1) for _, y, *_ in geo.values()} | set(extra_y))
+    lo_x, hi_x = min(r[0] for r in rects.values()) - 3 * margin, max(r[2] for r in rects.values()) + 3 * margin
+    lo_y, hi_y = min(r[1] for r in rects.values()) - 3 * margin, max(r[3] for r in rects.values()) + 3 * margin
+    xs, ys = sorted(set(xs) | {round(lo_x, 1), round(hi_x, 1)}), sorted(set(ys) | {round(lo_y, 1), round(hi_y, 1)})   # outer channel
     X, Y = np.array(xs), np.array(ys)
     xm, ym = (X[:-1] + X[1:]) / 2, (Y[:-1] + Y[1:]) / 2
     inside = np.zeros((len(X), len(Y)), bool)
@@ -325,8 +328,10 @@ def _grid_router(geo, margin=7.0, extra_y=()):
         pts = [(xa + wa, ya)] + [(X[i], Y[j]) for i, j in cells] + [(xb - wb, yb)]
         simp = [pts[0]]
         for q in pts[1:]:
-            if len(simp) >= 2 and (abs(simp[-2][0] - simp[-1][0]) < 1e-6 == abs(simp[-1][0] - q[0]) < 1e-6) and \
-                    ((simp[-2][0] == simp[-1][0] == q[0]) or (simp[-2][1] == simp[-1][1] == q[1])):
+            if abs(q[0] - simp[-1][0]) < 1e-6 and abs(q[1] - simp[-1][1]) < 1e-6:
+                continue
+            if len(simp) >= 2 and ((abs(simp[-2][0] - simp[-1][0]) < 1e-6 and abs(simp[-1][0] - q[0]) < 1e-6) or
+                                   (abs(simp[-2][1] - simp[-1][1]) < 1e-6 and abs(simp[-1][1] - q[1]) < 1e-6)):
                 simp[-1] = q
             else:
                 simp.append(q)
@@ -334,10 +339,34 @@ def _grid_router(geo, margin=7.0, extra_y=()):
     return route
 
 
+MARK_W, MARK_H = 15.1, 10.1     # half width / height of a stream-number diamond (0.42 x 0.28 in), points
+
+
+def _place_marker(segs, geo, placed):
+    """Point on the line for the stream-number diamond, clear of every item and of the diamonds placed so far.
+    Tries positions along the longest segments first; falls back to the middle of the longest segment."""
+    def free(x, y, items=True):
+        if items:
+            for gx, gy, w, h in geo.values():
+                if abs(x - gx) < w + MARK_W + 2 and abs(y - gy) < h + MARK_H + 2:
+                    return False
+        return all(abs(x - px) >= 2 * MARK_W + 2 or abs(y - py) >= 2 * MARK_H + 2 for px, py in placed)
+    order = sorted(segs, key=lambda s_: -(abs(s_[1][0] - s_[0][0]) + abs(s_[1][1] - s_[0][1])))
+    ts = sorted((k / 40 for k in range(1, 40)), key=lambda t_: abs(t_ - 0.5))
+    for items in (True, False):          # clear of items and markers; else at least clear of other markers
+        for (x0, y0), (x1, y1) in order:
+            for t in ts:
+                x, y = x0 + t * (x1 - x0), y0 + t * (y1 - y0)
+                if free(x, y, items):
+                    return x, y
+    (x0, y0), (x1, y1) = order[0]
+    return (x0 + x1) / 2, (y0 + y1) / 2
+
+
 def route_edges(edges, geo) -> list[str]:
     """Orthogonal routes only (horizontal and vertical segments): each line leaves the right side of
     its source and enters the left side of its target, and runs in the channels between items."""
-    out = []
+    out, placed = [], []
     port = _ports(edges, geo)
     router = _grid_router(geo, extra_y=set(port.values()))
     # long links first, so they get the straightest channels
@@ -346,17 +375,15 @@ def route_edges(edges, geo) -> list[str]:
         a, b, at = edges[i]
         ya, yb = port[("out", i)], port[("in", i)]
         pts = router(a, b, ya, yb)
-        if pts is None:      # no free channel: fall back to a plain Z
-            xa, _, wa, _ = geo[a]; xb, _, wb, _ = geo[b]
-            xm = (xa + wa + xb - wb) / 2
-            pts = [(xa + wa, ya), (xm, ya), (xm, yb), (xb - wb, yb)]
+        if pts is None:
+            raise RuntimeError(f"PFD: no orthogonal route from {a} to {b}")
         segs = [(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
         lng = max(segs, key=lambda s_: abs(s_[1][0] - s_[0][0]))
         if 'sid="' in at:
             sid = at.split('sid="')[1].split('"')[0]
             at = at.replace(f', sid="{sid}"', "")
-            seg = max(segs, key=lambda s_: abs(s_[1][0] - s_[0][0]) + abs(s_[1][1] - s_[0][1]))   # longest segment, h or v
-            cx, cy = (seg[0][0] + seg[1][0]) / 2, (seg[0][1] + seg[1][1]) / 2
+            cx, cy = _place_marker(segs, geo, placed)
+            placed.append((cx, cy))
             col = at.split('color="')[1].split('"')[0]
             out.append(f'  "S{sid}" [shape=diamond, style=filled, fillcolor=white, color="{col}", fontsize=8, width=0.42, height=0.28, '
                        f'fixedsize=true, margin=0, label="{sid}", pos="{cx:.1f},{cy:.1f}"];')
@@ -400,7 +427,7 @@ def build_dot(p: Plant) -> str:
     W = tx + max(tw, 200)
     H = max(sum(rowh) + gap * (len(GRID) - 1), th + 200)
     ty = H - th / 2
-    L = ["digraph PFD {", f'  graph [{GRAPH}, bb="0,0,{W:.0f},{H + 30:.0f}", splines=true, overlap=true, '
+    L = ["digraph PFD {", f'  graph [{GRAPH}, bb="-40,-40,{W + 40:.0f},{H + 40:.0f}", splines=true, overlap=true, '
          'outputorder=edgesfirst, pad=0.3];', "  " + NODE]
     geo = {}
     for n, j in lay.items():
