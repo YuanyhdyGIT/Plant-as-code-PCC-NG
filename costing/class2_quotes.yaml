@@ -1,0 +1,43 @@
+# Class 2 estimate (AACE 18R-97 Class 2, control / bid check, expected accuracy -15 % / +20 %).
+# Same method as the SAF project. Purchased costs are vendor QUOTES entered by the owner. Until a quote
+# is entered, each item starts from the owner's first-principles rule:
+#
+#   start value = material mass (kg) * material price (USD/kg) * fabrication multiplier (30)
+#
+# Material mass: vessels from shell + heads (costing/sizing.yaml geometry); exchangers from the tube wall
+# of the computed area times a shell/channel factor; machines and packages from the assumed dry weights
+# below. Packing and sorbent are bought by volume or weight, not fabricated: they carry the Class 3 price
+# (packing) and the Class 5 sorbent price until quoted.
+# Enter a quote as  quotes: {TAG: {usd: 12345, vendor: "...", ref: "Q-001", date: 2026-12-01}}
+# (key "sorbent_13X" / "sorbent_3A" in USD/kg for sorbent) and regenerate.
+basis: {currency: USD, year: 2026, class: "AACE Class 2", accuracy: "-15 % / +20 %", source: "PAC-ASSUMPTION#class 2 basis"}
+fabrication_multiplier: 30
+contingency: 0.10       # on direct + indirect
+material_prices_usd_per_kg:
+  CS: 1.15        # SMU hot-rolled coil USD 1,040/short ton, April 2026 (plate proxy)
+  SS316: 5.76     # IMARC, US stainless steel 316, Q3 2026 (USD 5,764/t)
+  AL: 3.18        # LME aluminium cash, 20 Nov 2026 (USD 3,184.5/t)
+material_price_sources:
+  CS: "SMU-2026-04#url"
+  SS316: "IMARC-SS316#url"
+  AL: "ALCIRCLE-LME-AL-20261120#url"
+default_material: CS
+material_by_tag:
+  4-HX-20: AL       # brazed aluminium plate-fin cold box
+  3-K-21: SS316     # liquid-ring pump, wet CO2
+heat_exchanger:
+  density_kg_m3: 7850
+  tube_wall_mm: 1.65            # 3/4 in, 16 BWG
+  shell_channel_factor: 3.0     # as in SAF
+  min_mass_kg: 50
+assumed_mass_kg:                # dry weight per unit (PAC-ASSUMPTION); machines include motor and baseplate
+  1-B-10: 9000                  # 480 kW centrifugal booster fan
+  2-B-14: 2500                  # 80 kW regeneration blower
+  3-K-20: 6000                  # ~200 kW large liquid-ring / dry vacuum pump, per unit
+  3-K-21: 600
+  4-K-10: 12000                 # 4-stage integrally geared CO2 compressor package with intercoolers
+  1-P-21: 900
+  4-P-40: 1500                  # multistage 150 bar CO2 pump
+  4-PKG-50: 8000                # ammonia/propane refrigeration skid
+  4-HX-20: 3000                 # cold box core + casing (aluminium)
+quotes: {}

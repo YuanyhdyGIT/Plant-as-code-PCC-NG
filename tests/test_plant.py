@@ -96,3 +96,63 @@ def test_hand_edit_of_generated_plant_is_caught(tmp_path):
 def test_stripper_overhead_has_assumed_co2_fraction(plant):
     y = plant.streams["407"]["composition"]["components"]["CO2"]
     assert abs(y - 100 * plant.A("A-STRIP-YCO2")) < 0.5
+
+
+def test_class3_and_class2_cover_every_item(plant):
+    from pac import costing
+    c3, c2 = costing.class3(plant), costing.class2(plant)
+    assert {r["tag"] for r in c3["equipment"]} == set(plant.equipment)
+    assert {r["tag"] for r in c2["equipment"]} == set(plant.equipment)
+    assert all(r["cost"] > 0 for r in c3["equipment"] + c2["equipment"])
+    assert c3["low"] < c3["tpc"] < c3["high"] and c2["low"] < c2["tpc"] < c2["high"]
+
+
+def test_class3_references_cite_registered_documents(plant):
+    import yaml
+    c3 = yaml.safe_load((ROOT / "costing" / "class3_references.yaml").read_text())
+    c2 = yaml.safe_load((ROOT / "costing" / "class2_quotes.yaml").read_text())
+    refs = [r["source"] for r in c3["references"].values()] + c3["cepci_source"] + list(c2["material_price_sources"].values())
+    for s in refs:
+        assert s.split("#")[0] in plant.documents, s
+
+
+def test_class3_scaling_rules():
+    from pac.costing import scaled_cost
+    c3 = {"exponent": 0.6, "min_ratio": 0.1}
+    ref = {"form": "offset", "a": 0, "b": 100, "n": 1, "s_ref": 10, "s_max": 100}
+    assert scaled_cost(ref, 50, c3)["c"] == 5000                                   # in range: as published
+    assert abs(scaled_cost(ref, 5, c3)["c"] - 1000 * 0.5 ** 0.6) < 1e-6            # below: six-tenths rule
+    assert abs(scaled_cost(ref, 0.1, c3)["c"] - 1000 * 0.1 ** 0.6) < 1e-6          # floored at min_ratio
+    r = scaled_cost(ref, 250, c3)
+    assert r["units"] == 3 and abs(r["c"] - 25000) < 1e-6                          # above: parallel units
+
+
+def test_class2_quote_replaces_start_value(plant):
+    from pac import costing
+    base = costing.class2(plant)
+    q = costing.class2(plant, quotes={"4-K-10": {"usd": 1234567}})
+    row = next(r for r in q["equipment"] if r["tag"] == "4-K-10")
+    assert row["cost"] == 1234567 and row["basis"] == "quote" and q["quoted"] == 1
+    assert q["E"] != base["E"]
+
+
+def test_vessel_shell_mass_matches_hand_calc():
+    from pac.costing import vessel_shell
+    g = {"density_kg_m3": 7850, "allowable_stress_mpa": 138, "joint_efficiency": 0.85, "corrosion_allowance_mm": 3.0,
+         "head_area_factor": 1.09, "nozzle_support_allowance": 0.0, "min_wall_mm": [[99, 1]], "vacuum_stiffening_allowance": 0.0}
+    r = vessel_shell(1.0, 3.0, 10.0, g)
+    t = 1.0 * 500 / (138 * 0.85 - 0.6) + 3.0       # 10 barg = 1 MPa, hoop thickness + CA
+    shell = 7850 * 3.14159265 * (1 + t / 1000) * t / 1000 * 3.0
+    heads = 7850 * 2 * 1.09 * (1 + 2 * t / 1000) ** 2 * t / 1000
+    assert abs(r["mass_kg"] - (shell + heads)) / (shell + heads) < 1e-6
+
+
+def test_generated_reports_are_current():
+    """docs/ cost reports and design summary equal what the tools write now (run the tools to refresh)."""
+    import subprocess
+    import sys as _s
+    before = {f: (ROOT / "docs" / f).read_text() for f in ("cost-estimate.md", "cost-estimate-class3.md", "cost-estimate-class2.md", "design-summary.md")}
+    for tool in ("cost_report.py", "cost_report_classes.py", "design_summary.py"):
+        subprocess.run([_s.executable, str(ROOT / "tools" / tool)], check=True, capture_output=True)
+    for f, txt in before.items():
+        assert (ROOT / "docs" / f).read_text() == txt, f"{f} is stale: run tools/{f}"

@@ -17,6 +17,12 @@ tools/hmb_table.py       ->  docs/hmb.md
 curation/instrumentation/    control concept per area (PCC-CTL-001, assumed): loops, monitoring, interlocks
 python -m pac dexpi export ->  dexpi/area-*.xml + .svg   (DEXPI 2.0.1 via pyDEXPI, one drawn P&ID per area)
 costing/assumptions.yaml + pac/costing.py + tools/cost_report.py -> docs/cost-estimate.md (Class 5)
+costing/sizing.yaml          exchanger areas (Q/U.LMTD), vessel shells, packing for Class 3/2 (all assumed)
+costing/class3_references.yaml   published correlations (Towler & Sinnott 2010, Seider 2016) + CEPCI
+costing/class2_quotes.yaml   owner quotes; start value = material mass x price x 30
+tools/cost_report_classes.py -> docs/cost-estimate-class3.md, docs/cost-estimate-class2.md
+tools/cost_workbook_classes.py -> costing/capex-estimate-class3.xlsx, -class2.xlsx (live formulas)
+tools/design_summary.py  ->  docs/design-summary.md   (basis, results, equipment, checks, P&IDs, costs, open points)
 curation/known_issues.yaml   open issues the owner chose to keep (still reported as errors)
 ```
 
@@ -41,7 +47,14 @@ pytest -q
 ```
 
 ## Status
-Step 2 (P&IDs and cost): four drawn DEXPI P&IDs generated from the YAML and checked for drift (REQ-PID-001);
+Step 3 (design summary, Class 3 and Class 2 CAPEX): docs/design-summary.md generated from the repo.
+Class 3 TPC about 56 MUSD (-20/+30 %), 316 USD/t, from published correlations; Class 2 has no quotes yet, so its
+start values (mass x price x 30) give about 88 MUSD. Class 5 is now about 59 MUSD (product vacuum pumps were costed
+at the total power each; fixed to per-unit power). Refresh reports with `python tools/cost_report.py`,
+`python tools/cost_report_classes.py`, `python tools/design_summary.py`; a test fails if they are stale.
+
+### Step 2
+Four drawn DEXPI P&IDs generated from the YAML and checked for drift (REQ-PID-001);
 Class 5 estimate TPC about 60 MUSD (-30/+50 %), cost of capture about 330 USD/t at 100 t/d, all prices assumed.
 The DEXPI tools need pyDEXPI (AGPL-3.0) on Python 3.12: `pip install pydexpi`.
 

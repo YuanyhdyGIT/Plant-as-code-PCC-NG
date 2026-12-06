@@ -62,3 +62,46 @@ documents:
     - thermo/isotherms_13x.yaml
     sha256: c8e62c298ebd5ef032a3da6ad987d9319254a10f8a3dc33ab7437a91833fc842
     outputs_sha256: 9211cd352fca546b8f0375a6b361a407f352615675432393a8952473fd59f1d8
+  TOWLER-2010:
+    title: 'Chemical Engineering Design: Principles, Practice and Economics of Plant and Process Design, 2nd ed., Table 7.2 purchased equipment costs'
+    revision: 2nd edition (2012), costs on a US Gulf Coast 2010 basis
+    kind: published
+    authors: Towler G., Sinnott R.
+    publisher: Butterworth-Heinemann
+    note: Correlation coefficients read from the openpytea data set (OPENPYTEA); used by the Class 3 estimate.
+  SEIDER-2016:
+    title: 'Product and Process Design Principles: Synthesis, Analysis and Evaluation, 4th ed., Table 16.32'
+    revision: 4th edition (2016/2017), CE index 567
+    kind: published
+    authors: Seider W.D., Lewin D.R., Seader J.D., Widagdo S., Gani R., Ng K.M.
+    publisher: Wiley
+    url: https://www.wiley.com/en-us/Product+and+Process+Design+Principles-p-9781119282631
+    note: Correlation coefficients read from the openpytea data set (OPENPYTEA); used by the Class 3 estimate.
+  OPENPYTEA:
+    title: openpytea cost_correlations.csv and cepci_values.csv
+    revision: main branch, read 2026-12-06
+    kind: software
+    url: https://github.com/pbtamarona/openpytea/blob/main/src/openpytea/data/cost_correlations.csv
+    note: Open transcription of published cost correlations and CEPCI annual averages.
+  CEPCI-2025:
+    title: Inflationary pressures push 2025 CEPCI annual average higher than 2024
+    revision: '2026'
+    kind: published
+    publisher: Chemical Engineering magazine
+    url: https://www.chemengonline.com/inflationary-pressures-push-2025-cepci-annual-average-higher-than-2024/
+    note: 2025 average 1.6 % above 2024 (800.0), taken as 812.8.
+  SMU-2026-04:
+    title: SMU price ranges, sheet and plate (hot-rolled coil USD 1,040/short ton)
+    revision: 2026-04-07
+    kind: published
+    url: https://www.steelmarketupdate.com/2026/04/07/smu-price-ranges-sheet-and-plate-continue-to-inch-higher-on-tight-spot-market-and-despite-iran-war-concerns
+  IMARC-SS316:
+    title: Stainless steel 316 price trend, US, Q3 2026 (USD 5,764/t)
+    revision: Q3 2026
+    kind: published
+    url: https://www.imarcgroup.com/stainless-steel-316-price-trend
+  ALCIRCLE-LME-AL-20261120:
+    title: LME aluminium cash offer price rises 1.51% to $3,184.5/t on November 20
+    revision: 2026-11-20
+    kind: published
+    url: https://www.alcircle.com/news/lme-aluminium-cash-offer-price-rises-1-51-to-3-184-5-t-as-stocks-fall-0-76-on-november-20-122059
