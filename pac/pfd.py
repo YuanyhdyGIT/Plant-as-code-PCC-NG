@@ -54,15 +54,15 @@ def equipment_lines(p: Plant, tag: str) -> list[str]:
     sout = e["sides"].get("process", {}).get("streams_out", [])
     out = []
     if typ == "heat_exchanger":
-        out.append(f"Q = {_f(g('duty_kw'))} kW")
+        out.append(f"Q = {_f(g('duty_kw'))} kWth")
         if sin and sout:
             out.append(f"process {_f(_T(p, sin[0]))} → {_f(_T(p, sout[0]))} °C")
         if tag == "1-HX-10":
             out += [f"HP {_f(g('hp_steam_kg_h'))} kg/h @ {_f(g('hp_steam_barg'))} barg ({_f(g('t_sat_hp'))} °C)",
                     f"LP {_f(g('lp_steam_kg_h'))} kg/h @ {_f(g('lp_steam_barg'))} barg ({_f(g('t_sat_lp'))} °C)",
-                    f"needed {_f(g('duty_required_kw'))} kW (KI-001)"]
+                    f"needed {_f(g('duty_required_kw'))} kWth (KI-001)"]
         if tag == "4-HX-20":
-            out.append(f"refrigeration {_f(g('refrigeration_kw'))} kW")
+            out.append(f"refrigeration {_f(g('refrigeration_kw'))} kWth")
     elif typ == "adsorber":
         if g("beds"):
             n = int(g("beds")) * int(g("trains") or 1)
@@ -71,7 +71,7 @@ def equipment_lines(p: Plant, tag: str) -> list[str]:
         if tag == "3-V-10":
             out += [f"ads {_f(g('T_ads_C'))} °C / {_f(g('P_ads_bar'))} bar(a)",
                     f"des {_f(g('T_des_C'))} °C / {_f(g('P_des_bar'))} bar(a), D {_f(g('diameter_m'))} m",
-                    f"LP steam {_f(g('steam_kw'))} kW, 60 min cycle"]
+                    f"LP steam {_f(g('steam_kw'))} kWth, 60 min cycle"]
         elif tag == "2-V-10":
             from .costing import sizes
             sv = sizes(p)[tag]
@@ -79,7 +79,7 @@ def equipment_lines(p: Plant, tag: str) -> list[str]:
             out += [f"regen {_f(g('regen_T_C'))} °C, {_f(g('cycle_h'))} h cycle",
                     f"H2O removed {_f(g('water_removed_kg_h'))} kg/h → {_f(g('outlet_h2o_ppmv'))} ppmv"]
         else:
-            out.append(f"{_f(_T(p, sin[0]))} °C, regen {_f(g('regen_kw'))} kW")
+            out.append(f"{_f(_T(p, sin[0]))} °C, regen {_f(g('regen_kw'))} kWth")
     elif typ in ("fan", "vacuum_pump", "compressor", "pump"):
         out.append(f"W = {_f(g('power_kw'))} kW" + (f" ({int(g('stages'))} stages)" if g("stages") else ""))
         if sin and sout:
@@ -89,14 +89,14 @@ def equipment_lines(p: Plant, tag: str) -> list[str]:
             out.append(f"{_f(g('flow_m3_h'))} m3/h")
     elif typ == "column":
         if g("duty_kw"):
-            out.append(f"Q = {_f(g('duty_kw'))} kW to water, {_f(g('circulation_m3_h'))} m3/h")
+            out.append(f"Q = {_f(g('duty_kw'))} kWth to water, {_f(g('circulation_m3_h'))} m3/h")
         if g("reboiler_kw"):
-            out.append(f"reboiler {_f(g('reboiler_kw'))} kW")
+            out.append(f"reboiler {_f(g('reboiler_kw'))} kWth")
         if sin:
             c = p.streams[sin[0]]["conditions"]
             out.append(f"feed {_f(_v(c['temperature']))} °C, {_f(_v(c['pressure']))} barg")
     elif typ == "package":
-        out.append(f"{_f(g('refrigeration_kw'))} kW at -35 °C, W {_f(g('power_kw'))} kW")
+        out.append(f"{_f(g('refrigeration_kw'))} kWth at -35 °C, W {_f(g('power_kw'))} kW")
     elif sin:
         c = p.streams[sin[0]]["conditions"]
         out.append(f"{_f(_v(c['temperature']))} °C, {_f(_v(c['pressure']))} barg")
@@ -137,7 +137,7 @@ def utility_edges(p: Plant) -> list[tuple]:
     out += [("1-C-20", "1-P-21", f"DCC water {_f(m)} m3/h, {_f(sup + dt)} °C est.", DCCW, "solid"),
             ("1-P-21", "1-HX-21", "", DCCW, "solid"),
             ("1-HX-21", "1-C-20", f"DCC water {_f(sup)} °C est.", DCCW, "solid"),
-            ("4-PKG-50", "4-HX-20", f"refrigerant -35 °C, {_f(g('4-PKG-50', 'refrigeration_kw'))} kW", REF, "dashed")]
+            ("4-PKG-50", "4-HX-20", f"refrigerant -35 °C, {_f(g('4-PKG-50', 'refrigeration_kw'))} kWth", REF, "dashed")]
     for tag, e in eq.items():
         u = e["sides"].get("utility", {}).get("medium", {}).get("text", "")
         if u == "ground water" or tag in ("4-PKG-50", "4-K-10"):

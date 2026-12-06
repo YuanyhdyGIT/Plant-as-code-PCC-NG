@@ -70,6 +70,11 @@ def _steam(P_barg: float):
     return T, hfg
 
 
+def _th(q: dict) -> dict:
+    """Thermal duty: shown in kWth (pac/units.py); electric power stays kW."""
+    return {**q, "unit": "kWth"}
+
+
 def _u_check(c: Calc, b: dict, tag: str, U: float):
     cls = b["hx_service"][tag]
     r = b["u_ranges"][cls]
@@ -84,7 +89,7 @@ def hx(p: Plant, tag: str, b: dict, z: dict) -> Calc:
     pr = e["process"]
     h = z["heat_exchangers"][tag]
     c = Calc(tag, e["service"], "Duty from the model; area = Q / (U LMTD), counter-current (A-HX-01); utility flow from the duty")
-    Q = abs(c.inp("Q duty", pr["duty_kw"]))
+    Q = abs(c.inp("Q duty", _th(pr["duty_kw"])))
     U = c.inp("U overall", h["U"], "W/m2-K", f"PAC-ASSUMPTION#costing/sizing.yaml;{tag}")
     _u_check(c, b, tag, U)
     if "lmtd" in h:
@@ -122,10 +127,10 @@ def hx(p: Plant, tag: str, b: dict, z: dict) -> Calc:
         if ms > hp * 1.01:
             c.flag("info", f"heater needs {ms:,.0f} kg/h HP steam, the steam generator raises {hp:,.0f} kg/h (reported by check_waste_heat, KI-001)")
         need, cyc, heat = p.equipment["2-V-10"]["process"]["regen_need_kw"]["value"], p.A("A-DRY-CYCLE"), b["dryer_heating_h"]["value"]
-        peak = c.step("peak regeneration heat in the 4 h heating window", "regen_need x cycle / heating time", need * cyc / heat, "kW", "PAC-ASSUMPTION#A-DRY-CYCLE")
+        peak = c.step("peak regeneration heat in the 4 h heating window", "regen_need x cycle / heating time", need * cyc / heat, "kWth", "PAC-ASSUMPTION#A-DRY-CYCLE")
         if peak > Q * 1.01:
-            c.flag("info", f"sized on the 8 h cycle average ({need:,.0f} kW at the bed); heating one bed in 4 h needs about "
-                           f"{peak:,.0f} kW (warning on 2-V-10)")
+            c.flag("info", f"sized on the 8 h cycle average ({need:,.0f} kWth at the bed); heating one bed in 4 h needs about "
+                           f"{peak:,.0f} kWth (warning on 2-V-10)")
     if tag == "1-HX-21":
         sup = b["dcc_water"]["supply_C"]
         flow = c.inp("DCC water circulation", p.equipment["1-C-20"]["process"]["circulation_m3_h"])
@@ -138,14 +143,14 @@ def hx(p: Plant, tag: str, b: dict, z: dict) -> Calc:
             Ts, hfg = _steam(P)
             c.step(f"{lvl.upper()} T sat", "CoolProp IAPWS-95", Ts, "degC", "COOLPROP")
             c.inp(f"{lvl.upper()} steam raised", pr[f"{lvl}_steam_kg_h"])
-        c.inp("duty required by regeneration", pr["duty_required_kw"])
+        c.inp("duty required by regeneration", _th(pr["duty_required_kw"]))
         c.step("evaporator pinch", "A-HRSG-PINCH", p.A("A-HRSG-PINCH"), "K", "PAC-ASSUMPTION#A-HRSG-PINCH")
         short = pr["duty_required_kw"]["value"] - Q
         if short > 0:
-            c.flag("info", f"flue gas can give {Q:,.0f} kW down to the stack limit, regeneration needs {pr['duty_required_kw']['value']:,.0f} kW: "
-                           f"short {short:,.0f} kW (reported by check_waste_heat, KI-001)")
+            c.flag("info", f"flue gas can give {Q:,.0f} kWth down to the stack limit, regeneration needs {pr['duty_required_kw']['value']:,.0f} kWth: "
+                           f"short {short:,.0f} kWth (reported by check_waste_heat, KI-001)")
     if tag == "4-HX-20":
-        c.inp("refrigeration", pr["refrigeration_kw"])
+        c.inp("refrigeration", _th(pr["refrigeration_kw"]))
         c.inp("recovered by process streams", pr["recovered_kw"])
         T412, T402 = _cond(p, "412")["temperature"]["value"], _cond(p, "402")["temperature"]["value"]
         c.step("warm-end approach", "T412 in - T405 out", T412 - _cond(p, "405")["temperature"]["value"], "K")
@@ -198,7 +203,7 @@ def ads_13x(p: Plant, b: dict, z: dict, sz: dict) -> Calc:
     if abs(wc - wm) > 0.02 * wm:
         c.flag("warning", f"CO2 per cycle from the streams gives {wc:.3f} mol/kg, the model states {wm:.3f} mol/kg")
     c.res("CO2 working capacity used", wc, "mol/kg")
-    q_bed = c.step("steam to the heating bed of a train", "steam_kw / trains", pr["steam_kw"]["value"] / tr, "kW", "A-AD-01")
+    q_bed = c.step("steam to the heating bed of a train", "steam_kw / trains", pr["steam_kw"]["value"] / tr, "kWth", "A-AD-01")
     E = c.step("heat per bed per cycle", "q x 20 min / m", q_bed * 20 * 60 / m, "kJ/kg 13X", "PAC-ASSUMPTION#A-STEPS")
     c.inp("sensible heat (model)", pr["sens_kj_kg"]); c.inp("desorption heat (model)", pr["q_des_kj_kg"])
     Ts, hfg = _steam(p.equipment["1-HX-10"]["process"]["lp_steam_barg"]["value"])
@@ -237,13 +242,13 @@ def ads_3a(p: Plant, b: dict, z: dict, sz: dict) -> Calc:
     _bed_hydraulics(c, p, b, tag, "104", A, depth, "N2")
     c.step("for comparison: one vessel at L/D = 3", "D = (4V / 3pi)^(1/3)", (4 * V / (3 * math.pi)) ** (1 / 3), "m")
     dh = c.inp("heat of adsorption", p.assumptions["A-DRY-DH"]["value"], "kJ/kg", "PAC-ASSUMPTION#A-DRY-DH")
-    need = c.inp("regeneration heat, cycle average (model)", pr["regen_need_kw"])
+    need = c.inp("regeneration heat, cycle average (model)", _th(pr["regen_need_kw"]))
     heat_h = c.inp("heating time", b["dryer_heating_h"]["value"], "h", b["dryer_heating_h"]["ref"])
     c.step("desorption heat per cycle", "load x dH / 1e6", load * dh / 1e6, "GJ")
-    peak = c.step("heat rate if the bed is heated in 4 h", "need x t_cycle / t_heat", need * cyc / heat_h, "kW")
-    c.res("regeneration heat, heating window", peak, "kW")
-    c.flag("warning", f"regeneration is modelled as a continuous cycle average ({need:,.0f} kW); heating the bed in {heat_h:.0f} h of the "
-                      f"{cyc:.0f} h cycle needs ~{peak:,.0f} kW, so the heater 2-HX-11 and its HP steam are short unless heating stretches over the cycle")
+    peak = c.step("heat rate if the bed is heated in 4 h", "need x t_cycle / t_heat", need * cyc / heat_h, "kWth")
+    c.res("regeneration heat, heating window", peak, "kWth")
+    c.flag("warning", f"regeneration is modelled as a continuous cycle average ({need:,.0f} kWth); heating the bed in {heat_h:.0f} h of the "
+                      f"{cyc:.0f} h cycle needs ~{peak:,.0f} kWth, so the heater 2-HX-11 and its HP steam are short unless heating stretches over the cycle")
     return c
 
 
@@ -294,7 +299,7 @@ def col_dcc(p: Plant, b: dict, z: dict, sz: dict) -> Calc:
     Qg = c.inp("gas in 103", cnd["volumetric_flow"]) / 3600
     rhoG = c.step("gas density (inlet)", "m / Q", cnd["mass_flow"]["value"] / 3600 / Qg, "kg/m3")
     _capacity(c, b, "pall_cs_2in", rhoG, b["constants"]["rho_water"]["value"], Qg, D)
-    Q = c.inp("duty to water", pr["duty_kw"])
+    Q = c.inp("duty to water", _th(pr["duty_kw"]))
     L = c.inp("circulation", pr["circulation_m3_h"])
     sup = c.inp("water supply", b["dcc_water"]["supply_C"], "degC", b["dcc_water"]["ref"])
     ret = c.step("water return", "supply + Q / (m cp)", sup + Q / (L * b["constants"]["rho_water"]["value"] / 3600 * b["constants"]["cp_water"]["value"]), "degC")
@@ -322,7 +327,7 @@ def col_stripper(p: Plant, b: dict, z: dict, sz: dict) -> Calc:
     g = sz[tag]["geometry"]
     D = c.inp("diameter", g["D_m"], "m", "PAC-ASSUMPTION#costing/sizing.yaml;4-C-31")
     T = c.inp("bottoms temperature", _cond(p, "408")["temperature"])
-    Qr = c.inp("reboiler duty", pr["reboiler_kw"])
+    Qr = c.inp("reboiler duty", _th(pr["reboiler_kw"]))
     Tk = T + 273.15
     hfg = c.step("CO2 latent heat at bottoms T", "CoolProp CO2 saturation", (CP.PropsSI("H", "T", Tk, "Q", 1, "CO2") - CP.PropsSI("H", "T", Tk, "Q", 0, "CO2")) / 1000, "kJ/kg", "COOLPROP")
     rv = c.step("vapour density", "CoolProp", CP.PropsSI("D", "T", Tk, "Q", 1, "CO2"), "kg/m3", "COOLPROP")

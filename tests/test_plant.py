@@ -200,3 +200,19 @@ def test_pfd_connects_every_stream_and_item(plant):
         t = re.sub(r"(width|height)=[0-9.]+", "", t)
         return sorted(t.splitlines())
     assert strip(src) == strip((ROOT / "docs" / "pfd" / "summary-pfd.dot").read_text()), "run python -m pac pfd"
+
+
+def test_heater_tags_rule(plant):
+    """REQ-EQP-001: electric heaters are HT sized in kW electric; other exchangers stay HX in kWth."""
+    import copy
+
+    from pac.checks import check_heater_tags
+    from pac.units import size_unit
+    assert size_unit("duty_kw") == "kWth" and size_unit("power_kw") == "kW"
+    assert not [f for f in check_heater_tags(plant) if f.severity == "error"]
+    q = copy.copy(plant)
+    q.equipment = dict(plant.equipment)
+    q.equipment["2-HX-99"] = {"type": "electric_heater", "process": {"duty_kw": {"value": 10, "unit": "kW"}}}
+    q.equipment["2-HT-98"] = {"type": "electric_heater", "process": {"power_kw": {"value": 10, "unit": "kW"}}}
+    bad = {(f.obj, f.message.split()[-1]) for f in check_heater_tags(q) if f.severity == "error"}
+    assert {o for o, _ in bad} == {"2-HX-99"}

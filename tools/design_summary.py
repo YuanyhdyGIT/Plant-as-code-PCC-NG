@@ -11,6 +11,7 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from pac import checks, costing, model  # noqa: E402
+from pac.units import size_text  # noqa: E402
 
 
 def v(q, nd=1):
@@ -113,7 +114,7 @@ def main():
     for tg, e in sorted(p.equipment.items()):
         pr, s = e["process"], sz[tg]
         keys = [k for k in ("duty_kw", "power_kw", "sorbent_per_bed_kg", "diameter_m", "refrigeration_kw", "reboiler_kw", "flow_m3_h") if k in pr]
-        txt = ", ".join(f"{k} {pr[k]['value']:,.1f}" for k in keys)
+        txt = ", ".join(size_text(k, pr[k]['value']) for k in keys)
         extra = [f"area {s['area_m2']:,.0f} m2"] if "area_m2" in s else []
         if "geometry" in s:
             g = s["geometry"]

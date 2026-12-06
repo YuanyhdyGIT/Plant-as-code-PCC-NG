@@ -122,3 +122,9 @@ documents:
     kind: owner
     text: "1) one page full connected PFD with Stream & equipment conditions labeled; 2) design calculations for each heat
       exchanger and adsorb, column, reactor, including proper assumptions and parameters data reference"
+  OWNER-REQ-20261206B:
+    title: Owner's rule in the project thread (2026-12-06) for heater tags and size units
+    revision: '2026-12-06'
+    kind: owner
+    text: "1) electric heater should be labeled as \"HT\", scale size as electricity power, in unit of KW; 2) other heat exchanger
+      will be keep as before, scale size as thermal capacity, in unit of KW thermal."

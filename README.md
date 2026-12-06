@@ -49,6 +49,10 @@ pytest -q
 ```
 
 ## Status
+Heater tags and size units (REQ-EQP-001, check_heater_tags): electric heaters are tagged HT and sized by electric
+power in kW; all other heat exchangers stay HX and are sized by thermal duty in kWth (labels in pac/units.py). This
+plant has no electric heaters (all heating is by steam), so the rule only changes how HX sizes are shown.
+
 Step 4 (PFD and design calculations): one-page PFD generated from the model, each area laid out by Graphviz dot and
 placed on one page, links between areas routed by neato (no off-page connectors). Design calcs for 7 exchangers,
 3 adsorbers and 2 columns with sourced inputs (Engineering ToolBox U ranges, Ergun 1952, CoolProp, assumptions).
