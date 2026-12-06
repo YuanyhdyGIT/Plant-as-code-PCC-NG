@@ -1,0 +1,76 @@
+# Design intent ("ideas") for PCC-NG. Each requirement names its source and the checks that verify it (pac/checks.py).
+# Code -> idea: equipment points here with `satisfies:`; `python -m pac trace REQ-...` walks it both ways.
+requirements:
+  - id: REQ-CAP-001
+    statement: Deliver 100 t/d of CO2 to the pipeline at normal operation.
+    category: capacity
+    source: "OWNER-DB-20261206#item=scale"
+    status: confirmed
+    parameters: {product_stream: "410", t_per_day: 100.0, tolerance: 0.005}
+    verified_by: [check_product_rate]
+  - id: REQ-CAP-002
+    statement: Capture at least 90 % of the CO2 in the flue gas slipstream treated.
+    category: capacity
+    source: "OWNER-DB-20261206#item=capture"
+    status: confirmed
+    parameters: {feed_stream: "101", product_stream: "410", min_percent: 90.0}
+    verified_by: [check_capture_rate]
+  - id: REQ-PROD-001
+    statement: Deliver CO2 as liquid (dense phase) at 150 bar and no more than 25 degC at the battery limit.
+    category: product
+    source: "OWNER-DB-20261206#item=product"
+    status: confirmed
+    parameters: {product_stream: "410", pressure_bara: 150.0, max_temperature_C: 25.0}
+    verified_by: [check_product_conditions]
+    note: "Temperature limit is assumption A-PROD-T."
+  - id: REQ-PROD-002
+    statement: "Product meets the NETL carbon-steel pipeline limits: CO2 >= 95 vol%, H2O <= 500 ppmv, N2 <= 4 %, O2 <= 10 ppmv, Ar <= 4 %."
+    category: product
+    source: "NETL-PUB-22529#exhibit=2-1;col=Carbon Steel Pipeline"
+    status: preliminary
+    parameters: {product_stream: "410"}
+    verified_by: [check_product_spec]
+    note: "Conceptual-study limits; replace with the pipeline operator's specification when known."
+  - id: REQ-HEAT-001
+    statement: Regeneration heat (13X beds and 3A dryers) comes from steam raised with flue gas waste heat, without supplementary firing.
+    category: utilities
+    source: "OWNER-DB-20261206#item=steam"
+    status: confirmed
+    parameters: {}
+    verified_by: [check_waste_heat]
+  - id: REQ-CYC-001
+    statement: The 13X VTSA cycle lasts 60 minutes, and the step schedule keeps one bed per train on feed at all times.
+    category: operating
+    source: "OWNER-DB-20261206#item=cycle"
+    status: confirmed
+    parameters: {cycle_min: 60}
+    verified_by: [check_cycle_schedule]
+  - id: REQ-DRY-001
+    statement: Water is removed on 3A ahead of the 13X (<= 10 ppmv) and is below 1 ppmv entering the CPU cold box, so nothing freezes at -30 degC.
+    category: design_criteria
+    source: "OWNER-DB-20261206#item=drying"
+    status: preliminary
+    parameters: {dryer_out_stream: "201", max_ppmv_13x: 10.0, coldbox_stream: "412", max_ppmv_coldbox: 1.0}
+    verified_by: [check_water_removal]
+    note: "Limits are assumptions (A-DRY-OUT and cold-box practice); the owner gave the technology, not the limit."
+  - id: REQ-SITE-001
+    statement: Ground water is supplied at 25 degC; every water-cooled process outlet is at least 5 K above it.
+    category: site
+    source: "OWNER-DB-20261206#item=site"
+    status: confirmed
+    parameters: {supply_C: 25.0, min_approach_K: 5.0}
+    verified_by: [check_cooling_approach]
+  - id: REQ-ADS-001
+    statement: 13X beds stay within hydraulic limits (superficial velocity, Ergun pressure drop, vessel diameter).
+    category: design_criteria
+    source: "PAC-ASSUMPTION#A-BED-VMAX"
+    status: preliminary
+    parameters: {}
+    verified_by: [check_bed_hydraulics]
+  - id: REQ-ISO-001
+    statement: Adsorption equilibria used by the model lie inside the temperature range of the fitted data, or are flagged as extrapolated.
+    category: data_quality
+    source: "JASCHIK-2020#table=1-3"
+    status: confirmed
+    parameters: {fit_file: thermo/isotherms_13x.yaml}
+    verified_by: [check_isotherm_range]

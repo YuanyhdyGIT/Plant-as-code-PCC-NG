@@ -1,0 +1,5 @@
+area: 4
+name: CO2 compression, purification and pumping
+description: CO2 product is compressed to 30 bar, polished dry, partly condensed at
+  -30 degC; a stripper removes O2, N2 and Ar to pipeline spec; the liquid is pumped
+  to 150 bar. Vent gas is recycled to the 13X feed.

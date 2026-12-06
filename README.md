@@ -1,3 +1,42 @@
-# Plant-as-code PCC-NG
+# PCC-NG: CO2 capture from NGCC flue gas with zeolites, as code
 
-Post-combustion CO2 capture from NGCC flue gas with zeolites, as code. Content arrives by pull request.
+Research demo of Plant-as-Code (same approach as `plant-as-code-saf`): the owner's design basis, published
+data and stated assumptions drive a Python process model; the plant (equipment, streams, totals) is generated
+as YAML where every number is `{value, unit, source}`; requirements carry `verified_by` checks.
+
+```
+basis/design_basis.yaml      owner's basis (OWNER-DB-20261206) + NETL pipeline spec (NETL-PUB-22529)
+basis/assumptions.yaml       every engineering assumption, cited as PAC-ASSUMPTION#A-...
+data/isotherms/              13X equilibrium data (Jaschik et al. 2020, CC BY 4.0)
+tools/fit_isotherms.py   ->  thermo/isotherms_13x.yaml   (dual-site Langmuir CO2, Langmuir N2/O2)
+pcc/sim.py (PCC-SIM-001)     process model: HRSG, DCC, 3A dryers, 13X VTSA step model, CPU, pump
+tools/build_plant.py     ->  areas/*/equipment|streams/*.yaml, plant.yaml   (generated, do not edit)
+requirements/*.yaml          REQ-* ideas, each with verified_by checks
+pac/                         engine: load, check, trace (trimmed copy of the SAF engine)
+tools/hmb_table.py       ->  docs/hmb.md
+```
+
+## Process (4 areas)
+1. **Flue gas**: NGCC flue gas (350 degC, 110 kPa(a), 4 % CO2, 12 % O2) raises HP and LP steam in a waste heat
+   steam generator (1-HX-10), is boosted (1-B-10) and cooled/saturated to 30 degC in a DCC on 25 degC ground water.
+2. **Drying**: two 3A beds (2-V-10) remove water to 10 ppmv; closed-loop regeneration gas heated with HP steam.
+3. **VTSA on 13X**: 2 trains x 3 beds, 60 min cycle (adsorb 20, blowdown 5, heat+evacuate 20, cool 10, repressurise 5),
+   LP steam in bed tubes to 130 degC, vacuum to 5 kPa(a).
+4. **CPU**: 4-stage compression to 30 bar, guard dryer, cold box to -30 degC, flash and stripper (O2 to 5 ppmv),
+   pump to 150 bar; vent recycled to the 13X feed.
+
+## Use
+```
+pip install -r requirements.txt
+python tools/fit_isotherms.py   # only if the isotherm data change
+python tools/build_plant.py     # rebuild the plant from basis + assumptions + model
+python -m pac check             # all findings; exit 1 on any error
+python -m pac trace REQ-HEAT-001
+python -m pac trace 3-V-10
+pytest -q
+```
+
+## Status (step 1)
+Product 100 t/d at 150 bar meets the NETL pipeline limits; capture 94 %. **Open error REQ-HEAT-001**: regeneration
+needs ~7.5 MW of steam but the flue gas can raise only ~4.3 MW above the steam saturation temperatures. See
+`python -m pac check` and the owner's decision in the project thread.

@@ -1,0 +1,36 @@
+# Integrity requirements: the generated plant balances and stays traceable to its sources.
+requirements:
+  - id: REQ-BAL-001
+    statement: Every unit, node and the whole plant close their mass balance.
+    category: design_criteria
+    source: "PCC-SIM-001#totals"
+    status: confirmed
+    parameters: {tolerance: 0.001, error_above: 0.01}
+    verified_by: [check_mass_balance]
+  - id: REQ-BAL-002
+    statement: Every component (CO2, N2, O2, Ar, H2O) is conserved through every unit; there are no reactions.
+    category: design_criteria
+    source: "PCC-SIM-001#totals"
+    status: confirmed
+    parameters: {tolerance: 0.001}
+    verified_by: [check_component_balance]
+  - id: REQ-BAL-003
+    statement: For each unit, stream enthalpy out minus in equals the heat and power it states.
+    category: design_criteria
+    source: "PCC-SIM-001#totals"
+    status: confirmed
+    parameters: {tolerance: 0.03, abs_kw: 5.0}
+    verified_by: [check_energy_balance]
+  - id: REQ-TRACE-001
+    statement: Every number carries a unit and a source in a registered document; every requirement is verified by a check that exists.
+    category: traceability
+    source: "ARXIV-2610-40239#plant-as-code"
+    status: confirmed
+    verified_by: [check_source_refs, check_quantities_traced, check_requirement_links, check_stream_endpoints]
+    note: "Same rule as the SAF plant in plant-as-code-saf."
+  - id: REQ-TRACE-002
+    statement: The committed YAML plant is what the process model produces from the current basis, assumptions and isotherm fit.
+    category: traceability
+    source: "PCC-SIM-001#totals"
+    status: confirmed
+    verified_by: [check_model_in_sync]
