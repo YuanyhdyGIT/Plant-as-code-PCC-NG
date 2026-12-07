@@ -5,6 +5,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from pac import costing, model  # noqa: E402
+from pac.units import size_text  # noqa: E402
 
 
 def m(x):
@@ -33,7 +34,7 @@ def main():
          f"about {c['heat_gap_usd_per_year']:,.0f} USD/yr ({c['heat_gap_per_t']:.1f} USD/t) plus the boiler.", "",
          "## Equipment", "", "| Tag | Service | Size | Count | Unit USD | Cost USD | Basis |", "|---|---|---:|---:|---:|---:|---|"]
     for r in c["equipment"]:
-        size = f"{r['size']:,.1f} {r['size_key']}" if r["size"] is not None else "flat"
+        size = size_text(r['size_key'], r['size']) if r["size"] is not None else "flat"
         L.append(f"| {r['tag']} | {r['service']} | {size} | {r['count']} | {r['unit_usd']:,.0f} | {r['cost']:,.0f} | `{r['source']}` |")
     L += ["", "## Variable OPEX", "", "| Item | Rate | Unit | Price | USD/yr |", "|---|---:|---|---:|---:|"]
     for n, q, u, pz, pu, y in c["variable"]:

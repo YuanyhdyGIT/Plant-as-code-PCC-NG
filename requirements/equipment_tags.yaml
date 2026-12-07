@@ -1,0 +1,8 @@
+# Equipment tagging and size units (owner rule 2026-12-06).
+requirements:
+  - id: REQ-EQP-001
+    statement: "Electric heaters carry the tag letters HT and are sized by electric power in kW; every other heat exchanger keeps the HX tag and is sized by thermal duty in kWth."
+    category: design
+    source: "OWNER-REQ-20261206B#item=heater tags"
+    status: confirmed
+    verified_by: [check_heater_tags]

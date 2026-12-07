@@ -423,6 +423,27 @@ def check_dexpi_in_sync(p: Plant):
 
 
 @check
+def check_heater_tags(p: Plant):
+    """Electric heaters are tagged HT and sized by electric power (kW); other heat exchangers stay HX and are sized by thermal duty (kWth)."""
+    from .units import HEATER_LETTERS, HEATER_TYPE
+    for tag, e in sorted(p.equipment.items()):
+        letters = tag.split("-")[1] if tag.count("-") >= 2 else ""
+        pr = e.get("process") or {}
+        if e["type"] == HEATER_TYPE:
+            if letters != HEATER_LETTERS:
+                yield Finding("check_heater_tags", "error", tag, f"electric heater must carry the tag letters {HEATER_LETTERS}", "REQ-EQP-001")
+            if "power_kw" not in pr:
+                yield Finding("check_heater_tags", "error", tag, "electric heater must be sized by electric power (process.power_kw, kW)", "REQ-EQP-001")
+        elif e["type"] == "heat_exchanger":
+            if letters == HEATER_LETTERS:
+                yield Finding("check_heater_tags", "error", tag, f"tag letters {HEATER_LETTERS} are kept for electric heaters", "REQ-EQP-001")
+            if "duty_kw" not in pr:
+                yield Finding("check_heater_tags", "error", tag, "heat exchanger must be sized by thermal duty (process.duty_kw, shown as kWth)", "REQ-EQP-001")
+    if not any(e["type"] == HEATER_TYPE for e in p.equipment.values()):
+        yield Finding("check_heater_tags", "info", "plant", "no electric heaters: all heating is by steam, so no HT tags", "REQ-EQP-001")
+
+
+@check
 def check_design_calcs(p: Plant):
     """Every heat exchanger, adsorber and column has a design calculation with sourced inputs, and its results stay in limits."""
     if not (p.root / "calcs" / "basis.yaml").exists():

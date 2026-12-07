@@ -15,8 +15,8 @@
 <text text-anchor="start" x="1188.75" y="-1019.2" font-family="Helvetica,sans-Serif" font-size="16.00">. Stream numbers in diamonds; conditions in the stream table. Lines are orthogonal only.</text>
 <g id="clust1" class="cluster">
 <title>cluster_1</title>
-<path fill="#eef5fb" stroke="#999999" d="M32,-750.5C32,-750.5 1372,-750.5 1372,-750.5 1378,-750.5 1384,-756.5 1384,-762.5 1384,-762.5 1384,-989.5 1384,-989.5 1384,-995.5 1378,-1001.5 1372,-1001.5 1372,-1001.5 32,-1001.5 32,-1001.5 26,-1001.5 20,-995.5 20,-989.5 20,-989.5 20,-762.5 20,-762.5 20,-756.5 26,-750.5 32,-750.5"/>
-<text text-anchor="start" x="544.5" y="-988.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">Area 1: Flue gas heat recovery and cooling</text>
+<path fill="#eef5fb" stroke="#999999" d="M32,-750.5C32,-750.5 1381,-750.5 1381,-750.5 1387,-750.5 1393,-756.5 1393,-762.5 1393,-762.5 1393,-989.5 1393,-989.5 1393,-995.5 1387,-1001.5 1381,-1001.5 1381,-1001.5 32,-1001.5 32,-1001.5 26,-1001.5 20,-995.5 20,-989.5 20,-989.5 20,-762.5 20,-762.5 20,-756.5 26,-750.5 32,-750.5"/>
+<text text-anchor="start" x="549" y="-988.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13.00">Area 1: Flue gas heat recovery and cooling</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_2</title>
@@ -40,22 +40,22 @@
 <polygon fill="#1d1d1d" stroke="#1d1d1d" stroke-width="1.3" points="787,-934.1 793,-932 787,-929.9 787,-934.1"/>
 </g>
 <!-- 1&#45;C&#45;20&#45;&gt;1&#45;P&#45;21 -->
-<g id="edge24" class="edge">
+<g id="edge21" class="edge">
 <title>1&#45;C&#45;20&#45;&gt;1&#45;P&#45;21</title>
-<path fill="none" stroke="#5dade2" d="M956,-924.5C956,-924.5 992,-924.5 992,-924.5 992,-924.5 992,-851.5 992,-851.5 992,-851.5 1003.5,-851.5 1003.5,-851.5"/>
-<polygon fill="#5dade2" stroke="#5dade2" points="1005.5,-853.6 1011.5,-851.5 1005.5,-849.4 1005.5,-853.6"/>
-<text text-anchor="middle" x="974" y="-929.9" font-family="Helvetica,sans-Serif" font-size="7.00" fill="#5dade2">DCC water 244 m3/h, 43.0 °C est.</text>
+<path fill="none" stroke="#5dade2" d="M965,-924.5C965,-924.5 1001,-924.5 1001,-924.5 1001,-924.5 1001,-851.5 1001,-851.5 1001,-851.5 1012.5,-851.5 1012.5,-851.5"/>
+<polygon fill="#5dade2" stroke="#5dade2" points="1014.5,-853.6 1020.5,-851.5 1014.5,-849.4 1014.5,-853.6"/>
+<text text-anchor="middle" x="983" y="-929.9" font-family="Helvetica,sans-Serif" font-size="7.00" fill="#5dade2">DCC water 244 m3/h, 43.0 °C est.</text>
 </g>
 <!-- 1&#45;C&#45;20&#45;&gt;N&#45;DRAIN@1 -->
 <g id="edge40" class="edge">
 <title>1&#45;C&#45;20&#45;&gt;N&#45;DRAIN@1</title>
-<path fill="none" stroke="#1d1d1d" stroke-width="1.3" d="M956,-935.7C956,-935.7 979.5,-935.7 979.5,-935.7 979.5,-935.7 979.5,-926.5 979.5,-926.5 979.5,-926.5 991,-926.5 991,-926.5"/>
-<polygon fill="#1d1d1d" stroke="#1d1d1d" stroke-width="1.3" points="993,-928.6 999,-926.5 993,-924.4 993,-928.6"/>
+<path fill="none" stroke="#1d1d1d" stroke-width="1.3" d="M965,-935.7C965,-935.7 992.5,-935.7 992.5,-935.7 992.5,-935.7 992.5,-926.5 992.5,-926.5 992.5,-926.5 1000,-926.5 1000,-926.5"/>
+<polygon fill="#1d1d1d" stroke="#1d1d1d" stroke-width="1.3" points="1002,-928.6 1008,-926.5 1002,-924.4 1002,-928.6"/>
 </g>
 <!-- 1&#45;C&#45;20&#45;&gt;2&#45;V&#45;10 -->
 <g id="edge5" class="edge">
 <title>1&#45;C&#45;20&#45;&gt;2&#45;V&#45;10</title>
-<path fill="none" stroke="#1d1d1d" stroke-width="1.3" d="M956,-913.3C956,-913.3 963,-913.3 963,-913.3 963,-913.3 963,-751.5 963,-751.5 963,-751.5 434.5,-751.5 434.5,-751.5 434.5,-751.5 434.5,-541.2 434.5,-541.2 434.5,-541.2 435,-541.2 435,-541.2"/>
+<path fill="none" stroke="#1d1d1d" stroke-width="1.3" d="M965,-913.3C965,-913.3 972,-913.3 972,-913.3 972,-913.3 972,-751.5 972,-751.5 972,-751.5 434.5,-751.5 434.5,-751.5 434.5,-751.5 434.5,-541.2 434.5,-541.2 434.5,-541.2 435,-541.2 435,-541.2"/>
 <polygon fill="#1d1d1d" stroke="#1d1d1d" stroke-width="1.3" points="437,-543.3 443,-541.2 437,-539.1 437,-543.3"/>
 </g>
 <!-- 1&#45;HX&#45;10&#45;&gt;1&#45;B&#45;10 -->
@@ -74,22 +74,22 @@
 <!-- 1&#45;HX&#45;10&#45;&gt;3&#45;V&#45;10 -->
 <g id="edge2" class="edge">
 <title>1&#45;HX&#45;10&#45;&gt;3&#45;V&#45;10</title>
-<path fill="none" stroke="#c0392b" stroke-width="2" d="M601,-918.5C601,-918.5 637,-918.5 637,-918.5 637,-918.5 637,-658.5 637,-658.5 637,-658.5 1203,-658.5 1203,-658.5 1203,-658.5 1203,-616.2 1203,-616.2 1203,-616.2 1241,-616.2 1241,-616.2"/>
+<path fill="none" stroke="#c0392b" stroke-width="2" d="M601,-918.5C601,-918.5 637,-918.5 637,-918.5 637,-918.5 637,-658.5 637,-658.5 637,-658.5 1212,-658.5 1212,-658.5 1212,-658.5 1212,-616.2 1212,-616.2 1212,-616.2 1241,-616.2 1241,-616.2"/>
 <polygon fill="#c0392b" stroke="#c0392b" stroke-width="2" points="1243,-618.3 1249,-616.2 1243,-614.1 1243,-618.3"/>
-<text text-anchor="middle" x="920" y="-663.9" font-family="Helvetica,sans-Serif" font-size="7.00" fill="#c0392b">LP steam 6,294 kg/h, 3.00 barg, 144 °C</text>
+<text text-anchor="middle" x="924.5" y="-663.9" font-family="Helvetica,sans-Serif" font-size="7.00" fill="#c0392b">LP steam 6,294 kg/h, 3.00 barg, 144 °C</text>
 </g>
 <!-- 1&#45;HX&#45;21&#45;&gt;1&#45;C&#45;20 -->
 <g id="edge10" class="edge">
 <title>1&#45;HX&#45;21&#45;&gt;1&#45;C&#45;20</title>
-<path fill="none" stroke="#5dade2" d="M1376,-851.5C1376,-851.5 1383,-851.5 1383,-851.5 1383,-851.5 1383,-963.5 1383,-963.5 1383,-963.5 776.5,-963.5 776.5,-963.5 776.5,-963.5 776.5,-917 776.5,-917 776.5,-917 785,-917 785,-917"/>
+<path fill="none" stroke="#5dade2" d="M1385,-851.5C1385,-851.5 1392,-851.5 1392,-851.5 1392,-851.5 1392,-963.5 1392,-963.5 1392,-963.5 776.5,-963.5 776.5,-963.5 776.5,-963.5 776.5,-917 776.5,-917 776.5,-917 785,-917 785,-917"/>
 <polygon fill="#5dade2" stroke="#5dade2" points="787,-919.1 793,-917 787,-914.9 787,-919.1"/>
-<text text-anchor="middle" x="1079.8" y="-968.9" font-family="Helvetica,sans-Serif" font-size="7.00" fill="#5dade2">DCC water 28.0 °C est.</text>
+<text text-anchor="middle" x="1084.2" y="-968.9" font-family="Helvetica,sans-Serif" font-size="7.00" fill="#5dade2">DCC water 28.0 °C est.</text>
 </g>
 <!-- 1&#45;P&#45;21&#45;&gt;1&#45;HX&#45;21 -->
 <g id="edge41" class="edge">
 <title>1&#45;P&#45;21&#45;&gt;1&#45;HX&#45;21</title>
-<path fill="none" stroke="#5dade2" d="M1154.5,-851.5C1154.5,-851.5 1184,-851.5 1184,-851.5 1184,-851.5 1184,-857.3 1184,-857.3 1184,-857.3 1202,-857.3 1202,-857.3"/>
-<polygon fill="#5dade2" stroke="#5dade2" points="1204,-859.4 1210,-857.3 1204,-855.2 1204,-859.4"/>
+<path fill="none" stroke="#5dade2" d="M1163.5,-851.5C1163.5,-851.5 1184,-851.5 1184,-851.5 1184,-851.5 1184,-857.3 1184,-857.3 1184,-857.3 1211,-857.3 1211,-857.3"/>
+<polygon fill="#5dade2" stroke="#5dade2" points="1213,-859.4 1219,-857.3 1213,-855.2 1213,-859.4"/>
 </g>
 <!-- N&#45;BL&#45;FG@1&#45;&gt;1&#45;HX&#45;10 -->
 <g id="edge19" class="edge">
@@ -98,10 +98,10 @@
 <polygon fill="#1d1d1d" stroke="#1d1d1d" stroke-width="1.3" points="299,-939.1 305,-937 299,-934.9 299,-939.1"/>
 </g>
 <!-- GW_1&#45;HX&#45;21&#45;&gt;1&#45;HX&#45;21 -->
-<g id="edge21" class="edge">
+<g id="edge22" class="edge">
 <title>GW_1&#45;HX&#45;21&#45;&gt;1&#45;HX&#45;21</title>
-<path fill="none" stroke="#2e86c1" stroke-dasharray="1,5" d="M1134,-776.5C1134,-776.5 1184,-776.5 1184,-776.5 1184,-776.5 1184,-845.7 1184,-845.7 1184,-845.7 1202,-845.7 1202,-845.7"/>
-<polygon fill="#2e86c1" stroke="#2e86c1" points="1204,-847.8 1210,-845.7 1204,-843.6 1204,-847.8"/>
+<path fill="none" stroke="#2e86c1" stroke-dasharray="1,5" d="M1143,-776.5C1143,-776.5 1184,-776.5 1184,-776.5 1184,-776.5 1184,-845.7 1184,-845.7 1184,-845.7 1211,-845.7 1211,-845.7"/>
+<polygon fill="#2e86c1" stroke="#2e86c1" points="1213,-847.8 1219,-845.7 1213,-843.6 1213,-847.8"/>
 </g>
 <!-- 2&#45;B&#45;14&#45;&gt;2&#45;HX&#45;11 -->
 <g id="edge29" class="edge">
@@ -137,7 +137,7 @@
 <!-- 2&#45;HX&#45;13&#45;&gt;N&#45;DRAIN@2 -->
 <g id="edge30" class="edge">
 <title>2&#45;HX&#45;13&#45;&gt;N&#45;DRAIN@2</title>
-<path fill="none" stroke="#1d1d1d" stroke-width="1.3" d="M966,-627C966,-627 992.5,-627 992.5,-627 992.5,-627 992.5,-619.5 992.5,-619.5 992.5,-619.5 1001,-619.5 1001,-619.5"/>
+<path fill="none" stroke="#1d1d1d" stroke-width="1.3" d="M966,-627C966,-627 1001,-627 1001,-627 1001,-627 1001,-619.5 1001,-619.5 1001,-619.5 1001,-619.5 1001,-619.5"/>
 <polygon fill="#1d1d1d" stroke="#1d1d1d" stroke-width="1.3" points="1003,-621.6 1009,-619.5 1003,-617.4 1003,-621.6"/>
 </g>
 <!-- 2&#45;V&#45;10&#45;&gt;2&#45;HX&#45;12 -->
@@ -155,7 +155,7 @@
 <!-- N&#45;13X&#45;FEED&#45;&gt;3&#45;V&#45;10 -->
 <g id="edge15" class="edge">
 <title>N&#45;13X&#45;FEED&#45;&gt;3&#45;V&#45;10</title>
-<path fill="none" stroke="#1d1d1d" stroke-width="1.3" d="M1099,-493.5C1099,-493.5 1203,-493.5 1203,-493.5 1203,-493.5 1203,-594.8 1203,-594.8 1203,-594.8 1241,-594.8 1241,-594.8"/>
+<path fill="none" stroke="#1d1d1d" stroke-width="1.3" d="M1099,-493.5C1099,-493.5 1212,-493.5 1212,-493.5 1212,-493.5 1212,-594.8 1212,-594.8 1212,-594.8 1241,-594.8 1241,-594.8"/>
 <polygon fill="#1d1d1d" stroke="#1d1d1d" stroke-width="1.3" points="1243,-596.9 1249,-594.8 1243,-592.7 1243,-596.9"/>
 </g>
 <!-- GW_2&#45;HX&#45;12&#45;&gt;2&#45;HX&#45;12 -->
@@ -165,7 +165,7 @@
 <polygon fill="#2e86c1" stroke="#2e86c1" points="752.5,-488.1 758.5,-486 752.5,-483.9 752.5,-488.1"/>
 </g>
 <!-- GW_2&#45;HX&#45;13&#45;&gt;2&#45;HX&#45;13 -->
-<g id="edge23" class="edge">
+<g id="edge24" class="edge">
 <title>GW_2&#45;HX&#45;13&#45;&gt;2&#45;HX&#45;13</title>
 <path fill="none" stroke="#2e86c1" stroke-dasharray="1,5" d="M602.5,-619.5C602.5,-619.5 685.5,-619.5 685.5,-619.5 685.5,-619.5 685.5,-627 685.5,-627 685.5,-627 695,-627 695,-627"/>
 <polygon fill="#2e86c1" stroke="#2e86c1" points="697,-629.1 703,-627 697,-624.9 697,-629.1"/>
@@ -196,7 +196,7 @@
 <text text-anchor="middle" x="851.2" y="-817.9" font-family="Helvetica,sans-Serif" font-size="7.00" fill="#e67e22">LP condensate (BFW, 105 °C)</text>
 </g>
 <!-- 3&#45;V&#45;10&#45;&gt;3&#45;K&#45;20 -->
-<g id="edge22" class="edge">
+<g id="edge23" class="edge">
 <title>3&#45;V&#45;10&#45;&gt;3&#45;K&#45;20</title>
 <path fill="none" stroke="#1d1d1d" stroke-width="1.3" d="M1421,-586.2C1421,-586.2 1457,-586.2 1457,-586.2 1457,-586.2 1457,-516.5 1457,-516.5 1457,-516.5 1463,-516.5 1463,-516.5"/>
 <polygon fill="#1d1d1d" stroke="#1d1d1d" stroke-width="1.3" points="1465,-518.6 1471,-516.5 1465,-514.4 1465,-518.6"/>
@@ -278,7 +278,7 @@
 <title>4&#45;PKG&#45;50&#45;&gt;4&#45;HX&#45;20</title>
 <path fill="none" stroke="#16a085" stroke-dasharray="5,2" d="M609.5,-147.5C609.5,-147.5 641,-147.5 641,-147.5 641,-147.5 641,-189.4 641,-189.4 641,-189.4 669,-189.4 669,-189.4"/>
 <polygon fill="#16a085" stroke="#16a085" points="671,-191.5 677,-189.4 671,-187.3 671,-191.5"/>
-<text text-anchor="middle" x="659" y="-194.8" font-family="Helvetica,sans-Serif" font-size="7.00" fill="#16a085">refrigerant &#45;35 °C, 371 kW</text>
+<text text-anchor="middle" x="659" y="-194.8" font-family="Helvetica,sans-Serif" font-size="7.00" fill="#16a085">refrigerant &#45;35 °C, 371 kWth</text>
 </g>
 <!-- 4&#45;V&#45;15&#45;&gt;4&#45;HX&#45;20 -->
 <g id="edge13" class="edge">
@@ -324,13 +324,13 @@
 <!-- 1&#45;C&#45;20 -->
 <g id="node2" class="node">
 <title>1&#45;C&#45;20</title>
-<polygon fill="white" stroke="transparent" points="793,-892.5 793,-956.5 956,-956.5 956,-892.5 793,-892.5"/>
-<polygon fill="#566573" stroke="transparent" points="794.5,-936.5 794.5,-955.5 955.5,-955.5 955.5,-936.5 794.5,-936.5"/>
-<text text-anchor="start" x="849" y="-943.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">1&#45;C&#45;20</text>
-<text text-anchor="start" x="808.5" y="-926.5" font-family="Helvetica,sans-Serif" font-size="10.00">Direct contact cooler (DCC)</text>
-<text text-anchor="start" x="796.5" y="-912.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 4,249 kW to water, 244 m3/h</text>
-<text text-anchor="start" x="796.5" y="-898.3" font-family="Helvetica,sans-Serif" font-size="9.00">feed 143 °C, 0.252 barg</text>
-<polygon fill="none" stroke="black" points="793,-892.5 793,-956.5 956,-956.5 956,-892.5 793,-892.5"/>
+<polygon fill="white" stroke="transparent" points="793,-892.5 793,-956.5 965,-956.5 965,-892.5 793,-892.5"/>
+<polygon fill="#566573" stroke="transparent" points="794,-936.5 794,-955.5 964,-955.5 964,-936.5 794,-936.5"/>
+<text text-anchor="start" x="853" y="-943.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">1&#45;C&#45;20</text>
+<text text-anchor="start" x="812.5" y="-926.5" font-family="Helvetica,sans-Serif" font-size="10.00">Direct contact cooler (DCC)</text>
+<text text-anchor="start" x="796" y="-912.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 4,249 kWth to water, 244 m3/h</text>
+<text text-anchor="start" x="796" y="-898.3" font-family="Helvetica,sans-Serif" font-size="9.00">feed 143 °C, 0.252 barg</text>
+<polygon fill="none" stroke="black" points="793,-892.5 793,-956.5 965,-956.5 965,-892.5 793,-892.5"/>
 </g>
 <!-- 1&#45;HX&#45;10 -->
 <g id="node3" class="node">
@@ -339,33 +339,33 @@
 <polygon fill="#1f618d" stroke="transparent" points="306,-951.5 306,-970.5 600,-970.5 600,-951.5 306,-951.5"/>
 <text text-anchor="start" x="421" y="-958.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">1&#45;HX&#45;10</text>
 <text text-anchor="start" x="308" y="-941.5" font-family="Helvetica,sans-Serif" font-size="10.00">Waste heat steam generator (HP + LP steam from flue gas)</text>
-<text text-anchor="start" x="308" y="-927.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 4,972 kW</text>
+<text text-anchor="start" x="308" y="-927.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 4,972 kWth</text>
 <text text-anchor="start" x="308" y="-913.3" font-family="Helvetica,sans-Serif" font-size="9.00">process 350 → 120 °C</text>
 <text text-anchor="start" x="308" y="-899.3" font-family="Helvetica,sans-Serif" font-size="9.00">HP 7,191 kg/h @ 12.0 barg (192 °C)</text>
 <text text-anchor="start" x="308" y="-885.3" font-family="Helvetica,sans-Serif" font-size="9.00">LP 6,294 kg/h @ 3.00 barg (144 °C)</text>
-<text text-anchor="start" x="308" y="-871.3" font-family="Helvetica,sans-Serif" font-size="9.00">needed 8,701 kW (KI&#45;001)</text>
+<text text-anchor="start" x="308" y="-871.3" font-family="Helvetica,sans-Serif" font-size="9.00">needed 8,701 kWth (KI&#45;001)</text>
 <polygon fill="none" stroke="black" points="305,-865.5 305,-971.5 601,-971.5 601,-865.5 305,-865.5"/>
 </g>
 <!-- 1&#45;HX&#45;21 -->
 <g id="node4" class="node">
 <title>1&#45;HX&#45;21</title>
-<polygon fill="white" stroke="transparent" points="1210,-826.5 1210,-876.5 1376,-876.5 1376,-826.5 1210,-826.5"/>
-<polygon fill="#1f618d" stroke="transparent" points="1211,-856.5 1211,-875.5 1375,-875.5 1375,-856.5 1211,-856.5"/>
-<text text-anchor="start" x="1261" y="-863.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">1&#45;HX&#45;21</text>
-<text text-anchor="start" x="1213" y="-846.5" font-family="Helvetica,sans-Serif" font-size="10.00">DCC water cooler (ground water)</text>
-<text text-anchor="start" x="1213" y="-832.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 4,249 kW</text>
-<polygon fill="none" stroke="black" points="1210,-826.5 1210,-876.5 1376,-876.5 1376,-826.5 1210,-826.5"/>
+<polygon fill="white" stroke="transparent" points="1219,-826.5 1219,-876.5 1385,-876.5 1385,-826.5 1219,-826.5"/>
+<polygon fill="#1f618d" stroke="transparent" points="1220,-856.5 1220,-875.5 1384,-875.5 1384,-856.5 1220,-856.5"/>
+<text text-anchor="start" x="1270" y="-863.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">1&#45;HX&#45;21</text>
+<text text-anchor="start" x="1222" y="-846.5" font-family="Helvetica,sans-Serif" font-size="10.00">DCC water cooler (ground water)</text>
+<text text-anchor="start" x="1222" y="-832.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 4,249 kWth</text>
+<polygon fill="none" stroke="black" points="1219,-826.5 1219,-876.5 1385,-876.5 1385,-826.5 1219,-826.5"/>
 </g>
 <!-- 1&#45;P&#45;21 -->
 <g id="node5" class="node">
 <title>1&#45;P&#45;21</title>
-<polygon fill="white" stroke="transparent" points="1011.5,-819.5 1011.5,-883.5 1154.5,-883.5 1154.5,-819.5 1011.5,-819.5"/>
-<polygon fill="#117864" stroke="transparent" points="1013,-863.5 1013,-882.5 1154,-882.5 1154,-863.5 1013,-863.5"/>
-<text text-anchor="start" x="1057.5" y="-870.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">1&#45;P&#45;21</text>
-<text text-anchor="start" x="1015" y="-853.5" font-family="Helvetica,sans-Serif" font-size="10.00">DCC water circulation pump</text>
-<text text-anchor="start" x="1015" y="-839.3" font-family="Helvetica,sans-Serif" font-size="9.00">W = 29.0 kW</text>
-<text text-anchor="start" x="1015" y="-825.3" font-family="Helvetica,sans-Serif" font-size="9.00">244 m3/h</text>
-<polygon fill="none" stroke="black" points="1011.5,-819.5 1011.5,-883.5 1154.5,-883.5 1154.5,-819.5 1011.5,-819.5"/>
+<polygon fill="white" stroke="transparent" points="1020.5,-819.5 1020.5,-883.5 1163.5,-883.5 1163.5,-819.5 1020.5,-819.5"/>
+<polygon fill="#117864" stroke="transparent" points="1022,-863.5 1022,-882.5 1163,-882.5 1163,-863.5 1022,-863.5"/>
+<text text-anchor="start" x="1066.5" y="-870.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">1&#45;P&#45;21</text>
+<text text-anchor="start" x="1024" y="-853.5" font-family="Helvetica,sans-Serif" font-size="10.00">DCC water circulation pump</text>
+<text text-anchor="start" x="1024" y="-839.3" font-family="Helvetica,sans-Serif" font-size="9.00">W = 29.0 kW</text>
+<text text-anchor="start" x="1024" y="-825.3" font-family="Helvetica,sans-Serif" font-size="9.00">244 m3/h</text>
+<polygon fill="none" stroke="black" points="1020.5,-819.5 1020.5,-883.5 1163.5,-883.5 1163.5,-819.5 1020.5,-819.5"/>
 </g>
 <!-- N&#45;BL&#45;FG@1 -->
 <g id="node6" class="node">
@@ -376,13 +376,13 @@
 <!-- N&#45;DRAIN@1 -->
 <g id="node7" class="node">
 <title>N&#45;DRAIN@1</title>
-<polygon fill="#fdebd0" stroke="black" points="1155,-938.5 999,-938.5 999,-914.5 1155,-914.5 1167,-926.5 1155,-938.5"/>
-<text text-anchor="middle" x="1083" y="-924.3" font-family="Helvetica,sans-Serif" font-size="9.00">Process water to treatment / drain</text>
+<polygon fill="#fdebd0" stroke="black" points="1164,-938.5 1008,-938.5 1008,-914.5 1164,-914.5 1176,-926.5 1164,-938.5"/>
+<text text-anchor="middle" x="1092" y="-924.3" font-family="Helvetica,sans-Serif" font-size="9.00">Process water to treatment / drain</text>
 </g>
 <!-- GW_1&#45;HX&#45;21 -->
 <g id="node8" class="node">
 <title>GW_1&#45;HX&#45;21</title>
-<text text-anchor="middle" x="1083" y="-774.9" font-family="Helvetica,sans-Serif" font-size="7.00" fill="#2e86c1">GW 25.0→35.0 °C, 366 m3/h</text>
+<text text-anchor="middle" x="1092" y="-774.9" font-family="Helvetica,sans-Serif" font-size="7.00" fill="#2e86c1">GW 25.0→35.0 °C, 366 m3/h</text>
 </g>
 <!-- 2&#45;B&#45;14 -->
 <g id="node9" class="node">
@@ -402,7 +402,7 @@
 <polygon fill="#1f618d" stroke="transparent" points="204.5,-567.5 204.5,-586.5 399.5,-586.5 399.5,-567.5 204.5,-567.5"/>
 <text text-anchor="start" x="270" y="-574.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">2&#45;HX&#45;11</text>
 <text text-anchor="start" x="206.5" y="-557.5" font-family="Helvetica,sans-Serif" font-size="10.00">3A regeneration gas heater (HP steam)</text>
-<text text-anchor="start" x="206.5" y="-543.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 3,860 kW</text>
+<text text-anchor="start" x="206.5" y="-543.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 3,860 kWth</text>
 <text text-anchor="start" x="206.5" y="-529.3" font-family="Helvetica,sans-Serif" font-size="9.00">process 33.0 → 180 °C</text>
 <polygon fill="none" stroke="black" points="203,-523.5 203,-587.5 400,-587.5 400,-523.5 203,-523.5"/>
 </g>
@@ -413,7 +413,7 @@
 <polygon fill="#1f618d" stroke="transparent" points="759.5,-505.5 759.5,-524.5 909.5,-524.5 909.5,-505.5 759.5,-505.5"/>
 <text text-anchor="start" x="802.5" y="-512.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">2&#45;HX&#45;12</text>
 <text text-anchor="start" x="761.5" y="-495.5" font-family="Helvetica,sans-Serif" font-size="10.00">Dry gas cooler (ground water)</text>
-<text text-anchor="start" x="761.5" y="-481.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 2,565 kW</text>
+<text text-anchor="start" x="761.5" y="-481.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 2,565 kWth</text>
 <text text-anchor="start" x="761.5" y="-467.3" font-family="Helvetica,sans-Serif" font-size="9.00">process 166 → 30.0 °C</text>
 <polygon fill="none" stroke="black" points="758.5,-461.5 758.5,-525.5 910.5,-525.5 910.5,-461.5 758.5,-461.5"/>
 </g>
@@ -424,7 +424,7 @@
 <polygon fill="#1f618d" stroke="transparent" points="704.5,-631.5 704.5,-650.5 965.5,-650.5 965.5,-631.5 704.5,-631.5"/>
 <text text-anchor="start" x="803" y="-638.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">2&#45;HX&#45;13</text>
 <text text-anchor="start" x="706.5" y="-621.5" font-family="Helvetica,sans-Serif" font-size="10.00">Regeneration loop cooler / condenser (ground water)</text>
-<text text-anchor="start" x="706.5" y="-607.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 2,115 kW</text>
+<text text-anchor="start" x="706.5" y="-607.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 2,115 kWth</text>
 <text text-anchor="start" x="706.5" y="-593.3" font-family="Helvetica,sans-Serif" font-size="9.00">process 72.2 → 30.0 °C</text>
 <polygon fill="none" stroke="black" points="703,-587.5 703,-651.5 966,-651.5 966,-587.5 703,-587.5"/>
 </g>
@@ -470,7 +470,7 @@
 <polygon fill="#1f618d" stroke="transparent" points="1638.5,-498.5 1638.5,-517.5 1843.5,-517.5 1843.5,-498.5 1638.5,-498.5"/>
 <text text-anchor="start" x="1709" y="-505.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">3&#45;HX&#45;22</text>
 <text text-anchor="start" x="1640.5" y="-488.5" font-family="Helvetica,sans-Serif" font-size="10.00">Vacuum pump aftercooler (ground water)</text>
-<text text-anchor="start" x="1640.5" y="-474.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 71.1 kW</text>
+<text text-anchor="start" x="1640.5" y="-474.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 71.1 kWth</text>
 <text text-anchor="start" x="1640.5" y="-460.3" font-family="Helvetica,sans-Serif" font-size="9.00">process 95.0 → 30.0 °C</text>
 <polygon fill="none" stroke="black" points="1637,-454.5 1637,-518.5 1844,-518.5 1844,-454.5 1637,-454.5"/>
 </g>
@@ -506,7 +506,7 @@
 <text text-anchor="start" x="1252" y="-607.3" font-family="Helvetica,sans-Serif" font-size="9.00">6 beds (2 trains × 3), 11.2 t/bed</text>
 <text text-anchor="start" x="1252" y="-593.3" font-family="Helvetica,sans-Serif" font-size="9.00">ads 30.0 °C / 1.15 bar(a)</text>
 <text text-anchor="start" x="1252" y="-579.3" font-family="Helvetica,sans-Serif" font-size="9.00">des 130 °C / 0.050 bar(a), D 4.60 m</text>
-<text text-anchor="start" x="1252" y="-565.3" font-family="Helvetica,sans-Serif" font-size="9.00">LP steam 3,729 kW, 60 min cycle</text>
+<text text-anchor="start" x="1252" y="-565.3" font-family="Helvetica,sans-Serif" font-size="9.00">LP steam 3,729 kWth, 60 min cycle</text>
 <polygon fill="none" stroke="black" points="1249,-559.5 1249,-651.5 1421,-651.5 1421,-559.5 1249,-559.5"/>
 </g>
 <!-- N&#45;STACK@3 -->
@@ -527,7 +527,7 @@
 <polygon fill="#566573" stroke="transparent" points="193.5,-275.5 193.5,-294.5 356.5,-294.5 356.5,-275.5 193.5,-275.5"/>
 <text text-anchor="start" x="249" y="-282.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">4&#45;C&#45;31</text>
 <text text-anchor="start" x="195.5" y="-265.5" font-family="Helvetica,sans-Serif" font-size="10.00">CO2 stripper (O2/N2/Ar removal)</text>
-<text text-anchor="start" x="195.5" y="-251.3" font-family="Helvetica,sans-Serif" font-size="9.00">reboiler 67.7 kW</text>
+<text text-anchor="start" x="195.5" y="-251.3" font-family="Helvetica,sans-Serif" font-size="9.00">reboiler 67.7 kWth</text>
 <text text-anchor="start" x="195.5" y="-237.3" font-family="Helvetica,sans-Serif" font-size="9.00">feed &#45;30.0 °C, 28.5 barg</text>
 <polygon fill="none" stroke="black" points="192,-231.5 192,-295.5 357,-295.5 357,-231.5 192,-231.5"/>
 </g>
@@ -548,9 +548,9 @@
 <polygon fill="#1f618d" stroke="transparent" points="678.5,-217.5 678.5,-236.5 875.5,-236.5 875.5,-217.5 678.5,-217.5"/>
 <text text-anchor="start" x="745" y="-224.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">4&#45;HX&#45;20</text>
 <text text-anchor="start" x="680.5" y="-207.5" font-family="Helvetica,sans-Serif" font-size="10.00">CPU cold box (multi&#45;stream exchanger)</text>
-<text text-anchor="start" x="680.5" y="-193.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 417 kW</text>
+<text text-anchor="start" x="680.5" y="-193.3" font-family="Helvetica,sans-Serif" font-size="9.00">Q = 417 kWth</text>
 <text text-anchor="start" x="680.5" y="-179.3" font-family="Helvetica,sans-Serif" font-size="9.00">process 30.0 → &#45;30.0 °C</text>
-<text text-anchor="start" x="680.5" y="-165.3" font-family="Helvetica,sans-Serif" font-size="9.00">refrigeration 371 kW</text>
+<text text-anchor="start" x="680.5" y="-165.3" font-family="Helvetica,sans-Serif" font-size="9.00">refrigeration 371 kWth</text>
 <polygon fill="none" stroke="black" points="677,-159.5 677,-237.5 876,-237.5 876,-159.5 677,-159.5"/>
 </g>
 <!-- 4&#45;K&#45;10 -->
@@ -583,7 +583,7 @@
 <polygon fill="#6c3483" stroke="transparent" points="442.5,-152.5 442.5,-171.5 608.5,-171.5 608.5,-152.5 442.5,-152.5"/>
 <text text-anchor="start" x="488.5" y="-159.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">4&#45;PKG&#45;50</text>
 <text text-anchor="start" x="444.5" y="-142.5" font-family="Helvetica,sans-Serif" font-size="10.00">Refrigeration package (&#45;35 degC)</text>
-<text text-anchor="start" x="444.5" y="-128.3" font-family="Helvetica,sans-Serif" font-size="9.00">371 kW at &#45;35 °C, W 206 kW</text>
+<text text-anchor="start" x="444.5" y="-128.3" font-family="Helvetica,sans-Serif" font-size="9.00">371 kWth at &#45;35 °C, W 206 kW</text>
 <polygon fill="none" stroke="black" points="441.5,-122.5 441.5,-172.5 609.5,-172.5 609.5,-122.5 441.5,-122.5"/>
 </g>
 <!-- 4&#45;V&#45;15 -->
@@ -593,7 +593,7 @@
 <polygon fill="#7d3c98" stroke="transparent" points="418.5,-77.5 418.5,-96.5 633.5,-96.5 633.5,-77.5 418.5,-77.5"/>
 <text text-anchor="start" x="501" y="-84.3" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="14.00" fill="white">4&#45;V&#45;15</text>
 <text text-anchor="start" x="420.5" y="-67.5" font-family="Helvetica,sans-Serif" font-size="10.00">CO2 guard dryer (molecular sieve, 1 ppmv)</text>
-<text text-anchor="start" x="420.5" y="-53.3" font-family="Helvetica,sans-Serif" font-size="9.00">30.0 °C, regen 0.651 kW</text>
+<text text-anchor="start" x="420.5" y="-53.3" font-family="Helvetica,sans-Serif" font-size="9.00">30.0 °C, regen 0.651 kWth</text>
 <polygon fill="none" stroke="black" points="417,-47.5 417,-97.5 634,-97.5 634,-47.5 417,-47.5"/>
 </g>
 <!-- N&#45;CPU&#45;LETDOWN -->
@@ -639,8 +639,8 @@
 <!-- S104 -->
 <g id="node38" class="node">
 <title>S104</title>
-<polygon fill="white" stroke="#1d1d1d" points="698.8,-761.5 683.8,-751.5 698.8,-741.5 713.8,-751.5 698.8,-761.5"/>
-<text text-anchor="middle" x="698.8" y="-749.6" font-family="Helvetica,sans-Serif" font-size="8.00">104</text>
+<polygon fill="white" stroke="#1d1d1d" points="703.2,-761.5 688.2,-751.5 703.2,-741.5 718.2,-751.5 703.2,-761.5"/>
+<text text-anchor="middle" x="703.2" y="-749.6" font-family="Helvetica,sans-Serif" font-size="8.00">104</text>
 </g>
 <!-- S404 -->
 <g id="node39" class="node">
@@ -681,8 +681,8 @@
 <!-- S301 -->
 <g id="node45" class="node">
 <title>S301</title>
-<polygon fill="white" stroke="#1d1d1d" points="1151,-503.5 1136,-493.5 1151,-483.5 1166,-493.5 1151,-503.5"/>
-<text text-anchor="middle" x="1151" y="-491.6" font-family="Helvetica,sans-Serif" font-size="8.00">301</text>
+<polygon fill="white" stroke="#1d1d1d" points="1155.5,-503.5 1140.5,-493.5 1155.5,-483.5 1170.5,-493.5 1155.5,-503.5"/>
+<text text-anchor="middle" x="1155.5" y="-491.6" font-family="Helvetica,sans-Serif" font-size="8.00">301</text>
 </g>
 <!-- S201 -->
 <g id="node46" class="node">
@@ -741,8 +741,8 @@
 <!-- S206 -->
 <g id="node55" class="node">
 <title>S206</title>
-<polygon fill="white" stroke="#1d1d1d" points="983.2,-637 968.2,-627 983.2,-617 998.2,-627 983.2,-637"/>
-<text text-anchor="middle" x="983.2" y="-625.1" font-family="Helvetica,sans-Serif" font-size="8.00">206</text>
+<polygon fill="white" stroke="#1d1d1d" points="983.5,-637 968.5,-627 983.5,-617 998.5,-627 983.5,-637"/>
+<text text-anchor="middle" x="983.5" y="-625.1" font-family="Helvetica,sans-Serif" font-size="8.00">206</text>
 </g>
 <!-- S401 -->
 <g id="node56" class="node">
@@ -789,8 +789,8 @@
 <!-- S105 -->
 <g id="node63" class="node">
 <title>S105</title>
-<polygon fill="white" stroke="#1d1d1d" points="973.6,-945.7 958.6,-935.7 973.6,-925.7 988.6,-935.7 973.6,-945.7"/>
-<text text-anchor="middle" x="973.6" y="-933.8" font-family="Helvetica,sans-Serif" font-size="8.00">105</text>
+<polygon fill="white" stroke="#1d1d1d" points="982.2,-945.7 967.2,-935.7 982.2,-925.7 997.2,-935.7 982.2,-945.7"/>
+<text text-anchor="middle" x="982.2" y="-933.8" font-family="Helvetica,sans-Serif" font-size="8.00">105</text>
 </g>
 <!-- S405 -->
 <g id="node64" class="node">

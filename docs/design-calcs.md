@@ -14,7 +14,7 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 | [2-HX-13](#2-hx-13) | Regeneration loop cooler / condenser (ground water) | area 1,883 m2; ground water 183.1 m3/h | none |
 | [3-HX-22](#3-hx-22) | Vacuum pump aftercooler (ground water) | area 45.92 m2; ground water 6.158 m3/h | none |
 | [4-HX-20](#4-hx-20) | CPU cold box (multi-stream exchanger) | area 277.7 m2 | none |
-| [2-V-10](#2-v-10) | 3A flue gas dryers (2 beds, TSA) | velocity 0.2768 m/s; pressure drop 5 kPa; regeneration heat, heating window 5,263 kW | 1 warning |
+| [2-V-10](#2-v-10) | 3A flue gas dryers (2 beds, TSA) | velocity 0.2768 m/s; pressure drop 5 kPa; regeneration heat, heating window 5,263 kWth | 1 warning |
 | [3-V-10](#3-v-10) | 13X VTSA adsorbers | velocity 0.4196 m/s; pressure drop 4.947 kPa; CO2 working capacity used 1.494 mol/kg; LP steam 6,294 kg/h; tube area per bed 657.1 m2 | 1 info |
 | [4-V-15](#4-v-15) | CO2 guard dryer (molecular sieve, 1 ppmv) | velocity 0.08452 m/s; pressure drop 1.425 kPa; sieve per bed 98.72 kg | none |
 | [1-C-20](#1-c-20) | Direct contact cooler (DCC) | flood fraction 0.7172 -; minimum diameter 3.304 m; packed height needed 2.429 m; water return 43.08 degC | none |
@@ -34,7 +34,7 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 
 | Input | Value | Unit | Source |
 |---|---:|---|---|
-| Q duty | 4,972 | kW | `PCC-SIM-001#equipment=1-HX-10;item=duty_kw` |
+| Q duty | 4,972 | kWth | `PCC-SIM-001#equipment=1-HX-10;item=duty_kw` |
 | U overall | 40 | W/m2-K | `PAC-ASSUMPTION#costing/sizing.yaml;1-HX-10` |
 | U range (gas_atm_vs_liquid) | 15-70 | W/m2-K | `ENGTB-U#row=Tubular heating or cooling;Liquid outside (inside) and gas at atmospheric pressure inside (outside) tubes` |
 | T hot in | 350 | degC | `PCC-SIM-001#stream=101;row=Temperature` |
@@ -45,7 +45,7 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 | HP steam raised | 7,191 | kg/h | `PCC-SIM-001#equipment=1-HX-10;item=hp_steam_kg_h` |
 | LP steam pressure | 3 | barg | `PAC-ASSUMPTION#A-HRSG-LP` |
 | LP steam raised | 6,294 | kg/h | `PCC-SIM-001#equipment=1-HX-10;item=lp_steam_kg_h` |
-| duty required by regeneration | 8,701 | kW | `PCC-SIM-001#equipment=1-HX-10;item=duty_required_kw` |
+| duty required by regeneration | 8,701 | kWth | `PCC-SIM-001#equipment=1-HX-10;item=duty_required_kw` |
 
 | Step | Equation | Result | Unit | Ref |
 |---|---|---:|---|---|
@@ -57,7 +57,7 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 | LP T sat | `CoolProp IAPWS-95` | 143.7 | degC | COOLPROP |
 | evaporator pinch | `A-HRSG-PINCH` | 10 | K | PAC-ASSUMPTION#A-HRSG-PINCH |
 
-- **info**: flue gas can give 4,972 kW down to the stack limit, regeneration needs 8,701 kW: short 3,730 kW (reported by check_waste_heat, KI-001)
+- **info**: flue gas can give 4,972 kWth down to the stack limit, regeneration needs 8,701 kWth: short 3,730 kWth (reported by check_waste_heat, KI-001)
 
 ## 1-HX-21
 
@@ -65,7 +65,7 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 
 | Input | Value | Unit | Source |
 |---|---:|---|---|
-| Q duty | 4,249 | kW | `PCC-SIM-001#equipment=1-HX-21;item=duty_kw` |
+| Q duty | 4,249 | kWth | `PCC-SIM-001#equipment=1-HX-21;item=duty_kw` |
 | U overall | 2500 | W/m2-K | `PAC-ASSUMPTION#costing/sizing.yaml;1-HX-21` |
 | U range (plate_liquid_liquid) | 1000-4000 | W/m2-K | `ENGTB-U#row=Plate heat exchanger;Liquid to liquid` |
 | T hot in | 43 | degC | `PAC-ASSUMPTION#costing/sizing.yaml;1-HX-21;43.0` |
@@ -90,7 +90,7 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 
 | Input | Value | Unit | Source |
 |---|---:|---|---|
-| Q duty | 3,860 | kW | `PCC-SIM-001#equipment=2-HX-11;item=duty_kw` |
+| Q duty | 3,860 | kWth | `PCC-SIM-001#equipment=2-HX-11;item=duty_kw` |
 | U overall | 50 | W/m2-K | `PAC-ASSUMPTION#costing/sizing.yaml;2-HX-11` |
 | U range (gas_atm_vs_liquid) | 15-70 | W/m2-K | `ENGTB-U#row=Tubular heating or cooling;Liquid outside (inside) and gas at atmospheric pressure inside (outside) tubes` |
 | T hot in | 191.7 | degC | `PCC-SIM-001#1-HX-10:t_sat_hp` |
@@ -107,9 +107,9 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 | area | `Q x 1000 / (U LMTD)` | 1,371 | m2 |  |
 | HP steam T sat / latent heat | `CoolProp IAPWS-95` | 191.7 | degC | COOLPROP |
 | HP steam condensed | `Q / hfg x 3600` | 7,048 | kg/h | A-HX-02 |
-| peak regeneration heat in the 4 h heating window | `regen_need x cycle / heating time` | 5,263 | kW | PAC-ASSUMPTION#A-DRY-CYCLE |
+| peak regeneration heat in the 4 h heating window | `regen_need x cycle / heating time` | 5,263 | kWth | PAC-ASSUMPTION#A-DRY-CYCLE |
 
-- **info**: sized on the 8 h cycle average (2,632 kW at the bed); heating one bed in 4 h needs about 5,263 kW (warning on 2-V-10)
+- **info**: sized on the 8 h cycle average (2,632 kWth at the bed); heating one bed in 4 h needs about 5,263 kWth (warning on 2-V-10)
 
 ## 2-HX-12
 
@@ -117,7 +117,7 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 
 | Input | Value | Unit | Source |
 |---|---:|---|---|
-| Q duty | 2,565 | kW | `PCC-SIM-001#equipment=2-HX-12;item=duty_kw` |
+| Q duty | 2,565 | kWth | `PCC-SIM-001#equipment=2-HX-12;item=duty_kw` |
 | U overall | 50 | W/m2-K | `PAC-ASSUMPTION#costing/sizing.yaml;2-HX-12` |
 | U range (gas_atm_vs_liquid) | 15-70 | W/m2-K | `ENGTB-U#row=Tubular heating or cooling;Liquid outside (inside) and gas at atmospheric pressure inside (outside) tubes` |
 | T hot in | 166.1 | degC | `PCC-SIM-001#stream=201;row=Temperature` |
@@ -140,7 +140,7 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 
 | Input | Value | Unit | Source |
 |---|---:|---|---|
-| Q duty | 2,115 | kW | `PCC-SIM-001#equipment=2-HX-13;item=duty_kw` |
+| Q duty | 2,115 | kWth | `PCC-SIM-001#equipment=2-HX-13;item=duty_kw` |
 | U overall | 70 | W/m2-K | `PAC-ASSUMPTION#costing/sizing.yaml;2-HX-13` |
 | U range (gas_atm_vs_liquid) | 15-70 | W/m2-K | `ENGTB-U#row=Tubular heating or cooling;Liquid outside (inside) and gas at atmospheric pressure inside (outside) tubes` |
 | T hot in | 72.2 | degC | `PCC-SIM-001#stream=205;row=Temperature` |
@@ -163,7 +163,7 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 
 | Input | Value | Unit | Source |
 |---|---:|---|---|
-| Q duty | 71.15 | kW | `PCC-SIM-001#equipment=3-HX-22;item=duty_kw` |
+| Q duty | 71.15 | kWth | `PCC-SIM-001#equipment=3-HX-22;item=duty_kw` |
 | U overall | 70 | W/m2-K | `PAC-ASSUMPTION#costing/sizing.yaml;3-HX-22` |
 | U range (gas_atm_vs_liquid) | 15-70 | W/m2-K | `ENGTB-U#row=Tubular heating or cooling;Liquid outside (inside) and gas at atmospheric pressure inside (outside) tubes` |
 | T hot in | 95 | degC | `PCC-SIM-001#stream=307;row=Temperature` |
@@ -186,11 +186,11 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 
 | Input | Value | Unit | Source |
 |---|---:|---|---|
-| Q duty | 416.6 | kW | `PCC-SIM-001#equipment=4-HX-20;item=duty_kw` |
+| Q duty | 416.6 | kWth | `PCC-SIM-001#equipment=4-HX-20;item=duty_kw` |
 | U overall | 300 | W/m2-K | `PAC-ASSUMPTION#costing/sizing.yaml;4-HX-20` |
 | U range (gas_hp_vs_liquid) | 200-400 | W/m2-K | `ENGTB-U#row=Tubular heating or cooling;Gas at high pressure inside and liquid outside tubes` |
 | LMTD (assumed) | 5 | K | `PAC-ASSUMPTION#costing/sizing.yaml;4-HX-20` |
-| refrigeration | 371.1 | kW | `PCC-SIM-001#equipment=4-HX-20;item=refrigeration_kw` |
+| refrigeration | 371.1 | kWth | `PCC-SIM-001#equipment=4-HX-20;item=refrigeration_kw` |
 | recovered by process streams | 45.47 | kW | `PCC-SIM-001#equipment=4-HX-20;item=recovered_kw` |
 
 | Step | Equation | Result | Unit | Ref |
@@ -214,7 +214,7 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 | particle diameter | 3 | mm | `PAC-ASSUMPTION#3A-BEAD` |
 | voidage | 0.37 | - | `PAC-ASSUMPTION#3A-BEAD` |
 | heat of adsorption | 3,800 | kJ/kg | `PAC-ASSUMPTION#A-DRY-DH` |
-| regeneration heat, cycle average (model) | 2,632 | kW | `PCC-SIM-001#equipment=2-V-10;item=regen_need_kw` |
+| regeneration heat, cycle average (model) | 2,632 | kWth | `PCC-SIM-001#equipment=2-V-10;item=regen_need_kw` |
 | heating time | 4 | h | `PAC-ASSUMPTION#A-DRY-CYCLE` |
 
 | Step | Equation | Result | Unit | Ref |
@@ -231,9 +231,9 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 | bed pressure drop | `dP/L x depth / 1000` | 5 | kPa |  |
 | for comparison: one vessel at L/D = 3 | `D = (4V / 3pi)^(1/3)` | 4.13 | m |  |
 | desorption heat per cycle | `load x dH / 1e6` | 44.15 | GJ |  |
-| heat rate if the bed is heated in 4 h | `need x t_cycle / t_heat` | 5,263 | kW |  |
+| heat rate if the bed is heated in 4 h | `need x t_cycle / t_heat` | 5,263 | kWth |  |
 
-- **warning**: regeneration is modelled as a continuous cycle average (2,632 kW); heating the bed in 4 h of the 8 h cycle needs ~5,263 kW, so the heater 2-HX-11 and its HP steam are short unless heating stretches over the cycle
+- **warning**: regeneration is modelled as a continuous cycle average (2,632 kWth); heating the bed in 4 h of the 8 h cycle needs ~5,263 kWth, so the heater 2-HX-11 and its HP steam are short unless heating stretches over the cycle
 
 ## 3-V-10
 
@@ -271,7 +271,7 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 | CO2 desorbed per bed per cycle (blowdown + product) | `sum F x y_CO2 x 1 h / (beds x trains) x 1000` | 16,673 | mol | A-AD-01 |
 | working capacity used | `n / m` | 1.494 | mol/kg |  |
 | equilibrium working capacity | `used / A-UTIL` | 2.135 | mol/kg | PAC-ASSUMPTION#A-UTIL |
-| steam to the heating bed of a train | `steam_kw / trains` | 1,865 | kW | A-AD-01 |
+| steam to the heating bed of a train | `steam_kw / trains` | 1,865 | kWth | A-AD-01 |
 | heat per bed per cycle | `q x 20 min / m` | 200.5 | kJ/kg 13X | PAC-ASSUMPTION#A-STEPS |
 | LP steam condensed | `steam_kw / hfg x 3600` | 6,294 | kg/h | COOLPROP |
 | tube area per bed | `q / (U LMTD), LMTD steam vs bed T_ads -> T_des` | 657.1 | m2 |  |
@@ -316,7 +316,7 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 | diameter | 3.489 | m | `PAC-ASSUMPTION#costing/sizing.yaml;1-C-20` |
 | gas in 103 | 68,828 | m3/h | `PCC-SIM-001#stream=103;row=Actual Volume Flow` |
 | flood capacity factor (pall_cs_2in) | 0.09 | m/s | `PAC-ASSUMPTION#PACKING` |
-| duty to water | 4,249 | kW | `PCC-SIM-001#equipment=1-C-20;item=duty_kw` |
+| duty to water | 4,249 | kWth | `PCC-SIM-001#equipment=1-C-20;item=duty_kw` |
 | circulation | 244 | m3/h | `PCC-SIM-001#equipment=1-C-20;item=circulation_m3_h` |
 | water supply | 28 | degC | `PAC-ASSUMPTION#DCC-WATER` |
 | gas out 104 | 30 | degC | `PCC-SIM-001#stream=104;row=Temperature` |
@@ -342,7 +342,7 @@ Every input names its source (model stream or item, owner basis, assumption, or 
 |---|---:|---|---|
 | diameter | 0.2 | m | `PAC-ASSUMPTION#costing/sizing.yaml;4-C-31` |
 | bottoms temperature | -6.211 | degC | `PCC-SIM-001#stream=408;row=Temperature` |
-| reboiler duty | 67.74 | kW | `PCC-SIM-001#equipment=4-C-31;item=reboiler_kw` |
+| reboiler duty | 67.74 | kWth | `PCC-SIM-001#equipment=4-C-31;item=reboiler_kw` |
 | flood capacity factor (pall_cs_1in) | 0.07 | m/s | `PAC-ASSUMPTION#PACKING` |
 | theoretical stages | 8 | - | `PAC-ASSUMPTION#A-STRIP-YCO2` |
 | HETP | 0.5 | m | `PAC-ASSUMPTION#PACKING` |

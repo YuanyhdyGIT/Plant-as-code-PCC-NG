@@ -17,7 +17,7 @@ Post-combustion CO2 capture from NGCC flue gas with solid zeolites (VTSA on 13X)
 | Ground water | 1,189.4 m3/h |
 | Total project cost, Class 5 / Class 3 / Class 2 | 59.0 / 59.2 / 95.3 MUSD |
 | Cost of capture, Class 5 / Class 3 / Class 2 | 324 / 330 / 482 USD/t |
-| Check findings | 3 error, 64 info, 2 warning |
+| Check findings | 3 error, 65 info, 2 warning |
 
 **Open errors (3):** 1-HX-10: regeneration needs 8.70 MW of steam raising (HP 3.86 MW for 3A, LP 3.73 MW for 13X, plus economizer) but the flue gas can give only 4.97 MW down to 120 degC: short by 3.73 MW (75%)  [known issue KI-001, kept open by owner 2026-12-06] (+2 related)
 
@@ -101,26 +101,26 @@ Full heat and material balance: [hmb.md](hmb.md).
 
 | Tag | Type | Service | Count | Key size |
 |---|---|---|---:|---|
-| 1-B-10 | fan | Flue gas booster fan | 1 | power_kw 478.9 |
-| 1-C-20 | column | Direct contact cooler (DCC) | 1 | duty_kw 4,249.5; D 3.49 m x T-T 12.0 m |
-| 1-HX-10 | heat_exchanger | Waste heat steam generator (HP + LP steam from flue gas) | 1 | duty_kw 4,971.6; area 2,043 m2 |
-| 1-HX-21 | heat_exchanger | DCC water cooler (ground water) | 1 | duty_kw 4,249.5; area 333 m2 |
-| 1-P-21 | pump | DCC water circulation pump | 2 | power_kw 29.0, flow_m3_h 244.0 |
-| 2-B-14 | fan | Regeneration loop blower | 1 | power_kw 78.3 |
-| 2-HX-11 | heat_exchanger | 3A regeneration gas heater (HP steam) | 1 | duty_kw 3,859.9; area 1,371 m2 |
-| 2-HX-12 | heat_exchanger | Dry gas cooler (ground water) | 1 | duty_kw 2,564.7; area 1,328 m2 |
-| 2-HX-13 | heat_exchanger | Regeneration loop cooler / condenser (ground water) | 1 | duty_kw 2,115.1; area 1,883 m2 |
-| 2-V-10 | adsorber | 3A flue gas dryers (2 beds, TSA) | 6 | sorbent_per_bed_kg 116,187.0; D 4.51 m x T-T 5.0 m |
-| 3-HX-22 | heat_exchanger | Vacuum pump aftercooler (ground water) | 1 | duty_kw 71.1; area 46 m2 |
-| 3-K-20 | vacuum_pump | Product vacuum pump | 2 | power_kw 397.7 |
-| 3-K-21 | vacuum_pump | Blowdown vacuum pump | 1 | power_kw 6.6 |
-| 3-V-10 | adsorber | 13X VTSA adsorbers | 6 | sorbent_per_bed_kg 11,158.1, diameter_m 4.6; D 4.60 m x T-T 2.0 m |
-| 4-C-31 | column | CO2 stripper (O2/N2/Ar removal) | 1 | reboiler_kw 67.7; D 0.20 m x T-T 9.0 m |
+| 1-B-10 | fan | Flue gas booster fan | 1 | 478.9 kW |
+| 1-C-20 | column | Direct contact cooler (DCC) | 1 | 4,249.5 kWth; D 3.49 m x T-T 12.0 m |
+| 1-HX-10 | heat_exchanger | Waste heat steam generator (HP + LP steam from flue gas) | 1 | 4,971.6 kWth; area 2,043 m2 |
+| 1-HX-21 | heat_exchanger | DCC water cooler (ground water) | 1 | 4,249.5 kWth; area 333 m2 |
+| 1-P-21 | pump | DCC water circulation pump | 2 | 29.0 kW, 244.0 m3/h |
+| 2-B-14 | fan | Regeneration loop blower | 1 | 78.3 kW |
+| 2-HX-11 | heat_exchanger | 3A regeneration gas heater (HP steam) | 1 | 3,859.9 kWth; area 1,371 m2 |
+| 2-HX-12 | heat_exchanger | Dry gas cooler (ground water) | 1 | 2,564.7 kWth; area 1,328 m2 |
+| 2-HX-13 | heat_exchanger | Regeneration loop cooler / condenser (ground water) | 1 | 2,115.1 kWth; area 1,883 m2 |
+| 2-V-10 | adsorber | 3A flue gas dryers (2 beds, TSA) | 6 | 116,187.0 kg sorbent per bed; D 4.51 m x T-T 5.0 m |
+| 3-HX-22 | heat_exchanger | Vacuum pump aftercooler (ground water) | 1 | 71.1 kWth; area 46 m2 |
+| 3-K-20 | vacuum_pump | Product vacuum pump | 2 | 397.7 kW |
+| 3-K-21 | vacuum_pump | Blowdown vacuum pump | 1 | 6.6 kW |
+| 3-V-10 | adsorber | 13X VTSA adsorbers | 6 | 11,158.1 kg sorbent per bed, 4.6 m diameter; D 4.60 m x T-T 2.0 m |
+| 4-C-31 | column | CO2 stripper (O2/N2/Ar removal) | 1 | 67.7 kWth reboiler; D 0.20 m x T-T 9.0 m |
 | 4-D-30 | vessel | CPU flash drum | 1 | D 0.80 m x T-T 2.4 m |
-| 4-HX-20 | heat_exchanger | CPU cold box (multi-stream exchanger) | 1 | duty_kw 416.6, refrigeration_kw 371.1; area 278 m2 |
-| 4-K-10 | compressor | CO2 compressor (4 stages, intercooled) | 1 | power_kw 359.8 |
-| 4-P-40 | pump | CO2 product pump | 2 | power_kw 20.8, flow_m3_h 4.3 |
-| 4-PKG-50 | package | Refrigeration package (-35 degC) | 1 | power_kw 206.2, refrigeration_kw 371.1 |
+| 4-HX-20 | heat_exchanger | CPU cold box (multi-stream exchanger) | 1 | 416.6 kWth, 371.1 kWth refrigeration; area 278 m2 |
+| 4-K-10 | compressor | CO2 compressor (4 stages, intercooled) | 1 | 359.8 kW |
+| 4-P-40 | pump | CO2 product pump | 2 | 20.8 kW, 4.3 m3/h |
+| 4-PKG-50 | package | Refrigeration package (-35 degC) | 1 | 206.2 kW, 371.1 kWth refrigeration |
 | 4-V-15 | adsorber | CO2 guard dryer (molecular sieve, 1 ppmv) | 2 | D 0.60 m x T-T 2.0 m |
 
 Areas and vessel sizes for cost are estimates from `costing/sizing.yaml` (assumed U values and geometry).
@@ -136,7 +136,7 @@ Areas and vessel sizes for cost are estimates from `costing/sizing.yaml` (assume
 | 2-HX-13 | area 1.88e+03 m2; ground water 183 m3/h | within limits |
 | 3-HX-22 | area 45.9 m2; ground water 6.16 m3/h | within limits |
 | 4-HX-20 | area 278 m2 | within limits |
-| 2-V-10 | velocity 0.277 m/s; pressure drop 5 kPa; regeneration heat, heating window 5.26e+03 kW | warning: regeneration is modelled as a continuous cycle average (2,632 kW); heating the bed in 4 h of the 8 h cycle needs ~5,263 kW, so the heater 2-HX-11 and its HP steam are short unless heating stretches over the cycle |
+| 2-V-10 | velocity 0.277 m/s; pressure drop 5 kPa; regeneration heat, heating window 5.26e+03 kWth | warning: regeneration is modelled as a continuous cycle average (2,632 kWth); heating the bed in 4 h of the 8 h cycle needs ~5,263 kWth, so the heater 2-HX-11 and its HP steam are short unless heating stretches over the cycle |
 | 3-V-10 | velocity 0.42 m/s; pressure drop 4.95 kPa; CO2 working capacity used 1.49 mol/kg; LP steam 6.29e+03 kg/h; tube area per bed 657 m2 | within limits |
 | 4-V-15 | velocity 0.0845 m/s; pressure drop 1.43 kPa; sieve per bed 98.7 kg | within limits |
 | 1-C-20 | flood fraction 0.717 -; minimum diameter 3.3 m; packed height needed 2.43 m; water return 43.1 degC | within limits |
@@ -156,6 +156,7 @@ Areas and vessel sizes for cost are estimates from `costing/sizing.yaml` (assume
 | REQ-CAP-002 | Capture at least 90 % of the CO2 in the flue gas slipstream treated. | confirmed | pass |
 | REQ-CYC-001 | The 13X VTSA cycle lasts 60 minutes, and the step schedule keeps one bed per train on feed at all times. | confirmed | pass |
 | REQ-DRY-001 | Water is removed on 3A ahead of the 13X (<= 10 ppmv) and is below 1 ppmv entering the CPU cold box, so nothing freezes at -30 degC. | preliminary | pass |
+| REQ-EQP-001 | Electric heaters carry the tag letters HT and are sized by electric power in kW; every other heat exchanger keeps the HX tag and is sized by thermal duty in kWth. | confirmed | pass |
 | REQ-HEAT-001 | Regeneration heat (13X beds and 3A dryers) comes from steam raised with flue gas waste heat, without supplementary firing. | confirmed | FAIL |
 | REQ-ISO-001 | Adsorption equilibria used by the model lie inside the temperature range of the fitted data, or are flagged as extrapolated. | confirmed | warning |
 | REQ-PID-001 | Each area has a DEXPI 2.0.1 P&ID generated from the YAML plant, and the committed P&IDs equal what the code generates now (YAML is master, the P&ID is a view). | confirmed | pass |
@@ -229,7 +230,7 @@ Largest Class 3 items: 4-K-10 Centrifugal compressor, CS 1.86 MUSD; 2-V-10 Press
 
 - **KI-001** (REQ-HEAT-001, open): Keep the regeneration heat gap open for now and move on to P&IDs and cost. Options offered: chill DCC + bed heat recovery, duct burner, more hot flue gas.
 - Warning 3-V-10: A-DES-T = 130 degC is outside the fitted data range 20-60 degC: equilibrium extrapolated
-- Warning 2-V-10: regeneration is modelled as a continuous cycle average (2,632 kW); heating the bed in 4 h of the 8 h cycle needs ~5,263 kW, so the heater 2-HX-11 and its HP steam are short unless heating stretches over the cycle
+- Warning 2-V-10: regeneration is modelled as a continuous cycle average (2,632 kWth); heating the bed in 4 h of the 8 h cycle needs ~5,263 kWth, so the heater 2-HX-11 and its HP steam are short unless heating stretches over the cycle
 - 2-V-10: Closed-loop regeneration gas leaves the condenser saturated at 30 degC; a final dry purge is needed to reach 10 ppmv.
 - 3-V-10: Equilibrium step model with utilisation factor A-UTIL; confirm with a dynamic column model or pilot data.
 - 3-V-10: Desorption at 130 degC extrapolates the 293-333 K isotherm fit (REQ-ISO-001).
@@ -239,4 +240,4 @@ Largest Class 3 items: 4-K-10 Centrifugal compressor, CS 1.86 MUSD; 2-V-10 Press
 
 ## 12. Traceability
 
-21 equipment items, 31 streams, 298 traced quantities, 18 requirements, 18 registered source documents, 54 assumptions. `python -m pac check` runs all checks; `python -m pac trace REQ-...` walks from a requirement to the equipment and back.
+21 equipment items, 31 streams, 298 traced quantities, 19 requirements, 19 registered source documents, 54 assumptions. `python -m pac check` runs all checks; `python -m pac trace REQ-...` walks from a requirement to the equipment and back.
